@@ -1,0 +1,39 @@
+import { createBrowserRouter, RouterProvider } from "react-router";
+import { strings } from "@/i18n";
+import { CataloguePage } from "@/pages/catalogue/CataloguePage";
+import { ConfigurePage } from "@/pages/configure/ConfigurePage";
+import { LandingPage } from "@/pages/landing/LandingPage";
+import { NotFoundPage } from "@/pages/notFound/NotFoundPage";
+import { PlaceholderPage } from "@/pages/placeholder/PlaceholderPage";
+import { AppShell } from "./AppShell";
+import { ErrorPage } from "./ErrorPage";
+
+const router = createBrowserRouter([
+  {
+    element: <AppShell />,
+    errorElement: <ErrorPage />,
+    children: [
+      { path: "/", element: <LandingPage /> },
+      { path: "/design", element: <CataloguePage /> },
+      { path: "/design/configure", element: <ConfigurePage /> },
+      { path: "/design/layout", element: <PlaceholderPage title={strings.steps.layout} /> },
+      {
+        path: "/design/merchandise",
+        element: <PlaceholderPage title={strings.steps.merchandise} />,
+      },
+      { path: "/design/editor", element: <PlaceholderPage title={strings.steps.editor} /> },
+      { path: "/design/preview", element: <PlaceholderPage title={strings.steps.preview} /> },
+      { path: "/design/export", element: <PlaceholderPage title={strings.steps.export} /> },
+      { path: "/designs", element: <PlaceholderPage title={strings.nav.myDesigns} /> },
+      { path: "/designs/:id", element: <PlaceholderPage title={strings.designDetails.title} /> },
+      { path: "/library", element: <PlaceholderPage title={strings.nav.library} /> },
+      { path: "/settings", element: <PlaceholderPage title={strings.nav.settings} /> },
+      { path: "/help", element: <PlaceholderPage title={strings.nav.help} /> },
+      { path: "*", element: <NotFoundPage /> },
+    ],
+  },
+]);
+
+export function App() {
+  return <RouterProvider router={router} />;
+}
