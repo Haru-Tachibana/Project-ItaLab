@@ -1,20 +1,20 @@
 import { useState, type DragEvent } from "react";
 import { strings } from "@/i18n";
-import { MAXIMUM_IMAGE_MEGABYTES, SUPPORTED_IMAGE_TYPES } from "@/services/assets/importImage";
+import { MAXIMUM_IMAGE_MEGABYTES, SUPPORTED_IMAGE_TYPES } from "@/services/assets/pictureFile";
 import { useAssetStore } from "@/stores/assetStore";
 
 /** Adds pictures by choosing or dropping files, and explains any that could not be used. */
 export function ImageUploader() {
-  const isImporting = useAssetStore((state) => state.isImporting);
+  const isBusy = useAssetStore((state) => state.isBusy);
   const failures = useAssetStore((state) => state.failures);
-  const importFiles = useAssetStore((state) => state.importFiles);
+  const openFiles = useAssetStore((state) => state.openFiles);
   const [isDraggingOver, setIsDraggingOver] = useState(false);
 
   const drop = (event: DragEvent) => {
     event.preventDefault();
     setIsDraggingOver(false);
-    if (!isImporting) {
-      void importFiles([...event.dataTransfer.files]);
+    if (!isBusy) {
+      void openFiles([...event.dataTransfer.files]);
     }
   };
 
@@ -32,7 +32,7 @@ export function ImageUploader() {
         onDrop={drop}
       >
         <span className="font-medium">
-          {isImporting ? strings.images.importing : strings.images.upload}
+          {isBusy ? strings.images.importing : strings.images.upload}
         </span>
         <span className="text-sm text-muted">
           {strings.images.formats(MAXIMUM_IMAGE_MEGABYTES)}
@@ -42,12 +42,12 @@ export function ImageUploader() {
           multiple
           className="sr-only"
           accept={SUPPORTED_IMAGE_TYPES.join()}
-          disabled={isImporting}
+          disabled={isBusy}
           onChange={(event) => {
             const files = [...(event.target.files ?? [])];
             // Clearing the input allows the same file to be chosen again.
             event.target.value = "";
-            void importFiles(files);
+            void openFiles(files);
           }}
         />
       </label>

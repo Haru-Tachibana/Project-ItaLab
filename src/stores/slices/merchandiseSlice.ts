@@ -6,16 +6,16 @@ import {
   withoutSlot,
   type ContentBySlot,
 } from "@/domain/assignment";
-import type { Design, SlotContent } from "@/domain/design";
+import type { Design } from "@/domain/design";
 import type { EditDesign } from "../designStore";
 
 export interface MerchandiseSlice {
-  addAssets: (assetIds: readonly string[]) => void;
+  /** Adds pictures and places them in one step, so a single undo reverses an upload. */
+  addPictures: (assetIds: readonly string[], placement: ContentBySlot) => void;
   /** Removes a picture from the design, including every slot that shows it. */
   removeAsset: (assetId: string) => void;
   assignAsset: (slotId: string, assetId: string) => void;
   fillAllSlots: (slotIds: readonly string[], assetIds: readonly string[]) => void;
-  updateSlotContent: (slotId: string, changes: Partial<Omit<SlotContent, "assetId">>) => void;
   clearSlot: (slotId: string) => void;
   clearAllSlots: () => void;
 }
@@ -72,11 +72,13 @@ function removeAssetEverywhere(design: Design, assetId: string): Design {
 
 export function createMerchandiseSlice(edit: EditDesign): MerchandiseSlice {
   return {
-    addAssets: (assetIds) =>
-      edit(`add-assets-${assetIds.join()}`, (design) => ({
-        ...design,
-        assetIds: [...design.assetIds, ...assetIds],
-      })),
+    addPictures: (assetIds, placement) =>
+      edit(`add-pictures-${assetIds.join()}`, (design) =>
+        changeContent({ ...design, assetIds: [...design.assetIds, ...assetIds] }, (content) => ({
+          ...content,
+          ...placement,
+        })),
+      ),
     removeAsset: (assetId) =>
       edit(`remove-asset-${assetId}`, (design) => removeAssetEverywhere(design, assetId)),
     assignAsset: (slotId, assetId) =>
@@ -86,13 +88,6 @@ export function createMerchandiseSlice(edit: EditDesign): MerchandiseSlice {
     fillAllSlots: (slotIds, assetIds) =>
       edit(`fill-${assetIds.join()}`, (design) =>
         assetIds.length === 0 ? design : changeContent(design, () => fillSlots(slotIds, assetIds)),
-      ),
-    updateSlotContent: (slotId, changes) =>
-      edit(`adjust-${slotId}-${Object.keys(changes).join()}`, (design) =>
-        changeContent(design, (content) => {
-          const current = content[slotId];
-          return current ? { ...content, [slotId]: { ...current, ...changes } } : content;
-        }),
       ),
     clearSlot: (slotId) =>
       edit(`clear-${slotId}`, (design) =>

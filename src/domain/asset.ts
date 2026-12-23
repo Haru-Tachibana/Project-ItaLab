@@ -1,13 +1,19 @@
+import type { PictureCrop } from "./crop";
+
 export interface AssetMetadata {
   id: string;
   fileName: string;
-  mimeType: string;
+  /** Size of the cropped picture. */
   widthPx: number;
   heightPx: number;
-  fileSizeBytes: number;
 }
 
-/** An uploaded picture. Designs refer to it by ID, so one picture can be reused anywhere. */
+/**
+ * A picture the user cropped and added. Designs refer to it by ID, so it can be reused anywhere.
+ * The original is kept unchanged beside the cropped version.
+ */
 export interface Asset extends AssetMetadata {
   originalImage: Blob;
+  croppedImage: Blob;
+  crop: PictureCrop;
 }

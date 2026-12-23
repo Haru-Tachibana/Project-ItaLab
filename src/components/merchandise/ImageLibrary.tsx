@@ -37,7 +37,7 @@ export function ImageLibrary({ orderedAssetIds, isDisabled, onChoose }: ImageLib
               className="block aspect-square w-full overflow-hidden rounded-md border border-line bg-sunken hover:border-accent disabled:opacity-50 aria-pressed:border-accent aria-pressed:outline-2 aria-pressed:outline-accent"
               onClick={() => onChoose(assetId)}
             >
-              <img src={asset.preview.src} alt="" className="size-full object-cover" />
+              <img src={asset.image.src} alt="" className="size-full object-contain" />
             </button>
             {order > 0 && (
               <span className="pointer-events-none absolute bottom-1 left-1 grid size-6 place-items-center rounded-full bg-accent text-xs text-white">

@@ -1,43 +1,103 @@
 import { describe, expect, it } from "vitest";
 import { fillSlots, newSlotContent, nextEmptySlotId } from "./assignment";
-import { clampCrop, cropSourceRect, DEFAULT_CROP } from "./crop";
+import {
+  applyCropGesture,
+  clampCrop,
+  coverSourceRect,
+  cropScale,
+  INITIAL_CROP,
+  normaliseRotation,
+  ZOOM_LIMITS,
+  type PictureCrop,
+} from "./crop";
 import { matchesFilters, NO_LAYOUT_FILTERS, type LayoutSummary } from "./layoutSummary";
 
-const wideImage = { width: 400, height: 200 };
+const image = { width: 400, height: 200 };
+const frame = { width: 50, height: 80 };
+const ANGLES = [-180, -90, -37, 0, 12, 45, 90, 133, 180];
 
-describe("cropSourceRect", () => {
-  it("covers the target without distortion", () => {
-    expect(cropSourceRect(wideImage, 1, DEFAULT_CROP)).toEqual({
-      x: 100,
-      y: 0,
-      width: 200,
-      height: 200,
-    });
-    expect(cropSourceRect(wideImage, 4, DEFAULT_CROP)).toEqual({
-      x: 0,
-      y: 50,
-      width: 400,
-      height: 100,
-    });
+/** Where each corner of the frame falls on the picture, as a share of its size. */
+function frameCornersOnPicture(crop: PictureCrop) {
+  const scale = cropScale(crop, image, frame);
+  const radians = (-crop.rotationDegrees * Math.PI) / 180;
+  return [
+    [-1, -1],
+    [1, -1],
+    [1, 1],
+    [-1, 1],
+  ].map(([signX = 0, signY = 0]) => {
+    const x = (signX * frame.width) / 2;
+    const y = (signY * frame.height) / 2;
+    return {
+      x: crop.centreX + (x * Math.cos(radians) - y * Math.sin(radians)) / scale / image.width,
+      y: crop.centreY + (x * Math.sin(radians) + y * Math.cos(radians)) / scale / image.height,
+    };
+  });
+}
+
+describe("crop", () => {
+  it.each(ANGLES)("never shows an area outside the picture at %d degrees", (rotationDegrees) => {
+    for (const centre of [0, 0.3, 1]) {
+      const crop = clampCrop(
+        { centreX: centre, centreY: 1 - centre, zoom: 1.4, rotationDegrees },
+        image,
+        frame,
+      );
+      for (const corner of frameCornersOnPicture(crop)) {
+        expect(corner.x).toBeGreaterThanOrEqual(-1e-9);
+        expect(corner.x).toBeLessThanOrEqual(1 + 1e-9);
+        expect(corner.y).toBeGreaterThanOrEqual(-1e-9);
+        expect(corner.y).toBeLessThanOrEqual(1 + 1e-9);
+      }
+    }
   });
 
-  it("shows a smaller part when zoomed", () => {
-    const rect = cropSourceRect(wideImage, 1, { ...DEFAULT_CROP, zoom: 2 });
-    expect(rect).toEqual({ x: 150, y: 50, width: 100, height: 100 });
+  it("moves the picture with the pointer, whatever its rotation", () => {
+    const upright = { ...INITIAL_CROP, zoom: 4 };
+    const drag = { from: { x: 0, y: 0 }, to: { x: 5, y: 0 }, scaleBy: 1 };
+    const moved = applyCropGesture(upright, image, frame, drag);
+    expect(moved.centreX).toBeLessThan(0.5);
+    expect(moved.centreY).toBeCloseTo(0.5);
+
+    const turned = applyCropGesture({ ...upright, rotationDegrees: 90 }, image, frame, drag);
+    expect(turned.centreX).toBeCloseTo(0.5);
+    expect(turned.centreY).toBeGreaterThan(0.5);
   });
 
-  it("selects the same part at any resolution", () => {
-    const crop = { centreX: 0.4, centreY: 0.6, zoom: 1.5 };
-    const small = cropSourceRect(wideImage, 0.7, crop);
-    const large = cropSourceRect({ width: 4000, height: 2000 }, 0.7, crop);
-    expect(large.x).toBeCloseTo(small.x * 10);
-    expect(large.y).toBeCloseTo(small.y * 10);
-    expect(large.width).toBeCloseTo(small.width * 10);
+  it("keeps the point between two fingers in place while pinching", () => {
+    const start = { ...INITIAL_CROP, zoom: 3, rotationDegrees: 90 };
+    const point = { x: 6, y: -4 };
+    const zoomed = applyCropGesture(start, image, frame, { from: point, to: point, scaleBy: 1.5 });
+    expect(zoomed.zoom).toBeCloseTo(4.5);
+    // At 90 degrees, right on the frame is up on the picture and down is right.
+    const under = (crop: PictureCrop) => {
+      const scale = cropScale(crop, image, frame);
+      return {
+        x: crop.centreX + point.y / scale / image.width,
+        y: crop.centreY - point.x / scale / image.height,
+      };
+    };
+    expect(under(zoomed).x).toBeCloseTo(under(start).x);
+    expect(under(zoomed).y).toBeCloseTo(under(start).y);
   });
 
-  it("never leaves the image", () => {
-    const crop = clampCrop({ centreX: 0, centreY: 1, zoom: 1 }, wideImage, 1);
-    expect(crop).toEqual({ centreX: 0.25, centreY: 0.5, zoom: 1 });
+  it("limits the zoom", () => {
+    const at = { x: 0, y: 0 };
+    const zoomTo = (scaleBy: number) =>
+      applyCropGesture(INITIAL_CROP, image, frame, { from: at, to: at, scaleBy }).zoom;
+    expect(zoomTo(0.1)).toBe(ZOOM_LIMITS.min);
+    expect(zoomTo(100)).toBe(ZOOM_LIMITS.max);
+  });
+
+  it("wraps rotation around a full circle", () => {
+    expect(normaliseRotation(180)).toBe(180);
+    expect(normaliseRotation(270)).toBe(-90);
+    expect(normaliseRotation(-190)).toBe(170);
+  });
+
+  it("centres a picture in a slot of another shape", () => {
+    expect(coverSourceRect(image, 1)).toEqual({ x: 100, y: 0, width: 200, height: 200 });
+    expect(coverSourceRect(image, 4)).toEqual({ x: 0, y: 50, width: 400, height: 100 });
   });
 });
 

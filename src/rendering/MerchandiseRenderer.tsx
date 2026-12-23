@@ -1,7 +1,7 @@
 import type Konva from "konva";
 import { memo, useMemo } from "react";
 import { Group, Image as KonvaImage, Shape } from "react-konva";
-import { cropSourceRect } from "@/domain/crop";
+import { coverSourceRect } from "@/domain/crop";
 import type { SlotContent } from "@/domain/design";
 import type { SizeMm } from "@/domain/geometry";
 import type { MerchandiseSlot } from "@/domain/layout";
@@ -74,7 +74,15 @@ export const MerchandiseRenderer = memo(function MerchandiseRenderer({
     <Group x={slot.xMm} y={slot.yMm}>
       {hasPicture && (
         <Group clipFunc={() => [path]} listening={false}>
-          <CroppedImage slot={slot} content={content} image={image} />
+          <KonvaImage
+            image={image}
+            crop={coverSourceRect(
+              { width: image.naturalWidth, height: image.naturalHeight },
+              widthMm / heightMm,
+            )}
+            width={widthMm}
+            height={heightMm}
+          />
         </Group>
       )}
       <Shape
@@ -87,31 +95,3 @@ export const MerchandiseRenderer = memo(function MerchandiseRenderer({
     </Group>
   );
 });
-
-function CroppedImage({
-  slot,
-  content,
-  image,
-}: {
-  slot: MerchandiseSlot;
-  content: SlotContent;
-  image: HTMLImageElement;
-}) {
-  const isSideways = content.quarterTurns % 2 === 1;
-  const width = isSideways ? slot.heightMm : slot.widthMm;
-  const height = isSideways ? slot.widthMm : slot.heightMm;
-  const imageSize = { width: image.naturalWidth, height: image.naturalHeight };
-  return (
-    <KonvaImage
-      image={image}
-      crop={cropSourceRect(imageSize, width / height, content.crop)}
-      x={slot.widthMm / 2}
-      y={slot.heightMm / 2}
-      offsetX={width / 2}
-      offsetY={height / 2}
-      width={width}
-      height={height}
-      rotation={content.quarterTurns * 90}
-    />
-  );
-}

@@ -1,10 +1,9 @@
-import { DEFAULT_CROP } from "./crop";
 import type { SlotContent } from "./design";
 
 export type ContentBySlot = Record<string, SlotContent>;
 
 export function newSlotContent(assetId: string): SlotContent {
-  return { assetId, crop: DEFAULT_CROP, quarterTurns: 0 };
+  return { assetId };
 }
 
 /** Fills every slot in order. One image repeats throughout, and several take turns. */

@@ -1,0 +1,105 @@
+import type { AssetMetadata } from "@/domain/asset";
+import type { ImageSize, PictureCrop } from "@/domain/crop";
+import type { IAssetRepository } from "../storage/interfaces/IAssetRepository";
+import { createPreview, loadImage, renderCrop } from "./imageProcessing";
+
+export const SUPPORTED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
+
+const BYTES_PER_MEGABYTE = 1024 * 1024;
+export const MAXIMUM_IMAGE_MEGABYTES = 40;
+
+export type PictureFailureReason =
+  "unsupported-type" | "too-large" | "cannot-decode" | "cannot-store";
+
+export interface PictureFailure {
+  fileName: string;
+  reason: PictureFailureReason;
+}
+
+/** An opened file that is waiting to be cropped. */
+export interface PendingPicture {
+  id: string;
+  file: File;
+  /** A reduced copy for the crop window. The final crop is cut from the file itself. */
+  preview: HTMLImageElement;
+}
+
+export interface CroppedPicture {
+  metadata: AssetMetadata;
+  image: HTMLImageElement;
+}
+
+export type PictureResult<T> = { ok: true; value: T } | { ok: false; failure: PictureFailure };
+
+/** Reasons to refuse a file before trying to open it. */
+export function checkImageFile(file: File): PictureFailureReason | null {
+  if (!SUPPORTED_IMAGE_TYPES.some((type) => type === file.type)) {
+    return "unsupported-type";
+  }
+  if (file.size > MAXIMUM_IMAGE_MEGABYTES * BYTES_PER_MEGABYTE) {
+    return "too-large";
+  }
+  return null;
+}
+
+function failed(file: File, reason: PictureFailureReason): { ok: false; failure: PictureFailure } {
+  return { ok: false, failure: { fileName: file.name, reason } };
+}
+
+export async function openPicture(file: File): Promise<PictureResult<PendingPicture>> {
+  const refusal = checkImageFile(file);
+  if (refusal) {
+    return failed(file, refusal);
+  }
+  try {
+    const original = await loadImage(file);
+    const preview = await createPreview(original);
+    if (preview !== original) {
+      URL.revokeObjectURL(original.src);
+    }
+    return { ok: true, value: { id: crypto.randomUUID(), file, preview } };
+  } catch (error) {
+    console.error("Could not open image", error);
+    return failed(file, "cannot-decode");
+  }
+}
+
+export function closePicture(picture: PendingPicture): void {
+  URL.revokeObjectURL(picture.preview.src);
+}
+
+/** Cuts the picture at full quality and stores it together with its original. */
+export async function saveCroppedPicture(
+  picture: PendingPicture,
+  crop: PictureCrop,
+  frame: ImageSize,
+  repository: IAssetRepository,
+): Promise<PictureResult<CroppedPicture>> {
+  const { file, id } = picture;
+  let croppedImage: Blob;
+  let image: HTMLImageElement;
+  try {
+    const original = await loadImage(file);
+    croppedImage = await renderCrop(original, crop, frame, file.type);
+    URL.revokeObjectURL(original.src);
+    image = await loadImage(croppedImage);
+  } catch (error) {
+    console.error("Could not crop image", error);
+    return failed(file, "cannot-decode");
+  }
+
+  const metadata: AssetMetadata = {
+    id,
+    fileName: file.name,
+    widthPx: image.naturalWidth,
+    heightPx: image.naturalHeight,
+  };
+  try {
+    await repository.save({ ...metadata, originalImage: file, croppedImage, crop });
+  } catch (error) {
+    console.error("Could not store image", error);
+    URL.revokeObjectURL(image.src);
+    return failed(file, "cannot-store");
+  }
+  return { ok: true, value: { metadata, image } };
+}

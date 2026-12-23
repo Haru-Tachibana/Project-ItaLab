@@ -1,66 +1,104 @@
 import { useMemo } from "react";
 import { create } from "zustand";
-import type { AssetMetadata } from "@/domain/asset";
-import { importImage, type ImportFailureReason } from "@/services/assets/importImage";
+import type { ImageSize, PictureCrop } from "@/domain/crop";
+import {
+  closePicture,
+  openPicture,
+  saveCroppedPicture,
+  type CroppedPicture,
+  type PendingPicture,
+  type PictureFailure,
+} from "@/services/assets/pictureFile";
 import { assetRepository } from "@/services/storage";
-import { useDesignStore } from "./designStore";
-
-export interface LoadedAsset {
-  metadata: AssetMetadata;
-  /** A reduced copy for the screen. Originals stay in storage and never enter this store. */
-  preview: HTMLImageElement;
-}
-
-export interface ImportFailure {
-  fileName: string;
-  reason: ImportFailureReason;
-}
+import { placeNewPictures } from "./placeNewPictures";
 
 interface AssetStore {
-  assets: Readonly<Record<string, LoadedAsset>>;
-  isImporting: boolean;
-  failures: readonly ImportFailure[];
-  importFiles: (files: readonly File[]) => Promise<void>;
+  /** Cropped pictures by ID. Originals stay in storage and never enter this store. */
+  assets: Readonly<Record<string, CroppedPicture>>;
+  /** Pictures waiting to be cropped. The first one is in the crop window. */
+  pending: readonly PendingPicture[];
+  /** How many pictures the current upload contained. */
+  uploadTotal: number;
+  /** Pictures from the current upload that have been cropped. */
+  confirmedIds: readonly string[];
+  isBusy: boolean;
+  failures: readonly PictureFailure[];
+  openFiles: (files: readonly File[]) => Promise<void>;
+  confirmCrop: (crop: PictureCrop, frame: ImageSize) => Promise<void>;
+  /** Skips the picture in the crop window without adding it. */
+  skipPicture: () => void;
 }
 
-export const useAssetStore = create<AssetStore>()((set) => ({
-  assets: {},
-  isImporting: false,
-  failures: [],
-  importFiles: async (files) => {
-    set({ isImporting: true, failures: [] });
-    const imported: LoadedAsset[] = [];
-    const failures: ImportFailure[] = [];
+export const useAssetStore = create<AssetStore>()((set, get) => {
+  /** Moves to the next picture. After the last one, the new pictures go onto the panel. */
+  const advance = () => {
+    const [finished, ...remaining] = get().pending;
+    if (finished) {
+      closePicture(finished);
+    }
+    set({ pending: remaining });
+    if (remaining.length === 0 && get().confirmedIds.length > 0) {
+      placeNewPictures(get().confirmedIds);
+      set({ confirmedIds: [] });
+    }
+  };
 
-    // One at a time, so a large batch of photographs does not exhaust memory.
-    for (const file of files) {
-      const result = await importImage(file, assetRepository);
-      if (result.ok) {
-        imported.push({ metadata: result.metadata, preview: result.preview });
-      } else {
-        failures.push({ fileName: result.fileName, reason: result.reason });
+  return {
+    assets: {},
+    pending: [],
+    uploadTotal: 0,
+    confirmedIds: [],
+    isBusy: false,
+    failures: [],
+
+    openFiles: async (files) => {
+      set({ isBusy: true, failures: [] });
+      const pending: PendingPicture[] = [];
+      const failures: PictureFailure[] = [];
+      // One at a time, so a large batch of photographs does not exhaust memory.
+      for (const file of files) {
+        const result = await openPicture(file);
+        if (result.ok) {
+          pending.push(result.value);
+        } else {
+          failures.push(result.failure);
+        }
       }
-    }
+      set({ isBusy: false, failures, pending, uploadTotal: pending.length, confirmedIds: [] });
+    },
 
-    set((state) => ({
-      isImporting: false,
-      failures,
-      assets: {
-        ...state.assets,
-        ...Object.fromEntries(imported.map((asset) => [asset.metadata.id, asset])),
-      },
-    }));
-    if (imported.length > 0) {
-      useDesignStore.getState().addAssets(imported.map((asset) => asset.metadata.id));
-    }
-  },
-}));
+    confirmCrop: async (crop, frame) => {
+      const picture = get().pending[0];
+      if (!picture || get().isBusy) {
+        return;
+      }
+      set({ isBusy: true });
+      const result = await saveCroppedPicture(picture, crop, frame, assetRepository);
+      set((state) =>
+        result.ok
+          ? {
+              isBusy: false,
+              assets: { ...state.assets, [picture.id]: result.value },
+              confirmedIds: [...state.confirmedIds, picture.id],
+            }
+          : { isBusy: false, failures: [...state.failures, result.failure] },
+      );
+      advance();
+    },
 
-/** Screen-sized pictures by asset ID, ready for the renderers. */
+    skipPicture: () => {
+      if (!get().isBusy) {
+        advance();
+      }
+    },
+  };
+});
+
+/** Cropped pictures by asset ID, ready for the renderers. */
 export function useAssetImages(): Readonly<Record<string, HTMLImageElement>> {
   const assets = useAssetStore((state) => state.assets);
   return useMemo(
-    () => Object.fromEntries(Object.entries(assets).map(([id, asset]) => [id, asset.preview])),
+    () => Object.fromEntries(Object.entries(assets).map(([id, asset]) => [id, asset.image])),
     [assets],
   );
 }

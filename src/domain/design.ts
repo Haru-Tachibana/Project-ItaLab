@@ -10,13 +10,6 @@ function limitedNumber(limits: { min: number; max: number }) {
   return z.number().min(limits.min).max(limits.max);
 }
 
-/** Crop as a normalised centre and zoom, so it stays valid when the target shape changes. */
-export const cropSettingsSchema = z.object({
-  centreX: z.number().min(0).max(1),
-  centreY: z.number().min(0).max(1),
-  zoom: z.number().min(1),
-});
-
 export const patternSettingsSchema = z.object({
   type: z.enum(PATTERN_TYPES),
   colour: hexColourSchema,
@@ -32,12 +25,9 @@ export const bagAppearanceSchema = z.object({
   patternTargets: z.array(z.enum(PATTERN_TARGETS)),
 });
 
-/** What the user put in one slot of a predefined layout. The slot supplies the definition. */
+/** The cropped picture in one slot of a predefined layout. The slot supplies the definition. */
 export const slotContentSchema = z.object({
   assetId: z.string(),
-  crop: cropSettingsSchema,
-  /** Clockwise quarter turns of the picture within its slot. */
-  quarterTurns: z.number().int().min(0).max(3),
 });
 
 export const predefinedArrangementSchema = z.object({
@@ -50,7 +40,6 @@ export const merchandiseInstanceSchema = z.object({
   id: z.string(),
   definitionId: z.string(),
   assetId: z.string().nullable(),
-  crop: cropSettingsSchema,
   orientation: z.enum(["portrait", "landscape"]),
   rotationDegrees: z.number(),
   position: z.object({ xMm: z.number(), yMm: z.number() }),
@@ -59,7 +48,6 @@ export const merchandiseInstanceSchema = z.object({
 
 export const fullPanelArtworkSchema = z.object({
   assetId: z.string(),
-  crop: cropSettingsSchema,
   fitMode: z.enum(["cover", "contain", "stretch"]),
   rotationDegrees: z.number(),
 });
@@ -85,7 +73,6 @@ export const designSchema = z.object({
   schemaVersion: z.literal(DESIGN_SCHEMA_VERSION),
 });
 
-export type CropSettings = z.infer<typeof cropSettingsSchema>;
 export type BagAppearance = z.infer<typeof bagAppearanceSchema>;
 export type SlotContent = z.infer<typeof slotContentSchema>;
 export type PredefinedArrangement = z.infer<typeof predefinedArrangementSchema>;

@@ -1,24 +1,16 @@
 import { merchandiseRegistry } from "@/config/merchandise";
-import { DEFAULT_CROP } from "@/domain/crop";
 import { strings } from "@/i18n";
-import { useAssetStore } from "@/stores/assetStore";
 import { useActiveSlot, type CurrentLayout } from "@/stores/currentLayout";
 import { useDesignStore } from "@/stores/designStore";
 import { useEditorStore } from "@/stores/editorStore";
 import { buttonStyles } from "../common/buttonStyles";
-import { ImageCropper } from "./ImageCropper";
 
-const QUARTER_TURNS_PER_ROTATION = 4;
-
-/** Steps through the slots and adjusts the picture in the current one. */
+/** Steps through the slots and empties the current one. */
 export function SlotEditor({ layout }: { layout: CurrentLayout }) {
   const { slots, content } = layout;
   const slot = useActiveSlot(layout);
   const pickSlot = useEditorStore((state) => state.pickSlot);
-  const updateSlotContent = useDesignStore((state) => state.updateSlotContent);
   const clearSlot = useDesignStore((state) => state.clearSlot);
-  const slotContent = slot ? content[slot.id] : undefined;
-  const asset = useAssetStore((state) => slotContent && state.assets[slotContent.assetId]);
 
   if (!slot) {
     return null;
@@ -52,47 +44,17 @@ export function SlotEditor({ layout }: { layout: CurrentLayout }) {
           {strings.slot.next}
         </button>
       </div>
-      {slotContent && asset ? (
-        <>
-          <ImageCropper
-            image={asset.preview}
-            size={slot}
-            geometry={slot.geometry}
-            crop={slotContent.crop}
-            quarterTurns={slotContent.quarterTurns}
-            onChange={(crop) => updateSlotContent(slot.id, { crop })}
-          />
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              className={buttonStyles.secondary}
-              onClick={() =>
-                updateSlotContent(slot.id, {
-                  quarterTurns: (slotContent.quarterTurns + 1) % QUARTER_TURNS_PER_ROTATION,
-                })
-              }
-            >
-              {strings.slot.rotate}
-            </button>
-            <button
-              type="button"
-              className={buttonStyles.secondary}
-              onClick={() => updateSlotContent(slot.id, { crop: DEFAULT_CROP, quarterTurns: 0 })}
-            >
-              {strings.slot.reset}
-            </button>
-            <button
-              type="button"
-              className={buttonStyles.secondary}
-              onClick={() => {
-                clearSlot(slot.id);
-                pickSlot(slot.id);
-              }}
-            >
-              {strings.slot.clear}
-            </button>
-          </div>
-        </>
+      {content[slot.id] ? (
+        <button
+          type="button"
+          className={`${buttonStyles.secondary} w-full`}
+          onClick={() => {
+            clearSlot(slot.id);
+            pickSlot(slot.id);
+          }}
+        >
+          {strings.slot.clear}
+        </button>
       ) : (
         <p className="text-sm text-muted">{strings.slot.empty}</p>
       )}

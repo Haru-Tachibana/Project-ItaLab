@@ -28,6 +28,17 @@ function slotsOf(template: LayoutTemplate): MerchandiseSlot[] {
   return resolveLayout(template, panelRegistry.get(template.panelId), merchandiseRegistry.get);
 }
 
+/** The current layout outside React, for use in store actions. */
+export function getCurrentLayout(): CurrentLayout {
+  const arrangement = currentArrangement(selectDesign(useDesignStore.getState()));
+  if (!arrangement?.templateId) {
+    return { template: null, slots: NO_SLOTS, content: NO_CONTENT };
+  }
+  const template = layoutRegistry.get(arrangement.templateId);
+  const content = arrangement.contentByTemplate[template.id] ?? NO_CONTENT;
+  return { template, slots: slotsOf(template), content };
+}
+
 export function useCurrentLayout(): CurrentLayout {
   const templateId = useDesignStore(
     (state) => currentArrangement(selectDesign(state))?.templateId ?? null,

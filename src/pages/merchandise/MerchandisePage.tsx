@@ -4,6 +4,7 @@ import { buttonStyles } from "@/components/common/buttonStyles";
 import { PageHeading } from "@/components/common/PageHeading";
 import { StepLinks } from "@/components/common/StepLinks";
 import { HistoryButtons } from "@/components/editor/HistoryButtons";
+import { CropDialog } from "@/components/merchandise/CropDialog";
 import { ImageAssignment } from "@/components/merchandise/ImageAssignment";
 import { ImageUploader } from "@/components/merchandise/ImageUploader";
 import { MerchandiseCanvas } from "@/components/merchandise/MerchandiseCanvas";
@@ -62,6 +63,7 @@ export function MerchandisePage() {
         </div>
       </div>
       <StepLinks current="merchandise" />
+      <CropDialog slots={layout.slots} />
     </div>
   );
 }
