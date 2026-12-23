@@ -15,7 +15,7 @@ export function paintPattern(
   const motif = createMotif(settings);
   const combined = new Path2D();
   for (const { xMm, yMm } of positions) {
-    combined.addPath(motif, new DOMMatrix().translate(xMm, yMm).rotate(settings.rotationDegrees));
+    combined.addPath(motif, new DOMMatrix().translate(xMm, yMm));
   }
   context.fillStyle = settings.colour;
   context.fill(combined);

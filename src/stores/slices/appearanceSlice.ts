@@ -1,14 +1,20 @@
 import { appearanceRegistry } from "@/config/appearances";
 import { bagRegistry } from "@/config/bags";
-import type { ColourRole, OptionalComponent, PatternTarget } from "@/domain/bag";
+import {
+  isOptionalComponent,
+  type ColourRole,
+  type OptionalComponent,
+  type PatternTarget,
+} from "@/domain/bag";
 import type { BagAppearance } from "@/domain/design";
 import type { PatternSettings } from "@/domain/pattern";
 import type { EditDesign } from "../designStore";
 
 export interface AppearanceSlice {
+  /** Colouring a hidden decoration also shows it. */
   setColour: (role: ColourRole, hexColour: string) => void;
   setMaterial: (materialId: string) => void;
-  setComponentVisible: (component: OptionalComponent, isVisible: boolean) => void;
+  hideComponent: (component: OptionalComponent) => void;
   updatePattern: (changes: Partial<PatternSettings>) => void;
   setPatternTarget: (target: PatternTarget, isEnabled: boolean) => void;
   resetAppearance: () => void;
@@ -23,17 +29,21 @@ export function createAppearanceSlice(edit: EditDesign): AppearanceSlice {
   };
 
   return {
+    /** Colouring a hidden decoration also shows it. */
     setColour: (role, hexColour) =>
       editAppearance(`colour-${role}`, (appearance) => ({
         ...appearance,
         colours: { ...appearance.colours, [role]: hexColour },
+        visibleComponents: isOptionalComponent(role)
+          ? { ...appearance.visibleComponents, [role]: true }
+          : appearance.visibleComponents,
       })),
     setMaterial: (materialId) =>
       editAppearance("material", (appearance) => ({ ...appearance, materialId })),
-    setComponentVisible: (component, isVisible) =>
-      editAppearance(`component-${component}-${isVisible}`, (appearance) => ({
+    hideComponent: (component) =>
+      editAppearance(`hide-${component}`, (appearance) => ({
         ...appearance,
-        visibleComponents: { ...appearance.visibleComponents, [component]: isVisible },
+        visibleComponents: { ...appearance.visibleComponents, [component]: false },
       })),
     updatePattern: (changes) =>
       editAppearance(`pattern-${Object.keys(changes).join("-")}`, (appearance) => ({

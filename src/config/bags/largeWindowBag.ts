@@ -82,7 +82,7 @@ export function createLargeWindowBag(spec: LargeWindowBagSpec): BagDefinition {
       ...bowParts("bow-left", { xMm: ringInset, yMm: ringY + 14 }, height * 0.24),
       ...bowParts("bow-right", { xMm: width - ringInset, yMm: ringY + 14 }, height * 0.24),
     ],
-    colourRoles: ["body", "strap", "bow", "frill", "windowBorder", "lining"],
+    colourRoles: ["body", "bow", "frill", "windowBorder", "lining"],
     optionalComponents: ["bow", "frill"],
     defaultAppearanceId: "pearl-nylon",
   };

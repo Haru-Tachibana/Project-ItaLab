@@ -10,9 +10,6 @@ const DEFAULT_PATTERN: BagAppearance["pattern"] = {
   type: "solid",
   colour: "#FFFFFF",
   sizeMm: 8,
-  spacingXMm: 26,
-  spacingYMm: 18,
-  rotationDegrees: 0,
   density: 1,
 };
 
@@ -23,7 +20,6 @@ export const appearanceRegistry = createRegistry<AppearancePreset>("appearance",
       materialId: "satin",
       colours: {
         body: "#D3A0AE",
-        strap: "#D3A0AE",
         ribbon: "#8A2F47",
         bow: "#8A2F47",
         frill: "#EBCFD5",
@@ -41,7 +37,6 @@ export const appearanceRegistry = createRegistry<AppearancePreset>("appearance",
       materialId: "nylon",
       colours: {
         body: "#E3E1E4",
-        strap: "#E3E1E4",
         ribbon: "#9A8FB0",
         bow: "#9A8FB0",
         frill: "#F1EEF4",

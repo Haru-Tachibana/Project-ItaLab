@@ -90,7 +90,7 @@ export function createRibbonBag(spec: RibbonBagSpec): BagDefinition {
       ...bowParts("bow-left", { xMm: leftSeam / 2 - 2, yMm: bowY }, bowTail),
       ...bowParts("bow-right", { xMm: (rightSeam + width) / 2 + 2, yMm: bowY }, bowTail),
     ],
-    colourRoles: ["body", "strap", "ribbon", "bow", "frill", "windowBorder", "lining"],
+    colourRoles: ["body", "ribbon", "bow", "frill", "windowBorder", "lining"],
     optionalComponents: ["ribbon", "bow", "frill"],
     defaultAppearanceId: "rose-satin",
   };

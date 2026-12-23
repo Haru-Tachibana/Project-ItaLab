@@ -89,9 +89,6 @@ describe("generatePatternPositions", () => {
     type: "dots",
     colour: "#FFFFFF",
     sizeMm: 4,
-    spacingXMm: 20,
-    spacingYMm: 20,
-    rotationDegrees: 0,
     density: 1,
   };
 
@@ -105,17 +102,24 @@ describe("generatePatternPositions", () => {
     expect(dense).toBeGreaterThan(normal * 3);
   });
 
-  it.each([0, 30, 45, 90])("covers every corner at %d degrees", (rotationDegrees) => {
-    const positions = generatePatternPositions(area, { ...settings, rotationDegrees });
-    for (const [x, y] of [
-      [0, 0],
-      [100, 0],
-      [0, 100],
-      [100, 100],
-    ] as const) {
-      const nearest = Math.min(...positions.map((p) => Math.hypot(p.xMm - x, p.yMm - y)));
-      expect(nearest).toBeLessThan(settings.spacingXMm);
-    }
+  it.each([
+    [4, 0.5],
+    [4, 2],
+    [40, 0.5],
+    [40, 2],
+  ])("covers the area without touching motifs at size %d, density %d", (sizeMm, density) => {
+    const positions = generatePatternPositions(area, { ...settings, sizeMm, density });
+    const xs = positions.map((position) => position.xMm);
+    const ys = positions.map((position) => position.yMm);
+    expect(Math.min(...xs, ...ys)).toBeLessThanOrEqual(0);
+    expect(Math.max(...xs)).toBeGreaterThanOrEqual(100);
+    expect(Math.max(...ys)).toBeGreaterThanOrEqual(100);
+
+    const [first, ...others] = positions;
+    const distances = others.map((other) =>
+      Math.hypot(other.xMm - (first?.xMm ?? 0), other.yMm - (first?.yMm ?? 0)),
+    );
+    expect(Math.min(...distances)).toBeGreaterThan(sizeMm);
   });
 });
 

@@ -37,6 +37,7 @@ export interface StrapShape {
   spreadRatio: number;
 }
 
+/** The strap is sewn from the body fabric, so it always shares the body colour. */
 export function strapParts(shape: StrapShape): BagPart[] {
   const { bodyWidthMm, dropMm, bandWidthMm: band, spreadRatio } = shape;
   const centre = bodyWidthMm / 2;
@@ -61,7 +62,7 @@ export function strapParts(shape: StrapShape): BagPart[] {
     `M${outer.start} ${anchorY} ${outer.curve} ` + `L${inner.start} ${anchorY} ${inner.curve} Z`;
 
   return [
-    { id: "strap", type: "surface", colourRole: "strap", usesMaterial: true, pathData: front },
+    { id: "strap", type: "surface", colourRole: "body", usesMaterial: true, pathData: front },
   ];
 }
 

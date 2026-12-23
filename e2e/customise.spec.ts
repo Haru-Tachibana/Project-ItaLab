@@ -59,6 +59,22 @@ test("a visitor chooses a bag and customises it", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test("the large-window bag has no bow until one is chosen", async ({ page }) => {
+  await page.goto("/design");
+  await page.getByRole("button", { name: "选择 大肠痛 S" }).click();
+  await expect(page.getByText("肩带", { exact: true })).toHaveCount(0);
+  await page.getByText("蝴蝶结", { exact: true }).click();
+  const withoutBow = page.getByRole("button", { name: "无蝴蝶结" });
+  await expect(withoutBow).toHaveAttribute("aria-pressed", "true");
+
+  const plain = await previewPixels(page);
+  await page.getByRole("button", { name: "#A34F63" }).click();
+  await expect(withoutBow).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(() => previewPixels(page)).not.toBe(plain);
+  await withoutBow.click();
+  await expect.poll(() => previewPixels(page)).toBe(plain);
+});
+
 test("every route renders on a phone without sideways scrolling", async ({ page }) => {
   const errors = collectErrors(page);
   await page.setViewportSize({ width: 375, height: 740 });

@@ -21,9 +21,6 @@ export const patternSettingsSchema = z.object({
   type: z.enum(PATTERN_TYPES),
   colour: hexColourSchema,
   sizeMm: limitedNumber(PATTERN_LIMITS.sizeMm),
-  spacingXMm: limitedNumber(PATTERN_LIMITS.spacingMm),
-  spacingYMm: limitedNumber(PATTERN_LIMITS.spacingMm),
-  rotationDegrees: limitedNumber(PATTERN_LIMITS.rotationDegrees),
   density: limitedNumber(PATTERN_LIMITS.density),
 });
 

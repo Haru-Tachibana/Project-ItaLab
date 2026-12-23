@@ -8,19 +8,31 @@ interface ColourPickerProps {
   label: string;
   value: string;
   onChange: (hexColour: string) => void;
+  /** Adds a "none" choice, for parts that can be left off. */
+  noneOption?: { label: string; isSelected: boolean; onSelect: () => void };
 }
 
 /** Preset swatches, the system colour picker and direct HEX entry. */
-export function ColourPicker({ label, value, onChange }: ColourPickerProps) {
+export function ColourPicker({ label, value, onChange, noneOption }: ColourPickerProps) {
   return (
     <div role="group" aria-label={label} className="space-y-3">
+      {noneOption && (
+        <button
+          type="button"
+          aria-pressed={noneOption.isSelected}
+          className="min-h-10 w-full rounded-md border border-control bg-surface text-sm hover:bg-sunken aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-strong"
+          onClick={noneOption.onSelect}
+        >
+          {noneOption.label}
+        </button>
+      )}
       <div className="grid grid-cols-6 gap-2">
         {COLOUR_SWATCHES.map((swatch) => (
           <button
             key={swatch}
             type="button"
             aria-label={swatch}
-            aria-pressed={swatch === value}
+            aria-pressed={swatch === value && !noneOption?.isSelected}
             className="h-10 rounded-md border border-control aria-pressed:outline-2 aria-pressed:outline-offset-2 aria-pressed:outline-ink"
             style={{ backgroundColor: swatch }}
             onClick={() => onChange(swatch)}

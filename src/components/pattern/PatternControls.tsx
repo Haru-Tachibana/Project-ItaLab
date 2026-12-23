@@ -49,27 +49,6 @@ export function PatternControls() {
             onChange={(sizeMm) => updatePattern({ sizeMm })}
           />
           <Slider
-            label={strings.configure.spacingX}
-            unit=" mm"
-            limits={PATTERN_LIMITS.spacingMm}
-            value={pattern.spacingXMm}
-            onChange={(spacingXMm) => updatePattern({ spacingXMm })}
-          />
-          <Slider
-            label={strings.configure.spacingY}
-            unit=" mm"
-            limits={PATTERN_LIMITS.spacingMm}
-            value={pattern.spacingYMm}
-            onChange={(spacingYMm) => updatePattern({ spacingYMm })}
-          />
-          <Slider
-            label={strings.configure.rotation}
-            unit="°"
-            limits={PATTERN_LIMITS.rotationDegrees}
-            value={pattern.rotationDegrees}
-            onChange={(rotationDegrees) => updatePattern({ rotationDegrees })}
-          />
-          <Slider
             label={strings.configure.density}
             limits={PATTERN_LIMITS.density}
             value={pattern.density}

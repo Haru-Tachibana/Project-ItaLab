@@ -25,6 +25,23 @@ describe("designStore", () => {
     expect(current().appearance.materialId).toBe("nylon");
   });
 
+  it("adds a bow by colouring it and removes it again", () => {
+    actions().selectBag("large-window-s");
+    expect(current().appearance.visibleComponents.bow).toBe(false);
+    actions().setColour("bow", "#112233");
+    expect(current().appearance.visibleComponents.bow).toBe(true);
+    actions().hideComponent("bow");
+    expect(current().appearance.visibleComponents.bow).toBe(false);
+    expect(current().appearance.colours.bow).toBe("#112233");
+  });
+
+  it("does not carry bows over to a model that has none", () => {
+    actions().setColour("bow", "#112233");
+    actions().selectBag("large-window-l");
+    expect(current().appearance.visibleComponents.bow).toBe(false);
+    expect(current().appearance.colours.bow).toBe("#112233");
+  });
+
   it("undoes and redoes edits across slices", () => {
     actions().setMaterial("leather");
     actions().selectBag("ribbon-l");

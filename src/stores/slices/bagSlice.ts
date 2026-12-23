@@ -1,6 +1,6 @@
 import { appearanceRegistry } from "@/config/appearances";
 import { bagRegistry } from "@/config/bags";
-import type { Design } from "@/domain/design";
+import type { BagAppearance, Design } from "@/domain/design";
 import type { EditDesign } from "../designStore";
 
 export interface BagSlice {
@@ -13,6 +13,22 @@ function hasDefaultAppearance(design: Design): boolean {
   return design.appearance === appearanceRegistry.get(bag.defaultAppearanceId).appearance;
 }
 
+/**
+ * Keeps the user's colours, material and pattern. Decorations differ between bag models, so
+ * a different model starts with its own: for example, no bows on a bag that has none.
+ */
+function appearanceForBag(design: Design, nextBagId: string): BagAppearance {
+  const nextBag = bagRegistry.get(nextBagId);
+  const nextDefault = appearanceRegistry.get(nextBag.defaultAppearanceId).appearance;
+  if (hasDefaultAppearance(design)) {
+    return nextDefault;
+  }
+  if (bagRegistry.get(design.bagId).model === nextBag.model) {
+    return design.appearance;
+  }
+  return { ...design.appearance, visibleComponents: nextDefault.visibleComponents };
+}
+
 export function createBagSlice(edit: EditDesign): BagSlice {
   return {
     selectBag: (bagId) =>
@@ -20,10 +36,7 @@ export function createBagSlice(edit: EditDesign): BagSlice {
         if (design.bagId === bagId) {
           return design;
         }
-        const nextBag = bagRegistry.get(bagId);
-        const appearance = hasDefaultAppearance(design)
-          ? appearanceRegistry.get(nextBag.defaultAppearanceId).appearance
-          : design.appearance;
+        const appearance = appearanceForBag(design, bagId);
         return { ...design, bagId, appearance };
       }),
   };
