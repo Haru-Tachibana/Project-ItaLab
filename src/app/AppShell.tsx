@@ -74,7 +74,7 @@ function StepNavigation() {
             <NavLink
               end
               to={step.path}
-              className={`${LINK_STYLE} rounded-full px-3 hover:bg-stage aria-[current=page]:bg-accent`}
+              className={`${LINK_STYLE} relative px-3 after:absolute after:inset-x-3 after:bottom-0.5 after:h-1 after:rounded-full after:transition-colors hover:after:bg-stage-strong aria-[current=page]:after:bg-accent`}
             >
               {strings.steps[step.id]}
             </NavLink>

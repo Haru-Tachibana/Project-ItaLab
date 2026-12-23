@@ -35,10 +35,7 @@ export function LandingPage() {
           <p className="mt-5 leading-relaxed text-pretty text-muted">
             {strings.landing.intro} <Kaomoji text={strings.landing.introKaomoji} />
           </p>
-          <div className="mt-8">
-            <p className="mb-1 text-sm">
-              {strings.landing.tryColour} <Kaomoji text={strings.landing.tryColourKaomoji} />
-            </p>
+          <div className="mt-5">
             <ColourPicker
               label={strings.roles.body}
               value={model.appearance.colours.body}
