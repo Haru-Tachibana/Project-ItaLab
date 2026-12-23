@@ -17,7 +17,7 @@ export function Dropdown<T extends string>({ label, choices, value, onChange }: 
       </label>
       <select
         id={id}
-        className="pill-select h-9 pointer-coarse:h-11"
+        className="pill-select h-9 pointer-coarse:h-10"
         value={value}
         onChange={(event) => {
           const selected = choices.find((choice) => choice.value === event.target.value);

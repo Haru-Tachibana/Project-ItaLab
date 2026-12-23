@@ -23,19 +23,19 @@ export function SaveBar() {
   const showsState = hasStarted || saveState === "failed";
 
   return (
-    <div className="order-last flex w-full items-center gap-3 lg:order-none lg:w-auto">
-      <p role="status" aria-label={strings.saving.label} className="text-xs text-muted">
+    <div className="contents lg:flex lg:items-center lg:gap-3">
+      <p role="status" aria-label={strings.saving.label} className="mr-auto text-muted lg:mr-0">
         {showsState && describeState(saveState, isInLibrary)}
-        {wasDraftUnreadable && !hasStarted && strings.saving.unreadableDraft}
       </p>
       {!isInLibrary && (
-        <button
-          type="button"
-          className={`${buttonStyles.secondary} ml-auto text-xs lg:ml-0`}
-          onClick={() => setIsNaming(true)}
-        >
+        <button type="button" className={buttonStyles.compact} onClick={() => setIsNaming(true)}>
           {strings.saving.addToLibrary}
         </button>
+      )}
+      {wasDraftUnreadable && !hasStarted && (
+        <p role="status" className="order-last w-full py-1 text-muted lg:order-none lg:w-56">
+          {strings.saving.unreadableDraft}
+        </p>
       )}
       {failure && (
         <div

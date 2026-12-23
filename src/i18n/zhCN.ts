@@ -12,6 +12,8 @@ export const zhCN = {
     label: "主导航",
     steps: "设计步骤",
     stepLinks: "前后步骤",
+    openMenu: "打开菜单",
+    closeMenu: "关闭菜单",
     myDesigns: "我的设计",
     library: "周边图鉴",
     settings: "设置",

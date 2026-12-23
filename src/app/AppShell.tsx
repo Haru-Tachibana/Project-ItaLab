@@ -5,16 +5,7 @@ import { DESIGN_STEPS } from "@/config/navigation";
 import { strings } from "@/i18n";
 import { useProjectStore } from "@/stores/projectStore";
 import { useSaveBeforeLeaving } from "@/stores/useSaveBeforeLeaving";
-
-const MAIN_LINKS = [
-  { to: "/designs", label: strings.nav.myDesigns },
-  { to: "/library", label: strings.nav.library },
-  { to: "/settings", label: strings.nav.settings },
-  { to: "/help", label: strings.nav.help },
-];
-
-const LINK_STYLE =
-  "block py-2 whitespace-nowrap text-muted transition-colors hover:text-ink aria-[current=page]:text-ink";
+import { MainNavigation } from "./MainNavigation";
 
 /** The first page of every visit shares one key, so its path is used to tell visits apart. */
 function scrollKey({ key, pathname }: Location): string {
@@ -37,32 +28,28 @@ export function AppShell() {
         >
           {strings.common.skipToContent}
         </a>
-        <header className="flex flex-wrap items-center gap-x-6 py-3 text-[0.8125rem] lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <header className="flex flex-wrap items-center gap-x-2 py-2 sm:gap-x-4 lg:py-3 text-[0.8125rem] lg:grid lg:grid-cols-[1fr_auto_1fr]">
           <div className="contents lg:flex lg:items-center lg:gap-6">
             <Link
               to="/"
-              className="group mr-auto lg:mr-0 flex items-center gap-2 font-display text-2xl"
+              className={`group flex items-center gap-2 font-display text-2xl lg:mr-0 ${isDesigning ? "" : "mr-auto"}`}
             >
               <img
                 src="/logo.svg"
                 alt=""
                 className="size-11 transition-transform group-hover:-rotate-12"
               />
-              {strings.common.brand}
+              {/* On phones the save status needs this space, so the logo stands alone. */}
+              <span className={isDesigning ? "sr-only sm:not-sr-only" : ""}>
+                {strings.common.brand}
+              </span>
             </Link>
             {isDesigning && <SaveBar />}
           </div>
+          <div className="lg:col-start-3 lg:justify-self-end">
+            <MainNavigation />
+          </div>
           {isDesigning && <StepNavigation />}
-          <nav
-            aria-label={strings.nav.label}
-            className="flex gap-x-4 sm:gap-x-6 lg:col-start-3 lg:justify-self-end"
-          >
-            {MAIN_LINKS.map((link) => (
-              <NavLink key={link.to} to={link.to} className={LINK_STYLE}>
-                {link.label}
-              </NavLink>
-            ))}
-          </nav>
         </header>
         <main id="main" className="pt-2 pb-12 lg:pt-4">
           {isReady ? <Outlet /> : <LoadingMark />}
@@ -73,22 +60,21 @@ export function AppShell() {
   );
 }
 
-/** Sits in the middle of the header on wide screens and on its own row below it otherwise. */
+/** Sits in the middle of the header on wide screens. Elsewhere it fills a row of its own. */
 function StepNavigation() {
   return (
-    <nav
-      aria-label={strings.nav.steps}
-      className="order-last -mx-4 w-[calc(100%+2rem)] overflow-x-auto px-4 lg:order-none lg:mx-0 lg:w-auto lg:px-0"
-    >
-      <ol className="flex min-w-max gap-1">
+    <nav aria-label={strings.nav.steps} className="w-full lg:col-start-2 lg:row-start-1 lg:w-auto">
+      <ol className="grid grid-cols-7 lg:flex lg:gap-1">
         {DESIGN_STEPS.map((step) => (
           <li key={step.id}>
             <NavLink
               end
               to={step.path}
-              className={`${LINK_STYLE} relative px-3 after:absolute after:inset-x-3 after:bottom-0.5 after:h-1 after:rounded-full after:transition-colors hover:after:bg-stage-strong aria-[current=page]:after:bg-accent`}
+              className="group flex h-11 items-center justify-center whitespace-nowrap text-muted transition-colors hover:text-ink aria-[current=page]:text-ink lg:px-3"
             >
-              {strings.steps[step.id]}
+              <span className="relative py-1.5 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-1 after:rounded-full after:transition-colors group-hover:after:bg-stage-strong group-aria-[current=page]:after:bg-accent">
+                {strings.steps[step.id]}
+              </span>
             </NavLink>
           </li>
         ))}
