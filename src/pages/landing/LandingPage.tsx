@@ -1,46 +1,59 @@
 import { Link } from "react-router";
-import { BagPreview } from "@/components/bag/BagPreview";
+import { BagStage } from "@/components/bag/BagStage";
 import { buttonStyles } from "@/components/common/buttonStyles";
-import { bagRegistry, DEFAULT_BAG_ID } from "@/config/bags";
+import { ColourPicker } from "@/components/common/ColourPicker";
 import { strings } from "@/i18n";
-import { buildDefaultSceneModel } from "@/stores/sceneModel";
+import { useDesignStore } from "@/stores/designStore";
+import { useCurrentSceneModel } from "@/stores/sceneModel";
 
-const heroModel = buildDefaultSceneModel(DEFAULT_BAG_ID);
-
+/** Visitors can recolour the bag straight away. It is their real design, not a sample. */
 export function LandingPage() {
+  const model = useCurrentSceneModel();
+  const setColour = useDesignStore((state) => state.setColour);
+
   return (
-    <div className="space-y-16">
+    <div className="space-y-20 pb-10">
       <title>{strings.common.brand}</title>
-      <section className="grid items-center gap-8 md:grid-cols-2">
+      <section className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-14">
+        <BagStage
+          model={model}
+          label={model.bag.name}
+          className="h-[52dvh] lg:h-[calc(100dvh-8rem)] lg:min-h-120"
+        />
         <div>
-          <h1 className="text-3xl leading-snug font-semibold lg:text-4xl lg:leading-snug">
-            {strings.landing.title}
+          <h1 className="text-3xl leading-tight font-semibold tracking-tight lg:text-[2.75rem] lg:leading-[1.2]">
+            {strings.landing.title.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
           </h1>
-          <p className="mt-4 max-w-prose leading-relaxed text-pretty text-muted">
-            {strings.landing.intro}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <p className="mt-5 leading-relaxed text-pretty text-muted">{strings.landing.intro}</p>
+          <div className="mt-8">
+            <p className="mb-1 text-sm font-medium">{strings.landing.tryColour}</p>
+            <ColourPicker
+              label={strings.roles.body}
+              value={model.appearance.colours.body}
+              onChange={(hexColour) => setColour("body", hexColour)}
+            />
+          </div>
+          <div className="mt-9 flex items-center gap-5">
             <Link to="/design" className={buttonStyles.primary}>
               {strings.nav.startDesigning}
             </Link>
-            <Link to="/designs" className={buttonStyles.secondary}>
+            <Link to="/designs" className={buttonStyles.text}>
               {strings.nav.myDesigns}
             </Link>
           </div>
         </div>
-        <BagPreview
-          model={heroModel}
-          label={bagRegistry.get(DEFAULT_BAG_ID).name}
-          className="h-96 md:h-[32rem]"
-        />
       </section>
       <section>
-        <h2 className="text-xl font-semibold">{strings.landing.featuresTitle}</h2>
-        <dl className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+        <h2 className="sr-only">{strings.landing.featuresTitle}</h2>
+        <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {strings.landing.features.map((feature) => (
-            <div key={feature.title} className="border-t border-line pt-4">
+            <div key={feature.title}>
               <dt className="font-medium">{feature.title}</dt>
-              <dd className="mt-1 text-muted">{feature.body}</dd>
+              <dd className="mt-1.5 text-sm leading-relaxed text-muted">{feature.body}</dd>
             </div>
           ))}
         </dl>

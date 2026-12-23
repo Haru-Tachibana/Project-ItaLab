@@ -1,10 +1,10 @@
 import type { InsetsMm, PointMm, SizeMm } from "./geometry";
 
-export const COLOUR_ROLES = ["body", "ribbon", "bow", "frill", "windowBorder", "lining"] as const;
+export const COLOUR_ROLES = ["body", "ribbon", "bow", "windowBorder", "lining"] as const;
 export type ColourRole = (typeof COLOUR_ROLES)[number];
 
 /** Decorations the user can show or hide. Each is also a colour role. */
-export const OPTIONAL_COMPONENTS = ["ribbon", "bow", "frill"] as const;
+export const OPTIONAL_COMPONENTS = ["ribbon", "bow"] as const;
 export type OptionalComponent = (typeof OPTIONAL_COMPONENTS)[number];
 
 export function isOptionalComponent(role: ColourRole): role is OptionalComponent {

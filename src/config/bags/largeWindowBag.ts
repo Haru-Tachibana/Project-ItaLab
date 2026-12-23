@@ -5,7 +5,6 @@ import {
   bodyPart,
   bowParts,
   dRingParts,
-  frillPart,
   seam,
   stitching,
   strapParts,
@@ -24,7 +23,6 @@ export interface LargeWindowBagSpec {
 
 const FLARE_MM = 26;
 const BORDER_MM = 5;
-const FRILL_DEPTH_MM = 15;
 
 export function createLargeWindowBag(spec: LargeWindowBagSpec): BagDefinition {
   const { outerSize } = spec;
@@ -49,7 +47,7 @@ export function createLargeWindowBag(spec: LargeWindowBagSpec): BagDefinition {
     outerSizeVerified: spec.outerSizeVerified,
     panelId: panel.id,
     panelOrigin,
-    drawingMargin: { top: spec.strapDropMm + 6, right: 46, bottom: 10, left: 36 },
+    drawingMargin: { top: spec.strapDropMm + 6, right: 46, bottom: 16, left: 36 },
     partsBehindPanel: [
       ...strapParts({
         bodyWidthMm: width,
@@ -72,7 +70,6 @@ export function createLargeWindowBag(spec: LargeWindowBagSpec): BagDefinition {
         `M${width + FLARE_MM - seamInset} 3 L${width - seamInset + 6} ${height - 18}`,
       ),
       stitching("stitch-top", `M${-FLARE_MM + 3} 8 Q${width / 2} 13 ${width + FLARE_MM - 3} 8`),
-      frillPart(window, FRILL_DEPTH_MM),
     ],
     partsInFrontOfPanel: [
       windowBorderPart(window, BORDER_MM),
@@ -82,8 +79,8 @@ export function createLargeWindowBag(spec: LargeWindowBagSpec): BagDefinition {
       ...bowParts("bow-left", { xMm: ringInset, yMm: ringY + 14 }, height * 0.24),
       ...bowParts("bow-right", { xMm: width - ringInset, yMm: ringY + 14 }, height * 0.24),
     ],
-    colourRoles: ["body", "bow", "frill", "windowBorder", "lining"],
-    optionalComponents: ["bow", "frill"],
+    colourRoles: ["body", "bow", "windowBorder", "lining"],
+    optionalComponents: ["bow"],
     defaultAppearanceId: "pearl-nylon",
   };
 }

@@ -152,7 +152,7 @@ export function ImageCropper({ image, size, geometry, crop, onChange }: ImageCro
     <svg
       ref={svgRef}
       viewBox={`${-viewWidth / 2} ${-viewHeight / 2} ${viewWidth} ${viewHeight}`}
-      className="block h-[42dvh] w-full cursor-move touch-none rounded-md bg-sunken select-none"
+      className="block h-[42dvh] w-full cursor-move touch-none rounded-2xl bg-stage select-none"
       role="application"
       aria-label={strings.crop.area}
       tabIndex={0}
@@ -170,7 +170,7 @@ export function ImageCropper({ image, size, geometry, crop, onChange }: ImageCro
       <path
         d={outline.pathData}
         transform={outlineTransform}
-        className="fill-none stroke-accent stroke-2"
+        className="fill-none stroke-ink stroke-[1.5]"
         vectorEffect="non-scaling-stroke"
       />
     </svg>

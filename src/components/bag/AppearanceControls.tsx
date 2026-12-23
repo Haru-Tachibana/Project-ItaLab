@@ -1,49 +1,42 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { materialRegistry } from "@/config/materials";
 import { isOptionalComponent, type ColourRole } from "@/domain/bag";
 import { strings } from "@/i18n";
-import { useCurrentSceneModel } from "@/stores/sceneModel";
+import { SampleCanvas } from "@/rendering/SampleCanvas";
 import { useDesignStore } from "@/stores/designStore";
+import { useCurrentSceneModel } from "@/stores/sceneModel";
 import { ChoiceGroup } from "../common/ChoiceGroup";
 import { ColourPicker } from "../common/ColourPicker";
+import { ControlSection } from "../common/ControlSection";
+import { SwatchChoiceGroup } from "../common/SwatchChoiceGroup";
 import { PatternControls } from "../pattern/PatternControls";
 
 export function AppearanceControls() {
   return (
-    <div className="divide-y divide-line">
-      <ControlSection title={strings.configure.material}>
-        <MaterialSelector />
-      </ControlSection>
-      <ControlSection title={strings.configure.colours}>
-        <ColourControls />
-      </ControlSection>
-      <ControlSection title={strings.configure.pattern}>
-        <PatternControls />
-      </ControlSection>
+    <div className="space-y-9">
+      <MaterialSelector />
+      <ColourControls />
+      <PatternControls />
     </div>
   );
 }
 
-function ControlSection({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="py-5 first:pt-0 last:pb-0">
-      <h2 className="mb-3 font-medium">{title}</h2>
-      {children}
-    </section>
-  );
-}
-
 function MaterialSelector() {
-  const { appearance } = useCurrentSceneModel();
+  const { appearance, material } = useCurrentSceneModel();
   const setMaterial = useDesignStore((state) => state.setMaterial);
   return (
-    <ChoiceGroup
-      legend={strings.configure.material}
-      hideLegend
-      choices={materialRegistry.all.map(({ id, name }) => ({ value: id, label: name }))}
-      value={appearance.materialId}
-      onChange={setMaterial}
-    />
+    <ControlSection title={strings.configure.material} detail={material.name}>
+      <SwatchChoiceGroup
+        legend={strings.configure.material}
+        choices={materialRegistry.all.map((option) => ({
+          value: option.id,
+          label: option.name,
+          sample: <SampleCanvas colour={appearance.colours.body} material={option} />,
+        }))}
+        value={appearance.materialId}
+        onChange={setMaterial}
+      />
+    </ControlSection>
   );
 }
 
@@ -65,33 +58,35 @@ function ColourControls() {
     : undefined;
 
   return (
-    <div className="space-y-4">
-      <ChoiceGroup
-        legend={strings.configure.colours}
-        hideLegend
-        choices={bag.colourRoles.map((role) => ({
-          value: role,
-          label: strings.roles[role],
-          icon: <RoleSwatch colour={isHidden(role) ? null : appearance.colours[role]} />,
-        }))}
-        value={activeRole}
-        onChange={setSelectedRole}
-      />
-      <ColourPicker
-        label={strings.roles[activeRole]}
-        value={appearance.colours[activeRole]}
-        noneOption={noneOption}
-        onChange={(hexColour) => setColour(activeRole, hexColour)}
-      />
-    </div>
+    <ControlSection title={strings.configure.colours}>
+      <div className="space-y-3">
+        <ChoiceGroup
+          legend={strings.configure.colours}
+          look="tabs"
+          choices={bag.colourRoles.map((role) => ({
+            value: role,
+            label: strings.roles[role],
+            icon: <RoleDot colour={isHidden(role) ? null : appearance.colours[role]} />,
+          }))}
+          value={activeRole}
+          onChange={setSelectedRole}
+        />
+        <ColourPicker
+          label={strings.roles[activeRole]}
+          value={appearance.colours[activeRole]}
+          noneOption={noneOption}
+          onChange={(hexColour) => setColour(activeRole, hexColour)}
+        />
+      </div>
+    </ControlSection>
   );
 }
 
-/** The part's current colour, or a dashed ring when the part is left off. */
-function RoleSwatch({ colour }: { colour: string | null }) {
+/** The part's current colour, or an empty ring when the part is left off. */
+function RoleDot({ colour }: { colour: string | null }) {
   return (
     <span
-      className={`size-4 rounded-full border border-control ${colour ? "" : "border-dashed"}`}
+      className={`size-2.5 rounded-full ${colour ? "inset-ring inset-ring-black/20" : "border border-control"}`}
       style={{ backgroundColor: colour ?? "transparent" }}
     />
   );

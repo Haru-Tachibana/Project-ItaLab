@@ -14,6 +14,7 @@ import type { PendingPicture } from "@/services/assets/pictureFile";
 import { useAssetStore } from "@/stores/assetStore";
 import { buttonStyles } from "../common/buttonStyles";
 import { ChoiceGroup } from "../common/ChoiceGroup";
+import { IconButton } from "../common/IconButton";
 import { Modal } from "../common/Modal";
 import { Slider } from "../common/Slider";
 import { ImageCropper } from "./ImageCropper";
@@ -72,6 +73,7 @@ function CropWindow({ picture, slots }: CropWindowProps) {
         {shapes.length > 1 && (
           <ChoiceGroup
             legend={strings.crop.shape}
+            look="tabs"
             choices={shapes.map((slot) => ({ value: shapeKey(slot), label: describeShape(slot) }))}
             value={shapeKey(shape)}
             onChange={(nextShapeId) => {
@@ -95,7 +97,7 @@ function CropWindow({ picture, slots }: CropWindowProps) {
           value={Math.round(crop.zoom * 10) / 10}
           onChange={(zoom) => adjust({ zoom })}
         />
-        <div className="flex items-end gap-4">
+        <div className="flex items-center gap-2">
           <div className="flex-1">
             <Slider
               label={strings.crop.rotation}
@@ -105,22 +107,20 @@ function CropWindow({ picture, slots }: CropWindowProps) {
               onChange={(rotationDegrees) => adjust({ rotationDegrees })}
             />
           </div>
-          <button
-            type="button"
-            className={buttonStyles.secondary}
+          <IconButton
+            icon="rotate"
+            label={strings.crop.quarterTurn}
             onClick={() =>
               adjust({
                 rotationDegrees: normaliseRotation(crop.rotationDegrees + QUARTER_TURN_DEGREES),
               })
             }
-          >
-            {strings.crop.quarterTurn}
-          </button>
+          />
         </div>
-        <div className="grid grid-cols-2 gap-3 border-t border-line pt-4">
+        <div className="flex items-center justify-between pt-2">
           <button
             type="button"
-            className={buttonStyles.secondary}
+            className={buttonStyles.text}
             disabled={isBusy}
             title={strings.crop.cancelHint}
             onClick={() => setCrop(INITIAL_CROP)}

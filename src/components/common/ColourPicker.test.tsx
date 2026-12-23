@@ -27,8 +27,8 @@ describe("ColourPicker", () => {
   it("marks the selected swatch", async () => {
     const onChange = vi.fn();
     render(<ColourPicker label="包身" value="#FFFFFF" onChange={onChange} />);
-    expect(screen.getByRole("button", { name: "#FFFFFF" })).toHaveAttribute("aria-pressed", "true");
-    await userEvent.click(screen.getByRole("button", { name: "#7A2438" }));
+    expect(screen.getByRole("button", { name: /#FFFFFF/ })).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(screen.getByRole("button", { name: /#7A2438/ }));
     expect(onChange).toHaveBeenCalledWith("#7A2438");
   });
 });

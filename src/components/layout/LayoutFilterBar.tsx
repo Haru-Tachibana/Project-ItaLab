@@ -23,10 +23,10 @@ export function LayoutFilterBar({ layouts, filters, onChange }: LayoutFilterBarP
     ({ value }) => value === "all" || layouts.some((summary) => summary.categories.includes(value)),
   );
   return (
-    <div className="space-y-4">
+    <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-3">
       <ChoiceGroup
         legend={strings.layout.category}
-        hideLegend
+        look="tabs"
         choices={categoryChoices}
         value={filters.category}
         onChange={(category) => onChange({ ...filters, category })}

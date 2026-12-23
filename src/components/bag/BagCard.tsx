@@ -5,7 +5,6 @@ import type { SizeMm } from "@/domain/geometry";
 import { usableArea } from "@/domain/panel";
 import { strings } from "@/i18n";
 import { buildDefaultSceneModel } from "@/stores/sceneModel";
-import { buttonStyles } from "../common/buttonStyles";
 import { BagPreview } from "./BagPreview";
 
 interface BagCardProps {
@@ -27,16 +26,26 @@ export function BagCard({ bag, isSelected, onSelect }: BagCardProps) {
   const outerPrefix = bag.outerSizeVerified ? "" : `${strings.common.approximate} `;
 
   return (
-    <article className="flex h-full flex-col rounded-lg border border-line bg-surface p-4">
-      <BagPreview model={model} label={bag.name} className="h-64" />
-      <div className="mt-3 flex items-baseline justify-between gap-2">
-        <h2 className="text-lg font-medium">{bag.name}</h2>
-        {isSelected && (
-          <span className="text-sm text-accent-strong">{strings.catalogue.selected}</span>
-        )}
+    <article className="group relative">
+      <div className="rounded-3xl bg-stage p-5 transition-colors group-hover:bg-stage-strong">
+        <BagPreview model={model} label={bag.name} className="h-72" />
       </div>
-      <p className="mt-1 text-sm text-muted">{bag.description}</p>
-      <dl className="mt-3 mb-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm tabular-nums">
+      <div className="mt-4 flex items-baseline justify-between gap-2">
+        <h2 className="text-lg font-medium">
+          {/* The button covers the whole card, so the picture can be clicked too. */}
+          <button
+            type="button"
+            aria-label={`${strings.catalogue.select} ${bag.name}`}
+            className="after:absolute after:inset-0 after:rounded-3xl"
+            onClick={onSelect}
+          >
+            {bag.name}
+          </button>
+        </h2>
+        {isSelected && <span className="text-xs text-accent">{strings.catalogue.selected}</span>}
+      </div>
+      <p className="mt-0.5 text-sm text-muted">{bag.description}</p>
+      <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 text-sm tabular-nums">
         <dt className="text-muted">{strings.catalogue.outerSize}</dt>
         <dd>{outerPrefix + formatSize(bag.outerSize)}</dd>
         <dt className="text-muted">{strings.catalogue.panelSize}</dt>
@@ -48,14 +57,6 @@ export function BagCard({ bag, isSelected, onSelect }: BagCardProps) {
           </>
         )}
       </dl>
-      <button
-        type="button"
-        className={`${isSelected ? buttonStyles.primary : buttonStyles.secondary} mt-auto w-full`}
-        aria-label={`${strings.catalogue.select} ${bag.name}`}
-        onClick={onSelect}
-      >
-        {strings.catalogue.select}
-      </button>
     </article>
   );
 }

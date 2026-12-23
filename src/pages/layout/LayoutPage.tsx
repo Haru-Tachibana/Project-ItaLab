@@ -27,7 +27,7 @@ export function LayoutPage() {
         {selected && ` · ${strings.layout.selected(selected.name)}`}
       </p>
       {visibleLayouts.length > 0 ? (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9 lg:grid-cols-3 xl:grid-cols-4">
           {visibleLayouts.map((summary) => (
             <li key={summary.template.id}>
               <LayoutCard
@@ -40,18 +40,18 @@ export function LayoutPage() {
           ))}
         </ul>
       ) : (
-        <div className="space-y-4 rounded-lg border border-line bg-surface p-6">
+        <div className="space-y-4 rounded-3xl bg-stage p-8">
           <p>{strings.layout.noResults}</p>
           <button
             type="button"
-            className={buttonStyles.secondary}
+            className={buttonStyles.primary}
             onClick={() => setFilters(NO_LAYOUT_FILTERS)}
           >
             {strings.layout.clearFilters}
           </button>
         </div>
       )}
-      <div className="sticky bottom-0 z-10 bg-canvas pb-4">
+      <div className="sticky bottom-0 z-10 border-t border-line bg-canvas py-3">
         <StepLinks current="layout" />
       </div>
     </div>

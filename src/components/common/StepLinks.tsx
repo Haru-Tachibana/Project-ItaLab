@@ -9,12 +9,9 @@ export function StepLinks({ current }: { current: DesignStepId }) {
   const previous = DESIGN_STEPS[index - 1];
   const next = DESIGN_STEPS[index + 1];
   return (
-    <nav
-      aria-label={strings.nav.stepLinks}
-      className="flex justify-between border-t border-line pt-5"
-    >
+    <nav aria-label={strings.nav.stepLinks} className="flex items-center justify-between">
       {previous ? (
-        <Link to={previous.path} className={buttonStyles.secondary}>
+        <Link to={previous.path} className={buttonStyles.text}>
           {strings.common.previous}
         </Link>
       ) : (

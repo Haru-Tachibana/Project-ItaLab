@@ -35,15 +35,17 @@ export const LayoutCard = memo(function LayoutCard(props: LayoutCardProps) {
     <button
       type="button"
       aria-pressed={isSelected}
-      className="flex h-full w-full flex-col rounded-lg border border-line bg-surface p-3 text-left hover:border-control aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:outline-1 aria-pressed:outline-accent"
+      className="group flex w-full flex-col text-left"
       onClick={() => onSelect(template.id)}
     >
-      <PanelStage panel={panelRegistry.get(template.panelId)} appearance={appearance}>
-        <LayoutRenderer slots={slots} content={NO_CONTENT} images={NO_IMAGES} showEmptySlots />
-      </PanelStage>
+      <span className="block w-full rounded-2xl border-[1.5px] border-transparent bg-stage p-2.5 sm:p-4 transition-colors group-hover:bg-stage-strong group-aria-pressed:border-ink">
+        <PanelStage panel={panelRegistry.get(template.panelId)} appearance={appearance}>
+          <LayoutRenderer slots={slots} content={NO_CONTENT} images={NO_IMAGES} showEmptySlots />
+        </PanelStage>
+      </span>
       <span className="mt-3 font-medium">{template.name}</span>
-      <span className="mt-1 text-sm text-muted">{describeItems(summary)}</span>
-      <span className="mt-1 text-sm text-muted">
+      <span className="mt-0.5 text-sm text-muted">{describeItems(summary)}</span>
+      <span className="mt-0.5 text-sm text-muted">
         {strings.layout.slotTotal(slots.length)}
         {summary.compatibility === "fits-with-overlap" && ` · ${strings.layout.overlap}`}
       </span>

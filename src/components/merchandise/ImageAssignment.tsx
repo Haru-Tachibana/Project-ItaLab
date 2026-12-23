@@ -53,6 +53,7 @@ export function ImageAssignment({ layout }: { layout: CurrentLayout }) {
     <div className="space-y-4">
       <ChoiceGroup
         legend={strings.assignment.legend}
+        look="segments"
         choices={ASSIGNMENT_MODES.map((mode) => ({
           value: mode,
           label: strings.assignment.modes[mode],
@@ -63,7 +64,6 @@ export function ImageAssignment({ layout }: { layout: CurrentLayout }) {
       <p className="text-sm text-muted">{strings.assignment.hints[assignmentMode]}</p>
       <ImageLibrary
         orderedAssetIds={assignmentMode === "mixed" ? chosenAssetIds : undefined}
-        isDisabled={slots.length === 0}
         onChoose={choose}
       />
       {assignmentMode === "mixed" && (

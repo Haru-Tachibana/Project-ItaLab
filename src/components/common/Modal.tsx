@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
+import { IconButton } from "./IconButton";
 
 interface ModalProps {
   title: string;
@@ -22,7 +23,7 @@ export function Modal({ title, closeLabel, onClose, children }: ModalProps) {
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
-      className="m-auto max-h-dvh w-full max-w-xl overflow-y-auto rounded-lg bg-surface p-4 text-ink backdrop:bg-ink/60 sm:p-6"
+      className="m-auto max-h-dvh w-full max-w-xl overflow-y-auto rounded-3xl bg-canvas p-4 text-ink backdrop:bg-ink/50 sm:p-6"
       onCancel={(event) => {
         // The owner decides when to remove the window, so it must not close by itself.
         event.preventDefault();
@@ -33,17 +34,7 @@ export function Modal({ title, closeLabel, onClose, children }: ModalProps) {
         <h2 id={titleId} className="text-lg font-medium">
           {title}
         </h2>
-        <button
-          type="button"
-          aria-label={closeLabel}
-          title={closeLabel}
-          className="grid size-11 place-items-center rounded-md hover:bg-sunken"
-          onClick={onClose}
-        >
-          <svg viewBox="0 0 12 12" className="size-4" aria-hidden="true">
-            <path d="M2 2 10 10 M10 2 2 10" stroke="currentColor" strokeWidth="1.4" />
-          </svg>
-        </button>
+        <IconButton icon="close" label={closeLabel} onClick={onClose} />
       </div>
       {children}
     </dialog>

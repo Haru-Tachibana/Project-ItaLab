@@ -4,7 +4,6 @@ import { panelRegistry } from "../panels";
 import {
   bodyPart,
   bowParts,
-  frillPart,
   lacingParts,
   seam,
   stitching,
@@ -25,7 +24,6 @@ export interface RibbonBagSpec {
 
 const FLARE_MM = 12;
 const BORDER_MM = 4;
-const FRILL_DEPTH_MM = 15;
 const SEAM_OFFSET_MM = 5;
 const LACING_CROSSINGS = 5;
 
@@ -66,7 +64,7 @@ export function createRibbonBag(spec: RibbonBagSpec): BagDefinition {
     outerSizeVerified: spec.outerSizeVerified,
     panelId: panel.id,
     panelOrigin,
-    drawingMargin: { top: spec.strapDropMm + 6, right: 36, bottom: 10, left: 36 },
+    drawingMargin: { top: spec.strapDropMm + 6, right: 36, bottom: 16, left: 36 },
     partsBehindPanel: [
       ...strapParts({
         bodyWidthMm: width,
@@ -80,7 +78,6 @@ export function createRibbonBag(spec: RibbonBagSpec): BagDefinition {
       stitching("stitch-left", `M${leftSeam - 3} 3 V${height}`),
       stitching("stitch-right", `M${rightSeam + 3} 3 V${height}`),
       stitching("stitch-top", `M${-FLARE_MM + 3} 8 Q${width / 2} 13 ${width + FLARE_MM - 3} 8`),
-      frillPart(window, FRILL_DEPTH_MM),
     ],
     partsInFrontOfPanel: [
       windowBorderPart(window, BORDER_MM),
@@ -90,8 +87,8 @@ export function createRibbonBag(spec: RibbonBagSpec): BagDefinition {
       ...bowParts("bow-left", { xMm: leftSeam / 2 - 2, yMm: bowY }, bowTail),
       ...bowParts("bow-right", { xMm: (rightSeam + width) / 2 + 2, yMm: bowY }, bowTail),
     ],
-    colourRoles: ["body", "ribbon", "bow", "frill", "windowBorder", "lining"],
-    optionalComponents: ["ribbon", "bow", "frill"],
+    colourRoles: ["body", "ribbon", "bow", "windowBorder", "lining"],
+    optionalComponents: ["ribbon", "bow"],
     defaultAppearanceId: "rose-satin",
   };
 }

@@ -8,24 +8,42 @@ export interface Choice<T extends string> {
 
 interface ChoiceGroupProps<T extends string> {
   legend: string;
-  hideLegend?: boolean;
+  /** Tabs suit a list of names. Segments suit two or three short, equal choices. */
+  look: "tabs" | "segments";
   choices: readonly Choice<T>[];
   value: T;
   onChange: (value: T) => void;
 }
 
+const LOOKS = {
+  tabs: {
+    group: "flex flex-wrap gap-x-5",
+    choice:
+      "flex items-center gap-1.5 border-b-[1.5px] border-transparent py-1.5 text-muted " +
+      "hover:text-ink has-checked:border-ink has-checked:text-ink pointer-coarse:py-2.5",
+  },
+  segments: {
+    group: "grid auto-cols-fr grid-flow-col rounded-full bg-stage p-0.5",
+    choice:
+      "flex h-8 items-center justify-center rounded-full px-2 whitespace-nowrap text-muted " +
+      "hover:text-ink has-checked:bg-canvas has-checked:text-ink has-checked:shadow-sm " +
+      "pointer-coarse:h-10",
+  },
+};
+
 /** One choice out of several, built on native radio buttons for keyboard support. */
 export function ChoiceGroup<T extends string>(props: ChoiceGroupProps<T>) {
-  const { legend, hideLegend = false, choices, value, onChange } = props;
+  const { legend, look, choices, value, onChange } = props;
   const name = useId();
+  const styles = LOOKS[look];
   return (
     <fieldset>
-      <legend className={hideLegend ? "sr-only" : "mb-2 text-sm"}>{legend}</legend>
-      <div className="flex flex-wrap gap-2">
+      <legend className="sr-only">{legend}</legend>
+      <div className={styles.group}>
         {choices.map((choice) => (
           <label
             key={choice.value}
-            className="flex min-h-10 cursor-pointer items-center gap-2 rounded-md border border-line bg-surface px-3 text-sm hover:border-control has-checked:border-accent has-checked:bg-accent-soft has-checked:text-accent-strong has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
+            className={`cursor-pointer text-sm transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink ${styles.choice}`}
           >
             <input
               type="radio"

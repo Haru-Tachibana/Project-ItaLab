@@ -104,33 +104,6 @@ export function windowBorderPart(window: RectMm, borderMm: number): SurfacePart 
   };
 }
 
-/** A gathered trim around the window, drawn beneath the border. */
-export function frillPart(window: RectMm, depthMm: number): SurfacePart {
-  const targetScallopMm = 15;
-  const { xMm: x, yMm: y, widthMm: width, heightMm: height } = window;
-  const side = (lengthMm: number, stepX: number, stepY: number) => {
-    const count = Math.round(lengthMm / targetScallopMm);
-    const step = lengthMm / count;
-    const scallop = `a${step / 2} ${depthMm} ${stepY === 0 ? 0 : 90} 0 1 ${stepX * step} ${stepY * step}`;
-    return Array.from({ length: count }, () => scallop).join(" ");
-  };
-  return {
-    id: "frill",
-    type: "surface",
-    colourRole: "frill",
-    usesMaterial: false,
-    component: "frill",
-    pathData: [
-      `M${x} ${y}`,
-      side(width, 1, 0),
-      side(height, 0, 1),
-      side(width, -1, 0),
-      side(height, 0, -1),
-      "Z",
-    ].join(" "),
-  };
-}
-
 export function zipParts(startX: number, endX: number, y: number): BagPart[] {
   return [
     {

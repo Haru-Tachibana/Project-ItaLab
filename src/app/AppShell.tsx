@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from "react-router";
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation, type Location } from "react-router";
 import { DESIGN_STEPS } from "@/config/navigation";
 import { strings } from "@/i18n";
 
@@ -9,55 +9,65 @@ const MAIN_LINKS = [
   { to: "/help", label: strings.nav.help },
 ];
 
+const LINK_STYLE =
+  "block py-2 whitespace-nowrap text-muted transition-colors hover:text-ink aria-[current=page]:text-ink";
+
+/** The first page of every visit shares one key, so its path is used to tell visits apart. */
+function scrollKey({ key, pathname }: Location): string {
+  return key === "default" ? pathname : key;
+}
+
 export function AppShell() {
   const { pathname } = useLocation();
   const isDesigning = DESIGN_STEPS.some((step) => step.path === pathname);
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-7xl flex-col px-4 sm:px-6">
+    <div className="mx-auto min-h-dvh max-w-[90rem] px-4 sm:px-8">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-3"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-canvas focus:p-3"
       >
         {strings.common.skipToContent}
       </a>
-      <header className="flex flex-wrap items-center justify-between gap-x-6 border-b border-line py-3">
-        <Link to="/" className="py-2 text-xl font-semibold text-accent-strong">
+      <header className="flex flex-wrap items-center gap-x-6 py-3 text-[0.8125rem] lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <Link to="/" className="mr-auto py-1 text-lg font-semibold tracking-tight">
           {strings.common.brand}
         </Link>
-        <nav aria-label={strings.nav.label} className="flex flex-wrap gap-x-5 text-sm">
+        {isDesigning && <StepNavigation />}
+        <nav
+          aria-label={strings.nav.label}
+          className="flex gap-x-4 sm:gap-x-6 lg:col-start-3 lg:justify-self-end"
+        >
           {MAIN_LINKS.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              className="py-2 text-muted hover:text-ink aria-[current=page]:text-accent-strong"
-            >
+            <NavLink key={link.to} to={link.to} className={LINK_STYLE}>
               {link.label}
             </NavLink>
           ))}
         </nav>
       </header>
-      {isDesigning && <StepNavigation />}
-      <main id="main" className="flex-1 py-8">
+      <main id="main" className="pt-2 pb-12 lg:pt-4">
         <Outlet />
       </main>
-      <ScrollRestoration />
+      <ScrollRestoration getKey={scrollKey} />
     </div>
   );
 }
 
+/** Sits in the middle of the header on wide screens and on its own row below it otherwise. */
 function StepNavigation() {
   return (
-    <nav aria-label={strings.nav.steps} className="overflow-x-auto border-b border-line">
-      <ol className="flex min-w-max gap-6 text-sm">
-        {DESIGN_STEPS.map((step, index) => (
+    <nav
+      aria-label={strings.nav.steps}
+      className="order-last -mx-4 w-[calc(100%+2rem)] overflow-x-auto px-4 lg:order-none lg:mx-0 lg:w-auto lg:px-0"
+    >
+      <ol className="flex min-w-max gap-6">
+        {DESIGN_STEPS.map((step) => (
           <li key={step.id}>
             <NavLink
               end
               to={step.path}
-              className="flex gap-1.5 border-b-2 border-transparent py-3 text-muted hover:text-ink aria-[current=page]:border-accent aria-[current=page]:font-medium aria-[current=page]:text-accent-strong"
+              className={`${LINK_STYLE} border-b-[1.5px] border-transparent aria-[current=page]:border-ink aria-[current=page]:font-medium`}
             >
-              <span className="tabular-nums">{index + 1}</span>
               {strings.steps[step.id]}
             </NavLink>
           </li>

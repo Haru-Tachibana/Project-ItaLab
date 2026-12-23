@@ -25,6 +25,7 @@ export function BagPreview({ model, label, className = "", children }: BagPrevie
           <Stage width={size.width} height={size.height} listening={false}>
             <Layer>
               <DesignScene
+                hasGroundShadow
                 model={model}
                 viewport={fitViewport(bagDrawingBounds(model.bag), size, PREVIEW_PADDING_PX)}
               >

@@ -1,6 +1,6 @@
 import { strings } from "@/i18n";
 import { useDesignStore } from "@/stores/designStore";
-import { buttonStyles } from "../common/buttonStyles";
+import { IconButton } from "../common/IconButton";
 
 export function HistoryButtons() {
   const canUndo = useDesignStore((state) => state.history.past.length > 0);
@@ -8,13 +8,9 @@ export function HistoryButtons() {
   const undo = useDesignStore((state) => state.undo);
   const redo = useDesignStore((state) => state.redo);
   return (
-    <>
-      <button type="button" className={buttonStyles.secondary} disabled={!canUndo} onClick={undo}>
-        {strings.common.undo}
-      </button>
-      <button type="button" className={buttonStyles.secondary} disabled={!canRedo} onClick={redo}>
-        {strings.common.redo}
-      </button>
-    </>
+    <div className="flex">
+      <IconButton icon="undo" label={strings.common.undo} disabled={!canUndo} onClick={undo} />
+      <IconButton icon="redo" label={strings.common.redo} disabled={!canRedo} onClick={redo} />
+    </div>
   );
 }

@@ -39,9 +39,9 @@ export function LayoutRenderer(props: LayoutRendererProps) {
   );
 }
 
-const OUTLINE_COLOUR = "#A34F63";
-const OUTLINE_WIDTH_MM = 2.4;
-const OUTLINE_HALO_WIDTH_MM = 4;
+const OUTLINE_COLOUR = "#1F1B1A";
+const OUTLINE_WIDTH_MM = 1;
+const OUTLINE_HALO_WIDTH_MM = 2.6;
 
 /** Drawn last, so the selection stays visible beneath overlapping items. */
 function SelectionOutline({ slot }: { slot: MerchandiseSlot }) {

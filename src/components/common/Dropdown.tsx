@@ -11,13 +11,13 @@ interface DropdownProps<T extends string> {
 export function Dropdown<T extends string>({ label, choices, value, onChange }: DropdownProps<T>) {
   const id = useId();
   return (
-    <div className="flex items-center gap-2 text-sm">
+    <div className="flex items-center gap-1.5 text-sm">
       <label htmlFor={id} className="text-muted">
         {label}
       </label>
       <select
         id={id}
-        className="h-10 rounded-md border border-control bg-surface px-2"
+        className="h-9 rounded-full bg-transparent pr-1 hover:bg-stage pointer-coarse:h-11"
         value={value}
         onChange={(event) => {
           const selected = choices.find((choice) => choice.value === event.target.value);
