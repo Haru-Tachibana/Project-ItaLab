@@ -6,7 +6,7 @@ import {
   type OptionalComponent,
   type PatternTarget,
 } from "@/domain/bag";
-import type { BagAppearance } from "@/domain/design";
+import { isSameAppearance, type BagAppearance } from "@/domain/design";
 import type { PatternSettings } from "@/domain/pattern";
 import type { EditDesign } from "../designStore";
 
@@ -59,7 +59,7 @@ export function createAppearanceSlice(edit: EditDesign): AppearanceSlice {
       edit("reset-appearance", (design) => {
         const bag = bagRegistry.get(design.bagId);
         const { appearance } = appearanceRegistry.get(bag.defaultAppearanceId);
-        return design.appearance === appearance ? design : { ...design, appearance };
+        return isSameAppearance(design.appearance, appearance) ? design : { ...design, appearance };
       }),
   };
 }

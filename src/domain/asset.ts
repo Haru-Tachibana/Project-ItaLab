@@ -13,6 +13,7 @@ export interface AssetMetadata {
  * The original is kept unchanged beside the cropped version.
  */
 export interface Asset extends AssetMetadata {
+  createdAt: number;
   originalImage: Blob;
   croppedImage: Blob;
   crop: PictureCrop;

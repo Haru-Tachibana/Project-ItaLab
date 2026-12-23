@@ -1,6 +1,10 @@
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, type Location } from "react-router";
+import { LoadingMark } from "@/components/common/LoadingMark";
+import { SaveBar } from "@/components/project/SaveBar";
 import { DESIGN_STEPS } from "@/config/navigation";
 import { strings } from "@/i18n";
+import { useProjectStore } from "@/stores/projectStore";
+import { useSaveBeforeLeaving } from "@/stores/useSaveBeforeLeaving";
 
 const MAIN_LINKS = [
   { to: "/designs", label: strings.nav.myDesigns },
@@ -19,6 +23,8 @@ function scrollKey({ key, pathname }: Location): string {
 
 export function AppShell() {
   const { pathname } = useLocation();
+  const isReady = useProjectStore((state) => state.isReady);
+  useSaveBeforeLeaving();
   const isDesigning = DESIGN_STEPS.some((step) => step.path === pathname);
 
   return (
@@ -32,14 +38,20 @@ export function AppShell() {
           {strings.common.skipToContent}
         </a>
         <header className="flex flex-wrap items-center gap-x-6 py-3 text-[0.8125rem] lg:grid lg:grid-cols-[1fr_auto_1fr]">
-          <Link to="/" className="group mr-auto flex items-center gap-2 font-display text-2xl">
-            <img
-              src="/logo.svg"
-              alt=""
-              className="size-11 transition-transform group-hover:-rotate-12"
-            />
-            {strings.common.brand}
-          </Link>
+          <div className="contents lg:flex lg:items-center lg:gap-6">
+            <Link
+              to="/"
+              className="group mr-auto lg:mr-0 flex items-center gap-2 font-display text-2xl"
+            >
+              <img
+                src="/logo.svg"
+                alt=""
+                className="size-11 transition-transform group-hover:-rotate-12"
+              />
+              {strings.common.brand}
+            </Link>
+            {isDesigning && <SaveBar />}
+          </div>
           {isDesigning && <StepNavigation />}
           <nav
             aria-label={strings.nav.label}
@@ -53,7 +65,7 @@ export function AppShell() {
           </nav>
         </header>
         <main id="main" className="pt-2 pb-12 lg:pt-4">
-          <Outlet />
+          {isReady ? <Outlet /> : <LoadingMark />}
         </main>
         <ScrollRestoration getKey={scrollKey} />
       </div>

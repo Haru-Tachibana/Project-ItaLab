@@ -13,6 +13,8 @@ interface EditorStore {
   setAssignmentMode: (mode: AssignmentMode) => void;
   pickSlot: (slotId: string | null) => void;
   toggleMixedAsset: (assetId: string) => void;
+  /** Clears everything that belonged to the previous design. */
+  reset: () => void;
 }
 
 export const useEditorStore = create<EditorStore>()((set) => ({
@@ -27,4 +29,5 @@ export const useEditorStore = create<EditorStore>()((set) => ({
         ? mixedAssetIds.filter((id) => id !== assetId)
         : [...mixedAssetIds, assetId],
     })),
+  reset: () => set({ pickedSlotId: null, mixedAssetIds: [] }),
 }));

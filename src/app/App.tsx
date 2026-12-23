@@ -2,6 +2,8 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import { strings } from "@/i18n";
 import { CataloguePage } from "@/pages/catalogue/CataloguePage";
 import { ConfigurePage } from "@/pages/configure/ConfigurePage";
+import { DesignDetailsPage } from "@/pages/designs/DesignDetailsPage";
+import { MyDesignsPage } from "@/pages/designs/MyDesignsPage";
 import { LandingPage } from "@/pages/landing/LandingPage";
 import { LayoutPage } from "@/pages/layout/LayoutPage";
 import { MerchandisePage } from "@/pages/merchandise/MerchandisePage";
@@ -26,8 +28,8 @@ const router = createBrowserRouter([
       { path: "/design/editor", element: <PlaceholderPage title={strings.steps.editor} /> },
       { path: "/design/preview", element: <PlaceholderPage title={strings.steps.preview} /> },
       { path: "/design/export", element: <PlaceholderPage title={strings.steps.export} /> },
-      { path: "/designs", element: <PlaceholderPage title={strings.nav.myDesigns} /> },
-      { path: "/designs/:id", element: <PlaceholderPage title={strings.designDetails.title} /> },
+      { path: "/designs", element: <MyDesignsPage /> },
+      { path: "/designs/:id", element: <DesignDetailsPage /> },
       { path: "/library", element: <PlaceholderPage title={strings.nav.library} /> },
       { path: "/settings", element: <PlaceholderPage title={strings.nav.settings} /> },
       { path: "/help", element: <PlaceholderPage title={strings.nav.help} /> },

@@ -1,0 +1,63 @@
+import { useNavigate } from "react-router";
+import { buttonStyles } from "@/components/common/buttonStyles";
+import { Kaomoji } from "@/components/common/Decorations";
+import { LoadingMark } from "@/components/common/LoadingMark";
+import { PageHeading } from "@/components/common/PageHeading";
+import { DesignCard } from "@/components/project/DesignCard";
+import { DraftNotice } from "@/components/project/DraftNotice";
+import { StorageFailureNotice } from "@/components/project/StorageFailureNotice";
+import { useDraftGuard } from "@/components/project/useDraftGuard";
+import { strings } from "@/i18n";
+import { useLibrary } from "@/stores/libraryStore";
+import { useProjectStore } from "@/stores/projectStore";
+
+export function MyDesignsPage() {
+  const navigate = useNavigate();
+  const { designs, unreadableCount, failure, refresh } = useLibrary();
+  const projectFailure = useProjectStore((state) => state.failure);
+  const startNew = useProjectStore((state) => state.startNew);
+  const { guard, dialog } = useDraftGuard();
+
+  const createDesign = async () => {
+    if (await startNew()) {
+      await navigate("/design");
+    }
+  };
+
+  return (
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <PageHeading title={strings.nav.myDesigns} intro={strings.designs.intro} />
+        <button
+          type="button"
+          className={buttonStyles.primary}
+          onClick={() => guard(() => void createDesign())}
+        >
+          {strings.designs.startNew}
+        </button>
+        {dialog}
+      </div>
+      <StorageFailureNotice reason={failure ?? projectFailure} />
+      <DraftNotice onAdded={() => void refresh()} />
+      {unreadableCount > 0 && (
+        <p className="text-sm text-muted">{strings.designs.unreadable(unreadableCount)}</p>
+      )}
+      {designs === null && <LoadingMark />}
+      {designs?.length === 0 && !failure && (
+        <div className="flex flex-col items-center gap-4 py-16 text-center">
+          <img src="/logo.svg" alt="" className="size-28" />
+          <p>
+            {strings.designs.empty} <Kaomoji text={strings.designs.emptyKaomoji} />
+          </p>
+        </div>
+      )}
+      <ul className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {designs?.map((design) => (
+          <li key={design.id}>
+            <DesignCard design={design} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

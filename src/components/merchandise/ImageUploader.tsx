@@ -31,11 +31,17 @@ export function ImageUploadTile() {
 /** Says which files work, and explains any that could not be used. */
 export function ImageUploadNotes() {
   const failures = useAssetStore((state) => state.failures);
+  const missingCount = useAssetStore((state) => state.missingCount);
   return (
     <>
       <p className="text-xs leading-relaxed text-muted">
         {strings.images.formats(MAXIMUM_IMAGE_MEGABYTES)}
       </p>
+      {missingCount > 0 && (
+        <p role="alert" className="text-sm text-berry">
+          {strings.saving.missingPictures(missingCount)}
+        </p>
+      )}
       {failures.length > 0 && (
         <ul role="alert" className="space-y-1 text-sm text-berry">
           {failures.map((failure, index) => (

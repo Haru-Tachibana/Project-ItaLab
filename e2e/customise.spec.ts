@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { previewPixels } from "./helpers";
 
 const ROUTES = [
   "/",
@@ -26,13 +27,6 @@ function collectErrors(page: Page): string[] {
     }
   });
   return errors;
-}
-
-function previewPixels(page: Page): Promise<string> {
-  return page
-    .getByRole("img", { name: /包包预览/ })
-    .locator("canvas")
-    .evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL());
 }
 
 test("a visitor chooses a bag and customises it", async ({ page }) => {

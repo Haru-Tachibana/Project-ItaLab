@@ -1,27 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-
-/** Creates a two-colour PNG in the browser, so that crops and rotations change its pixels. */
-async function createPicture(page: Page, name: string, colours: [string, string]) {
-  const dataUrl = await page.evaluate(([left, right]) => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 1800;
-    canvas.height = 1200;
-    const context = canvas.getContext("2d");
-    if (!context) {
-      throw new Error("Canvas is not available");
-    }
-    context.fillStyle = left;
-    context.fillRect(0, 0, 900, 1200);
-    context.fillStyle = right;
-    context.fillRect(900, 0, 900, 1200);
-    return canvas.toDataURL("image/png");
-  }, colours);
-  return {
-    name,
-    mimeType: "image/png",
-    buffer: Buffer.from(dataUrl.split(",")[1] ?? "", "base64"),
-  };
-}
+import { createPicture } from "./helpers";
 
 function panelPixels(page: Page): Promise<string> {
   return page

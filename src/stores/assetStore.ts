@@ -3,7 +3,9 @@ import { create } from "zustand";
 import type { ImageSize, PictureCrop } from "@/domain/crop";
 import {
   closePicture,
+  loadStoredPictures,
   openPicture,
+  releasePictures,
   saveCroppedPicture,
   type CroppedPicture,
   type PendingPicture,
@@ -23,6 +25,10 @@ interface AssetStore {
   confirmedIds: readonly string[];
   isBusy: boolean;
   failures: readonly PictureFailure[];
+  /** Pictures of the open design that storage no longer has. */
+  missingCount: number;
+  /** Loads the pictures of a design that was just opened and releases all others. */
+  loadPictures: (assetIds: readonly string[]) => Promise<void>;
   openFiles: (files: readonly File[]) => Promise<void>;
   confirmCrop: (crop: PictureCrop, frame: ImageSize) => Promise<void>;
   /** Skips the picture in the crop window without adding it. */
@@ -50,6 +56,21 @@ export const useAssetStore = create<AssetStore>()((set, get) => {
     confirmedIds: [],
     isBusy: false,
     failures: [],
+    missingCount: 0,
+
+    loadPictures: async (assetIds) => {
+      const previous = get().assets;
+      const kept = Object.fromEntries(
+        Object.entries(previous).filter(([id]) => assetIds.includes(id)),
+      );
+      const loaded = await loadStoredPictures(
+        assetIds.filter((id) => !(id in kept)),
+        assetRepository,
+      );
+      const assets = { ...kept, ...loaded };
+      set({ assets, missingCount: assetIds.length - Object.keys(assets).length, failures: [] });
+      releasePictures(Object.fromEntries(Object.entries(previous).filter(([id]) => !(id in kept))));
+    },
 
     openFiles: async (files) => {
       set({ isBusy: true, failures: [] });

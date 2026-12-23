@@ -6,6 +6,9 @@ const ICON_PATHS = {
   previous: "M12 5 7 10 12 15",
   next: "M8 5 13 10 8 15",
   rotate: "M15.5 10 a5.5 5.5 0 1 1 -2 -4.2 M13.8 2.8 V6 H10.6",
+  rename: "M4 16 L4.8 12.6 L13 4.4 a1.6 1.6 0 0 1 2.6 2.6 L7.4 15.2 Z M11.6 5.8 L14.2 8.4",
+  duplicate: "M7.5 7.5 h8.5 v8.5 h-8.5 Z M12.5 7.5 V4 H4 v8.5 H7.5",
+  remove: "M4 6 H16 M8 6 V4 h4 v2 M5.5 6 L6.3 16 h7.4 L14.5 6 M8.5 9 V13 M11.5 9 V13",
 } as const;
 
 export type IconName = keyof typeof ICON_PATHS;

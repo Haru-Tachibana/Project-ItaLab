@@ -101,3 +101,33 @@ export function createDesign(input: {
     schemaVersion: DESIGN_SCHEMA_VERSION,
   };
 }
+
+/** An independent copy that shares its pictures with the original. */
+export function duplicateDesign(
+  design: Design,
+  copy: { id: string; name: string; now: number },
+): Design {
+  return { ...design, id: copy.id, name: copy.name, createdAt: copy.now, updatedAt: copy.now };
+}
+
+/** Compares by value, because a design restored from storage never shares objects with config. */
+export function isSameAppearance(first: BagAppearance, second: BagAppearance): boolean {
+  if (first === second) {
+    return true;
+  }
+  const pattern = first.pattern;
+  return (
+    first.materialId === second.materialId &&
+    COLOUR_ROLES.every((role) => first.colours[role] === second.colours[role]) &&
+    OPTIONAL_COMPONENTS.every(
+      (component) => first.visibleComponents[component] === second.visibleComponents[component],
+    ) &&
+    pattern.type === second.pattern.type &&
+    pattern.colour === second.pattern.colour &&
+    pattern.sizeMm === second.pattern.sizeMm &&
+    pattern.density === second.pattern.density &&
+    PATTERN_TARGETS.every(
+      (target) => first.patternTargets.includes(target) === second.patternTargets.includes(target),
+    )
+  );
+}

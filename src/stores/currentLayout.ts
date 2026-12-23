@@ -28,15 +28,20 @@ function slotsOf(template: LayoutTemplate): MerchandiseSlot[] {
   return resolveLayout(template, panelRegistry.get(template.panelId), merchandiseRegistry.get);
 }
 
-/** The current layout outside React, for use in store actions. */
-export function getCurrentLayout(): CurrentLayout {
-  const arrangement = currentArrangement(selectDesign(useDesignStore.getState()));
-  if (!arrangement?.templateId) {
+/** The layout of any design. A template that no longer exists counts as none selected. */
+export function layoutOf(design: Design): CurrentLayout {
+  const arrangement = currentArrangement(design);
+  if (!arrangement?.templateId || !layoutRegistry.has(arrangement.templateId)) {
     return { template: null, slots: NO_SLOTS, content: NO_CONTENT };
   }
   const template = layoutRegistry.get(arrangement.templateId);
   const content = arrangement.contentByTemplate[template.id] ?? NO_CONTENT;
   return { template, slots: slotsOf(template), content };
+}
+
+/** The current layout outside React, for use in store actions. */
+export function getCurrentLayout(): CurrentLayout {
+  return layoutOf(selectDesign(useDesignStore.getState()));
 }
 
 export function useCurrentLayout(): CurrentLayout {
@@ -49,7 +54,8 @@ export function useCurrentLayout(): CurrentLayout {
       ? (arrangement.contentByTemplate[arrangement.templateId] ?? NO_CONTENT)
       : NO_CONTENT;
   });
-  const template = templateId ? layoutRegistry.get(templateId) : null;
+  const template =
+    templateId && layoutRegistry.has(templateId) ? layoutRegistry.get(templateId) : null;
   const slots = useMemo(() => (template ? slotsOf(template) : NO_SLOTS), [template]);
   return { template, slots, content };
 }

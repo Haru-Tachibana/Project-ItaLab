@@ -1,6 +1,6 @@
 import { appearanceRegistry } from "@/config/appearances";
 import { bagRegistry } from "@/config/bags";
-import type { BagAppearance, Design } from "@/domain/design";
+import { isSameAppearance, type BagAppearance, type Design } from "@/domain/design";
 import type { EditDesign } from "../designStore";
 
 export interface BagSlice {
@@ -10,7 +10,10 @@ export interface BagSlice {
 /** True while the user has not changed the look the current bag came with. */
 function hasDefaultAppearance(design: Design): boolean {
   const bag = bagRegistry.get(design.bagId);
-  return design.appearance === appearanceRegistry.get(bag.defaultAppearanceId).appearance;
+  return isSameAppearance(
+    design.appearance,
+    appearanceRegistry.get(bag.defaultAppearanceId).appearance,
+  );
 }
 
 /**

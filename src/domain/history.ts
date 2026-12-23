@@ -57,3 +57,13 @@ export function redo<T>(history: History<T>): History<T> {
     lastEdit: null,
   };
 }
+
+/** Changes every step alike, for properties that undo must not touch, such as a name. */
+export function mapHistory<T>(history: History<T>, change: (step: T) => T): History<T> {
+  return {
+    ...history,
+    past: history.past.map(change),
+    present: change(history.present),
+    future: history.future.map(change),
+  };
+}

@@ -95,11 +95,43 @@ export async function saveCroppedPicture(
     heightPx: image.naturalHeight,
   };
   try {
-    await repository.save({ ...metadata, originalImage: file, croppedImage, crop });
+    await repository.save({
+      ...metadata,
+      createdAt: Date.now(),
+      originalImage: file,
+      croppedImage,
+      crop,
+    });
   } catch (error) {
     console.error("Could not store image", error);
     URL.revokeObjectURL(image.src);
     return failed(file, "cannot-store");
   }
   return { ok: true, value: { metadata, image } };
+}
+
+/** Loads the cropped pictures with these IDs. Any that are missing or damaged are left out. */
+export async function loadStoredPictures(
+  assetIds: readonly string[],
+  repository: IAssetRepository,
+): Promise<Record<string, CroppedPicture>> {
+  const pictures: Record<string, CroppedPicture> = {};
+  // One at a time, because each record also carries its full-size original.
+  for (const assetId of assetIds) {
+    try {
+      const asset = await repository.find(assetId);
+      if (asset) {
+        const { id, fileName, widthPx, heightPx } = asset;
+        const image = await loadImage(asset.croppedImage);
+        pictures[assetId] = { metadata: { id, fileName, widthPx, heightPx }, image };
+      }
+    } catch (error) {
+      console.error("Could not load a stored picture", error);
+    }
+  }
+  return pictures;
+}
+
+export function releasePictures(pictures: Readonly<Record<string, CroppedPicture>>): void {
+  Object.values(pictures).forEach(({ image }) => URL.revokeObjectURL(image.src));
 }
