@@ -17,8 +17,8 @@ interface MerchandiseRendererProps {
   onSelect?: (slotId: string) => void;
 }
 
-const EMPTY_FILL = "rgba(255, 253, 250, 0.86)";
-const EMPTY_STROKE = "#8F8377";
+const EMPTY_FILL = "rgba(251, 211, 221, 0.9)";
+const EMPTY_STROKE = "#D98BA3";
 const ITEM_EDGE = "rgba(0, 0, 0, 0.28)";
 const EDGE_WIDTH_MM = 0.6;
 

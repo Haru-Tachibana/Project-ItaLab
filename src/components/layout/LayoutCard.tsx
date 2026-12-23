@@ -38,7 +38,7 @@ export const LayoutCard = memo(function LayoutCard(props: LayoutCardProps) {
       className="group flex w-full flex-col text-left"
       onClick={() => onSelect(template.id)}
     >
-      <span className="block w-full rounded-2xl border-[1.5px] border-transparent bg-stage p-2.5 sm:p-4 transition-colors group-hover:bg-stage-strong group-aria-pressed:border-ink">
+      <span className="block w-full rounded-2xl border-[1.5px] border-transparent bg-stage p-2.5 sm:p-4 transition-colors group-hover:bg-stage-strong group-aria-pressed:border-accent">
         <PanelStage panel={panelRegistry.get(template.panelId)} appearance={appearance}>
           <LayoutRenderer slots={slots} content={NO_CONTENT} images={NO_IMAGES} showEmptySlots />
         </PanelStage>

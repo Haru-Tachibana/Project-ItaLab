@@ -5,7 +5,7 @@ const SHAPE =
 /** Shared by buttons and links that look like buttons. */
 export const buttonStyles = {
   /** The one main action in a view. */
-  primary: `${SHAPE} bg-ink px-5 font-medium text-white hover:bg-ink/85`,
+  primary: `${SHAPE} bg-accent px-5 font-medium text-white hover:bg-accent-strong`,
   /** Other actions that need a visible button. */
   secondary: `${SHAPE} bg-stage px-4 hover:bg-stage-strong`,
   /** Quiet actions beside stronger ones. */

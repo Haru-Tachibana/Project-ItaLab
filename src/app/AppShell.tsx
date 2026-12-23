@@ -30,7 +30,8 @@ export function AppShell() {
         {strings.common.skipToContent}
       </a>
       <header className="flex flex-wrap items-center gap-x-6 py-3 text-[0.8125rem] lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        <Link to="/" className="mr-auto py-1 text-lg font-semibold tracking-tight">
+        <Link to="/" className="mr-auto flex items-center gap-2 font-display text-2xl">
+          <img src="/logo.svg" alt="" className="size-9" />
           {strings.common.brand}
         </Link>
         {isDesigning && <StepNavigation />}
@@ -66,7 +67,7 @@ function StepNavigation() {
             <NavLink
               end
               to={step.path}
-              className={`${LINK_STYLE} border-b-[1.5px] border-transparent aria-[current=page]:border-ink aria-[current=page]:font-medium`}
+              className={`${LINK_STYLE} border-b-[1.5px] border-transparent aria-[current=page]:border-accent aria-[current=page]:font-medium`}
             >
               {strings.steps[step.id]}
             </NavLink>

@@ -81,6 +81,6 @@ export function createLargeWindowBag(spec: LargeWindowBagSpec): BagDefinition {
     ],
     colourRoles: ["body", "bow", "windowBorder", "lining"],
     optionalComponents: ["bow"],
-    defaultAppearanceId: "pearl-nylon",
+    defaultAppearanceId: "cream-nylon",
   };
 }

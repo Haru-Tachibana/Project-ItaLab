@@ -35,7 +35,7 @@ export function SampleCanvas({ colour, material, pattern }: SampleCanvasProps) {
       paintPattern(context, pattern, bounds);
     }
     if (material) {
-      paintMaterial(context, material, bounds);
+      paintMaterial(context, material, bounds, colour);
     }
   }, [colour, material, pattern]);
 

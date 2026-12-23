@@ -20,13 +20,13 @@ const LOOKS = {
     group: "flex flex-wrap gap-x-5",
     choice:
       "flex items-center gap-1.5 border-b-[1.5px] border-transparent py-1.5 text-muted " +
-      "hover:text-ink has-checked:border-ink has-checked:text-ink pointer-coarse:py-2.5",
+      "hover:text-ink has-checked:border-accent has-checked:text-ink pointer-coarse:py-2.5",
   },
   segments: {
     group: "grid auto-cols-fr grid-flow-col rounded-full bg-stage p-0.5",
     choice:
       "flex h-8 items-center justify-center rounded-full px-2 whitespace-nowrap text-muted " +
-      "hover:text-ink has-checked:bg-canvas has-checked:text-ink has-checked:shadow-sm " +
+      "hover:text-ink has-checked:bg-canvas has-checked:text-accent has-checked:shadow-sm " +
       "pointer-coarse:h-10",
   },
 };

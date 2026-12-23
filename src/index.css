@@ -3,14 +3,22 @@
 @theme {
   --font-sans: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
 
-  --color-canvas: #ffffff;
-  --color-stage: #f4f2f0;
-  --color-stage-strong: #e9e5e2;
-  --color-line: #e8e4e1;
-  --color-control: #8c847f;
-  --color-ink: #1f1b1a;
-  --color-muted: #6f6762;
-  --color-accent: #a34f63;
+  --font-display: "ZCOOL KuaiLe", var(--font-sans);
+
+  --color-canvas: #fffbfa;
+  --color-stage: #fdebef;
+  --color-stage-strong: #fadbe3;
+  --color-line: #f4dce2;
+  --color-control: #9d7a87;
+  --color-ink: #4b2e39;
+  --color-muted: #806070;
+  --color-accent: #c2416a;
+  --color-accent-strong: #a83258;
+
+  /* Companions to the pink, for decoration only. */
+  --color-lilac: #efe8fb;
+  --color-butter: #fff3d3;
+  --color-mint: #e2f4ea;
 }
 
 @layer base {
@@ -27,6 +35,7 @@
   h1,
   h2,
   h3 {
+    font-family: var(--font-display);
     text-wrap: balance;
   }
 
@@ -42,11 +51,24 @@
   }
 }
 
+/* The backdrop behind a bag: soft white polka dots on pink. */
+@layer components {
+  .stage-dots {
+    background-image:
+      radial-gradient(circle, rgb(255 255 255 / 0.75) 3px, transparent 3.5px),
+      radial-gradient(circle, rgb(255 255 255 / 0.75) 3px, transparent 3.5px);
+    background-position:
+      0 0,
+      18px 18px;
+    background-size: 36px 36px;
+  }
+}
+
 /* Native sliders share no styling hooks, so each engine needs its own rules. */
 @layer components {
   .slider {
-    --track: linear-gradient(var(--color-ink), var(--color-ink)) 0 / var(--progress) 100% no-repeat
-      var(--color-stage-strong);
+    --track: linear-gradient(var(--color-accent), var(--color-accent)) 0 / var(--progress) 100%
+      no-repeat var(--color-stage-strong);
 
     appearance: none;
     height: 1.75rem;
@@ -56,14 +78,14 @@
   }
 
   .slider::-webkit-slider-runnable-track {
-    height: 2px;
-    border-radius: 1px;
+    height: 4px;
+    border-radius: 2px;
     background: var(--track);
   }
 
   .slider::-moz-range-track {
-    height: 2px;
-    border-radius: 1px;
+    height: 4px;
+    border-radius: 2px;
     background: var(--track);
   }
 
@@ -71,8 +93,8 @@
     appearance: none;
     height: 1rem;
     width: 1rem;
-    margin-top: calc(1px - 0.5rem);
-    border: 1.5px solid var(--color-ink);
+    margin-top: calc(2px - 0.5rem);
+    border: 2px solid var(--color-accent);
     border-radius: 50%;
     background: var(--color-canvas);
   }
@@ -81,7 +103,7 @@
     height: 1rem;
     width: 1rem;
     box-sizing: border-box;
-    border: 1.5px solid var(--color-ink);
+    border: 2px solid var(--color-accent);
     border-radius: 50%;
     background: var(--color-canvas);
   }

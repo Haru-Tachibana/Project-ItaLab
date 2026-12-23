@@ -6,6 +6,8 @@ import { strings } from "@/i18n";
 import { useDesignStore } from "@/stores/designStore";
 import { useCurrentSceneModel } from "@/stores/sceneModel";
 
+const FEATURE_COLOURS = ["bg-stage", "bg-butter", "bg-lilac", "bg-mint"];
+
 /** Visitors can recolour the bag straight away. It is their real design, not a sample. */
 export function LandingPage() {
   const model = useCurrentSceneModel();
@@ -21,7 +23,7 @@ export function LandingPage() {
           className="h-[52dvh] lg:h-[calc(100dvh-8rem)] lg:min-h-120"
         />
         <div>
-          <h1 className="text-3xl leading-tight font-semibold tracking-tight lg:text-[2.75rem] lg:leading-[1.2]">
+          <h1 className="text-3xl leading-tight lg:text-[2.75rem] lg:leading-[1.2]">
             {strings.landing.title.map((line) => (
               <span key={line} className="block">
                 {line}
@@ -49,10 +51,13 @@ export function LandingPage() {
       </section>
       <section>
         <h2 className="sr-only">{strings.landing.featuresTitle}</h2>
-        <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-          {strings.landing.features.map((feature) => (
-            <div key={feature.title}>
-              <dt className="font-medium">{feature.title}</dt>
+        <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {strings.landing.features.map((feature, index) => (
+            <div
+              key={feature.title}
+              className={`rounded-3xl p-6 ${FEATURE_COLOURS[index % FEATURE_COLOURS.length]}`}
+            >
+              <dt className="font-display text-lg">{feature.title}</dt>
               <dd className="mt-1.5 text-sm leading-relaxed text-muted">{feature.body}</dd>
             </div>
           ))}

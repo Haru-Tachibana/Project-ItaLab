@@ -69,7 +69,7 @@ function SwatchButton({ label, colour, isSelected, onClick, children }: SwatchBu
       aria-label={label}
       aria-pressed={isSelected}
       title={label}
-      className={`${SWATCH_RING} aria-pressed:border-ink`}
+      className={`${SWATCH_RING} aria-pressed:border-accent`}
       onClick={onClick}
     >
       <span className={SWATCH_FILL} style={{ backgroundColor: colour }}>
@@ -93,7 +93,7 @@ function CustomColourSwatch(props: {
     <label
       title={strings.configure.pickColour}
       data-selected={isSelected}
-      className={`${SWATCH_RING} relative cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-ink data-[selected=true]:border-ink`}
+      className={`${SWATCH_RING} relative cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-ink data-[selected=true]:border-accent`}
     >
       <span
         className={SWATCH_FILL}

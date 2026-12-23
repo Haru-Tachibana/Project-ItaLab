@@ -11,9 +11,9 @@ interface ControlSectionProps {
 export function ControlSection({ title, detail, children }: ControlSectionProps) {
   return (
     <section>
-      <h2 className="mb-3 font-medium">
+      <h2 className="mb-3 text-lg">
         {title}
-        {detail && <span className="ml-2 font-normal text-muted">{detail}</span>}
+        {detail && <span className="ml-2 font-sans text-sm text-muted">{detail}</span>}
       </h2>
       {children}
     </section>

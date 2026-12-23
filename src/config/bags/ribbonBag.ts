@@ -89,6 +89,6 @@ export function createRibbonBag(spec: RibbonBagSpec): BagDefinition {
     ],
     colourRoles: ["body", "ribbon", "bow", "windowBorder", "lining"],
     optionalComponents: ["ribbon", "bow"],
-    defaultAppearanceId: "rose-satin",
+    defaultAppearanceId: "cream-satin",
   };
 }

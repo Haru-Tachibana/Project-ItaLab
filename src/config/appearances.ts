@@ -8,39 +8,36 @@ export interface AppearancePreset {
 
 const DEFAULT_PATTERN: BagAppearance["pattern"] = {
   type: "solid",
-  colour: "#FFFFFF",
+  colour: "#F0C9D2",
   sizeMm: 8,
   density: 1,
 };
 
+/** Every bag starts out cream. Small steps in tone keep the parts distinguishable. */
+const CREAM_COLOURS: BagAppearance["colours"] = {
+  body: "#FAF4E8",
+  ribbon: "#F2E8DA",
+  bow: "#F2E8DA",
+  windowBorder: "#F2E8DA",
+  lining: "#FAF4E8",
+};
+
 export const appearanceRegistry = createRegistry<AppearancePreset>("appearance", [
   {
-    id: "rose-satin",
+    id: "cream-satin",
     appearance: {
       materialId: "satin",
-      colours: {
-        body: "#D3A0AE",
-        ribbon: "#8A2F47",
-        bow: "#8A2F47",
-        windowBorder: "#C48D9C",
-        lining: "#7A2438",
-      },
+      colours: CREAM_COLOURS,
       visibleComponents: { ribbon: true, bow: true },
       pattern: DEFAULT_PATTERN,
       patternTargets: ["body"],
     },
   },
   {
-    id: "pearl-nylon",
+    id: "cream-nylon",
     appearance: {
       materialId: "nylon",
-      colours: {
-        body: "#E3E1E4",
-        ribbon: "#9A8FB0",
-        bow: "#9A8FB0",
-        windowBorder: "#CBC8CE",
-        lining: "#F4F2F0",
-      },
+      colours: CREAM_COLOURS,
       visibleComponents: { ribbon: false, bow: false },
       pattern: DEFAULT_PATTERN,
       patternTargets: ["body"],

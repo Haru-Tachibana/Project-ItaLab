@@ -38,7 +38,7 @@ export function SurfaceShape({ pathData, colour, material, pattern }: SurfaceSha
       paintPattern(context, pattern, bounds);
     }
     if (material) {
-      paintMaterial(context, material, bounds);
+      paintMaterial(context, material, bounds, colour);
     }
     context.restore();
     context.globalAlpha *= material?.edgeOpacity ?? PLAIN_EDGE_OPACITY;

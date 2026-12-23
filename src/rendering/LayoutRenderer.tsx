@@ -39,7 +39,7 @@ export function LayoutRenderer(props: LayoutRendererProps) {
   );
 }
 
-const OUTLINE_COLOUR = "#1F1B1A";
+const OUTLINE_COLOUR = "#C2416A";
 const OUTLINE_WIDTH_MM = 1;
 const OUTLINE_HALO_WIDTH_MM = 2.6;
 

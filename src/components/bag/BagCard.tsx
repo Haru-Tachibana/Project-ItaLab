@@ -27,11 +27,11 @@ export function BagCard({ bag, isSelected, onSelect }: BagCardProps) {
 
   return (
     <article className="group relative">
-      <div className="rounded-3xl bg-stage p-5 transition-colors group-hover:bg-stage-strong">
+      <div className="stage-dots rounded-3xl bg-stage p-5 transition-colors group-hover:bg-stage-strong">
         <BagPreview model={model} label={bag.name} className="h-72" />
       </div>
       <div className="mt-4 flex items-baseline justify-between gap-2">
-        <h2 className="text-lg font-medium">
+        <h2 className="text-xl">
           {/* The button covers the whole card, so the picture can be clicked too. */}
           <button
             type="button"

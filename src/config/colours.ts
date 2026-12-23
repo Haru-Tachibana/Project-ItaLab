@@ -6,6 +6,7 @@ export interface ColourSwatch {
 /** Preset colours, ordered from light through warm to cool and dark. */
 export const COLOUR_SWATCHES: readonly ColourSwatch[] = [
   { name: "白色", hex: "#FFFFFF" },
+  { name: "奶白", hex: "#FAF4E8" },
   { name: "米杏", hex: "#F2E8DA" },
   { name: "奶黄", hex: "#E8CF8E" },
   { name: "樱粉", hex: "#F0C9D2" },

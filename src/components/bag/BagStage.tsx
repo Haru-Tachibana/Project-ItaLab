@@ -11,10 +11,10 @@ interface BagStageProps {
   children?: ReactNode;
 }
 
-/** The current bag, with its merchandise, on a large neutral backdrop. */
+/** The current bag, with its merchandise, on a large polka-dot backdrop. */
 export function BagStage({ model, label, className, children }: BagStageProps) {
   return (
-    <div className={`relative rounded-3xl bg-stage p-4 sm:p-8 ${className}`}>
+    <div className={`relative stage-dots rounded-3xl bg-stage p-4 sm:p-8 ${className}`}>
       <BagPreview model={model} label={label} className="size-full">
         <CurrentLayoutContents showEmptySlots={false} />
       </BagPreview>

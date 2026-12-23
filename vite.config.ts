@@ -6,6 +6,8 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
+  // Font files stay separate, so the browser downloads only the characters a page shows.
+  build: { assetsInlineLimit: (filePath) => (filePath.includes(".woff") ? false : undefined) },
   test: {
     environment: "jsdom",
     include: ["src/**/*.test.{ts,tsx}"],

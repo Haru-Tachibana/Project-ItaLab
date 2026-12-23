@@ -1,3 +1,4 @@
+import { shadeColour } from "@/domain/colour";
 import type { RectMm } from "@/domain/geometry";
 import type { MaterialDefinition, MaterialTexture, SheenStop } from "@/domain/material";
 
@@ -18,8 +19,9 @@ export function paintMaterial(
   context: CanvasRenderingContext2D,
   material: MaterialDefinition,
   bounds: RectMm,
+  surfaceColour: string,
 ): void {
-  paintSheen(context, material, bounds);
+  paintSheen(context, material, bounds, shadeColour(surfaceColour, -1));
   paintTexture(context, material, bounds);
 }
 
@@ -27,6 +29,7 @@ function paintSheen(
   context: CanvasRenderingContext2D,
   { sheen }: MaterialDefinition,
   bounds: RectMm,
+  shadowColour: string,
 ): void {
   const radians = (sheen.angleDegrees * Math.PI) / 180;
   const directionX = Math.cos(radians);
@@ -42,15 +45,16 @@ function paintSheen(
     centreY + directionY * reach,
   );
   for (const stop of sheen.stops) {
-    gradient.addColorStop(stop.offset, sheenColour(stop));
+    gradient.addColorStop(stop.offset, sheenColour(stop, shadowColour));
   }
   context.fillStyle = gradient;
   context.fillRect(bounds.xMm, bounds.yMm, bounds.widthMm, bounds.heightMm);
 }
 
-function sheenColour({ strength }: SheenStop): string {
-  const channel = strength >= 0 ? 255 : 0;
-  return `rgba(${channel}, ${channel}, ${channel}, ${Math.abs(strength)})`;
+function sheenColour({ strength }: SheenStop, shadowColour: string): string {
+  const colour = strength >= 0 ? "#FFFFFF" : shadowColour;
+  const alpha = Math.round(Math.abs(strength) * 255);
+  return colour + alpha.toString(16).padStart(2, "0");
 }
 
 function paintTexture(

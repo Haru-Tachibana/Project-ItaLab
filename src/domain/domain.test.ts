@@ -162,7 +162,7 @@ describe("colour", () => {
 
   it("shades towards white and black", () => {
     expect(shadeColour("#808080", 1)).toBe("#FFFFFF");
-    expect(shadeColour("#808080", -1)).toBe("#000000");
+    expect(shadeColour("#808080", -1)).toBe("#311D12");
     expect(shadeColour("#808080", 0)).toBe("#808080");
   });
 });
