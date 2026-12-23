@@ -3,6 +3,8 @@ import { strings } from "@/i18n";
 import { CataloguePage } from "@/pages/catalogue/CataloguePage";
 import { ConfigurePage } from "@/pages/configure/ConfigurePage";
 import { LandingPage } from "@/pages/landing/LandingPage";
+import { LayoutPage } from "@/pages/layout/LayoutPage";
+import { MerchandisePage } from "@/pages/merchandise/MerchandisePage";
 import { NotFoundPage } from "@/pages/notFound/NotFoundPage";
 import { PlaceholderPage } from "@/pages/placeholder/PlaceholderPage";
 import { AppShell } from "./AppShell";
@@ -16,10 +18,10 @@ const router = createBrowserRouter([
       { path: "/", element: <LandingPage /> },
       { path: "/design", element: <CataloguePage /> },
       { path: "/design/configure", element: <ConfigurePage /> },
-      { path: "/design/layout", element: <PlaceholderPage title={strings.steps.layout} /> },
+      { path: "/design/layout", element: <LayoutPage /> },
       {
         path: "/design/merchandise",
-        element: <PlaceholderPage title={strings.steps.merchandise} />,
+        element: <MerchandisePage />,
       },
       { path: "/design/editor", element: <PlaceholderPage title={strings.steps.editor} /> },
       { path: "/design/preview", element: <PlaceholderPage title={strings.steps.preview} /> },

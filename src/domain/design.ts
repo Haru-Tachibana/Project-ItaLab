@@ -36,6 +36,8 @@ export const bagAppearanceSchema = z.object({
 export const slotContentSchema = z.object({
   assetId: z.string(),
   crop: cropSettingsSchema,
+  /** Clockwise quarter turns of the picture within its slot. */
+  quarterTurns: z.number().int().min(0).max(3),
 });
 
 export const predefinedArrangementSchema = z.object({
@@ -74,6 +76,8 @@ export const designSchema = z.object({
   id: z.string(),
   name: z.string().min(1),
   bagId: z.string(),
+  /** Every picture added to this design, whether or not a slot shows it. */
+  assetIds: z.array(z.string()),
   appearance: bagAppearanceSchema,
   layout: layoutConfigurationSchema,
   createdAt: z.number(),
@@ -102,6 +106,7 @@ export function createDesign(input: {
     id: input.id,
     name: input.name,
     bagId: input.bagId,
+    assetIds: [],
     appearance: input.appearance,
     layout: { mode: "predefined", predefinedByPanel: {}, customByPanel: {}, fullPanel: null },
     createdAt: input.now,

@@ -9,12 +9,19 @@ import { SurfaceShape } from "./SurfaceShape";
 interface PanelRendererProps {
   panel: DisplayPanelDefinition;
   appearance: BagAppearance;
+  /** The clear film adds reflections. Close-up editing views leave it out. */
+  showFilm?: boolean;
   /** Panel contents, positioned in panel millimetres and clipped to the window. */
   children?: ReactNode;
 }
 
 /** Draws the display window: lining, contents, then the clear film on top. */
-export function PanelRenderer({ panel, appearance, children }: PanelRendererProps) {
+export function PanelRenderer({
+  panel,
+  appearance,
+  showFilm = true,
+  children,
+}: PanelRendererProps) {
   const pathData = panelPath(panel.shape, panel.size);
   const path = useMemo(() => new Path2D(pathData), [pathData]);
   const showsPattern = appearance.patternTargets.includes("lining");
@@ -27,10 +34,12 @@ export function PanelRenderer({ panel, appearance, children }: PanelRendererProp
         pattern={showsPattern ? appearance.pattern : undefined}
       />
       {children}
-      <Shape
-        listening={false}
-        sceneFunc={(context) => paintFilm(context, panel.size.widthMm, panel.size.heightMm)}
-      />
+      {showFilm && (
+        <Shape
+          listening={false}
+          sceneFunc={(context) => paintFilm(context, panel.size.widthMm, panel.size.heightMm)}
+        />
+      )}
     </Group>
   );
 }

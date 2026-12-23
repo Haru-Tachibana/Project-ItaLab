@@ -6,6 +6,7 @@ import { createHistory, recordEdit, redo, undo, type History } from "@/domain/hi
 import { createAppearanceSlice, type AppearanceSlice } from "./slices/appearanceSlice";
 import { createBagSlice, type BagSlice } from "./slices/bagSlice";
 import { createLayoutSlice, type LayoutSlice } from "./slices/layoutSlice";
+import { createMerchandiseSlice, type MerchandiseSlice } from "./slices/merchandiseSlice";
 
 /**
  * Applies an edit to the design and records it for undo.
@@ -19,7 +20,11 @@ interface HistorySlice {
   redo: () => void;
 }
 
-export type DesignStore = HistorySlice & BagSlice & AppearanceSlice & LayoutSlice;
+export type DesignStore = HistorySlice &
+  BagSlice &
+  AppearanceSlice &
+  LayoutSlice &
+  MerchandiseSlice;
 
 const DEFAULT_DESIGN_NAME = "未命名设计";
 
@@ -60,6 +65,7 @@ export const useDesignStore = create<DesignStore>()((set) => {
     ...createBagSlice(edit),
     ...createAppearanceSlice(edit),
     ...createLayoutSlice(edit),
+    ...createMerchandiseSlice(edit),
   };
 });
 

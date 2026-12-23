@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Layer, Stage } from "react-konva";
 import { bagDrawingBounds, type SceneModel } from "@/domain/scene";
 import { DesignScene } from "@/rendering/DesignScene";
@@ -8,12 +9,14 @@ interface BagPreviewProps {
   model: SceneModel;
   label: string;
   className?: string;
+  /** Contents of the display window, in panel millimetres. */
+  children?: ReactNode;
 }
 
 const PREVIEW_PADDING_PX = 8;
 
 /** A static picture of a bag that fills its container. */
-export function BagPreview({ model, label, className = "" }: BagPreviewProps) {
+export function BagPreview({ model, label, className = "", children }: BagPreviewProps) {
   const [containerRef, size] = useElementSize<HTMLDivElement>();
   return (
     <div className={`relative ${className}`} role="img" aria-label={label}>
@@ -24,7 +27,9 @@ export function BagPreview({ model, label, className = "" }: BagPreviewProps) {
               <DesignScene
                 model={model}
                 viewport={fitViewport(bagDrawingBounds(model.bag), size, PREVIEW_PADDING_PX)}
-              />
+              >
+                {children}
+              </DesignScene>
             </Layer>
           </Stage>
         )}

@@ -3,6 +3,7 @@ import {
   merchandiseFootprint,
   type MerchandiseCategory,
   type MerchandiseDefinition,
+  type MerchandiseGeometry,
   type Orientation,
 } from "./merchandise";
 import { usableArea, type DisplayPanelDefinition } from "./panel";
@@ -43,6 +44,7 @@ export interface MerchandiseSlot extends RectMm {
   id: string;
   definitionId: string;
   category: MerchandiseCategory;
+  geometry: MerchandiseGeometry;
   orientation: Orientation;
 }
 
@@ -53,6 +55,7 @@ const MAXIMUM_GAP_MM = 12;
 
 interface SizedItem extends LayoutItem, SizeMm {
   category: MerchandiseCategory;
+  geometry: MerchandiseGeometry;
 }
 
 /**
@@ -86,6 +89,7 @@ export function resolveLayout(
       ...item,
       ...merchandiseFootprint(definition, item.orientation),
       category: definition.category,
+      geometry: definition.geometry,
     };
   };
 
@@ -93,6 +97,7 @@ export function resolveLayout(
     id: `slot-${index + 1}`,
     definitionId: placed.definitionId,
     category: placed.category,
+    geometry: placed.geometry,
     orientation: placed.orientation,
     xMm: area.xMm + placed.xMm,
     yMm: area.yMm + placed.yMm,

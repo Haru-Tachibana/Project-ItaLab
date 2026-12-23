@@ -73,7 +73,9 @@ describe("designStore", () => {
     actions().selectTemplate(templateId);
     const design = current();
     const content = {
-      [templateId]: { "slot-1": { assetId: "a", crop: { centreX: 0.5, centreY: 0.5, zoom: 1 } } },
+      [templateId]: {
+        "slot-1": { assetId: "a", crop: { centreX: 0.5, centreY: 0.5, zoom: 1 }, quarterTurns: 0 },
+      },
     };
     useDesignStore.setState({
       history: createHistory({

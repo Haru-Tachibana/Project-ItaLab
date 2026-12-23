@@ -1,8 +1,10 @@
-import { Link } from "react-router";
 import { AppearanceControls } from "@/components/bag/AppearanceControls";
 import { BagPreview } from "@/components/bag/BagPreview";
 import { buttonStyles } from "@/components/common/buttonStyles";
 import { PageHeading } from "@/components/common/PageHeading";
+import { StepLinks } from "@/components/common/StepLinks";
+import { HistoryButtons } from "@/components/editor/HistoryButtons";
+import { CurrentLayoutContents } from "@/components/layout/CurrentLayoutContents";
 import { strings } from "@/i18n";
 import { useDesignStore } from "@/stores/designStore";
 import { useCurrentSceneModel } from "@/stores/sceneModel";
@@ -20,7 +22,9 @@ export function ConfigurePage() {
             model={model}
             label={`${strings.configure.preview}: ${model.bag.name}`}
             className="h-[38vh] rounded-lg bg-sunken lg:h-[calc(100vh-20rem)] lg:min-h-96"
-          />
+          >
+            <CurrentLayoutContents showEmptySlots={false} />
+          </BagPreview>
           <div className="mt-3 flex flex-wrap gap-2">
             <HistoryButtons />
             <button type="button" className={buttonStyles.secondary} onClick={resetAppearance}>
@@ -32,31 +36,7 @@ export function ConfigurePage() {
           <AppearanceControls />
         </div>
       </div>
-      <nav className="flex justify-between border-t border-line pt-5">
-        <Link to="/design" className={buttonStyles.secondary}>
-          {strings.common.previous}
-        </Link>
-        <Link to="/design/layout" className={buttonStyles.primary}>
-          {strings.common.next}
-        </Link>
-      </nav>
+      <StepLinks current="configure" />
     </div>
-  );
-}
-
-function HistoryButtons() {
-  const canUndo = useDesignStore((state) => state.history.past.length > 0);
-  const canRedo = useDesignStore((state) => state.history.future.length > 0);
-  const undo = useDesignStore((state) => state.undo);
-  const redo = useDesignStore((state) => state.redo);
-  return (
-    <>
-      <button type="button" className={buttonStyles.secondary} disabled={!canUndo} onClick={undo}>
-        {strings.common.undo}
-      </button>
-      <button type="button" className={buttonStyles.secondary} disabled={!canRedo} onClick={redo}>
-        {strings.common.redo}
-      </button>
-    </>
   );
 }

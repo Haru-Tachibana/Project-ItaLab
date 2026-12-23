@@ -21,6 +21,9 @@ export function createLayoutSlice(edit: EditDesign): LayoutSlice {
           throw new Error(`Layout ${templateId} does not belong to panel ${panelId}`);
         }
         const current = design.layout.predefinedByPanel[panelId];
+        if (current?.templateId === templateId && design.layout.mode === "predefined") {
+          return design;
+        }
         return {
           ...design,
           layout: {
