@@ -4,7 +4,7 @@ export interface SheenStop {
   strength: number;
 }
 
-export type MaterialTexture = "none" | "pebble" | "twill";
+export type MaterialTexture = "none" | "twill";
 
 export interface MaterialDefinition {
   id: string;

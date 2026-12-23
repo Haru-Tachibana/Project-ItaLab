@@ -6,7 +6,7 @@ const TEXTURE_TILE_PX = 64;
 const TEXTURE_TILE_MM = 16;
 
 /** Size of the smallest repeated detail in each texture. */
-const TEXTURE_DETAIL_MM: Record<MaterialTexture, number> = { none: 0, pebble: 1, twill: 1 };
+const TEXTURE_DETAIL_MM: Record<MaterialTexture, number> = { none: 0, twill: 1 };
 /** Detail at or below the first size would shimmer, so texture fades in between the two sizes. */
 const DETAIL_HIDDEN_PX = 1;
 const DETAIL_VISIBLE_PX = 3;
@@ -105,24 +105,8 @@ function createTextureTile(texture: MaterialTexture): HTMLCanvasElement | null {
   if (!context) {
     return null;
   }
-  if (texture === "pebble") {
-    drawPebble(context);
-  } else {
-    drawTwill(context);
-  }
+  drawTwill(context);
   return canvas;
-}
-
-/** Alternating raised and recessed points, which read as fine leather grain. */
-function drawPebble(context: CanvasRenderingContext2D): void {
-  const bump = 4;
-  for (let y = 0; y < TEXTURE_TILE_PX; y += bump) {
-    for (let x = 0; x < TEXTURE_TILE_PX; x += bump) {
-      const isRaised = (x / bump + y / bump) % 2 === 0;
-      context.fillStyle = isRaised ? "#FFFFFF" : "#000000";
-      context.fillRect(x, y, bump, bump);
-    }
-  }
 }
 
 /** Fine diagonal ribs. Soft edges keep them smooth, and the period divides the tile evenly. */
