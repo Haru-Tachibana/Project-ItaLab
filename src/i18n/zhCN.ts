@@ -27,11 +27,9 @@ export const zhCN = {
     export: "导出",
   },
   landing: {
-    title: ["扎包之前，", "先来这里摆摆看！"],
-    intro: "挑一只痛包，换上喜欢的颜色，再把谷子一个个摆进去。不用注册，直接开玩！",
+    title: ["老大！扎包之前，", "先来这里摆摆看！"],
+    intro: "选一个喜欢的颜色吧～",
     introKaomoji: "(｡･ω･｡)ﾉ♡",
-    tryColour: "要不要换个颜色试试？",
-    tryColourKaomoji: "(>ω<)ﾉ",
     start: "去挑包包",
     featuresTitle: "这里可以玩什么",
     features: [
