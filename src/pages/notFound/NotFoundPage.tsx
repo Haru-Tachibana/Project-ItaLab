@@ -5,7 +5,7 @@ import { strings } from "@/i18n";
 
 export function NotFoundPage() {
   return (
-    <div className="flex flex-col items-center gap-6 py-16 text-center">
+    <div className="flex flex-col items-center gap-6 py-16 text-center [&_h1]:justify-center">
       <img src="/logo.svg" alt="" className="size-32" />
       <PageHeading title={strings.notFound.title} intro={strings.notFound.body} />
       <Link to="/" className={buttonStyles.primary}>
