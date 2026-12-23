@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { BagStage } from "@/components/bag/BagStage";
 import { buttonStyles } from "@/components/common/buttonStyles";
-import { Bow, Heart } from "@/components/common/Decorations";
+import { Bow, Heart, Kaomoji } from "@/components/common/Decorations";
 import { ColourPicker } from "@/components/common/ColourPicker";
 import { strings } from "@/i18n";
 import { useDesignStore } from "@/stores/designStore";
@@ -32,9 +32,13 @@ export function LandingPage() {
               </span>
             ))}
           </h1>
-          <p className="mt-5 leading-relaxed text-pretty text-muted">{strings.landing.intro}</p>
+          <p className="mt-5 leading-relaxed text-pretty text-muted">
+            {strings.landing.intro} <Kaomoji text={strings.landing.introKaomoji} />
+          </p>
           <div className="mt-8">
-            <p className="mb-1 text-sm">{strings.landing.tryColour}</p>
+            <p className="mb-1 text-sm">
+              {strings.landing.tryColour} <Kaomoji text={strings.landing.tryColourKaomoji} />
+            </p>
             <ColourPicker
               label={strings.roles.body}
               value={model.appearance.colours.body}
@@ -43,7 +47,7 @@ export function LandingPage() {
           </div>
           <div className="mt-9 flex items-center gap-5">
             <Link to="/design" className={buttonStyles.primary}>
-              {strings.nav.startDesigning}
+              {strings.landing.start}
             </Link>
             <Link to="/designs" className={buttonStyles.text}>
               {strings.nav.myDesigns}
@@ -63,7 +67,9 @@ export function LandingPage() {
                 <Heart />
                 {feature.title}
               </dt>
-              <dd className="mt-1.5 text-sm leading-relaxed text-muted">{feature.body}</dd>
+              <dd className="mt-1.5 text-sm leading-relaxed text-muted">
+                {feature.body} <Kaomoji text={feature.kaomoji} />
+              </dd>
             </div>
           ))}
         </dl>

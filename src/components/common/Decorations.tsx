@@ -25,3 +25,12 @@ export function Bow({ className = "h-6" }: DecorationProps) {
     </svg>
   );
 }
+
+/** A face made of text characters. It never breaks across lines, and screen readers skip it. */
+export function Kaomoji({ text }: { text: string }) {
+  return (
+    <span className="inline-block whitespace-nowrap text-accent-strong" aria-hidden="true">
+      {text}
+    </span>
+  );
+}

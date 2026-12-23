@@ -38,7 +38,7 @@ function previewPixels(page: Page): Promise<string> {
 test("a visitor chooses a bag and customises it", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/");
-  await page.getByRole("link", { name: "开始设计" }).click();
+  await page.getByRole("link", { name: "去挑包包" }).click();
   await page.getByRole("button", { name: "选择 丝带痛 L" }).click();
   await expect(page).toHaveURL("/design/configure");
   await expect(page.getByRole("img", { name: "包包预览: 丝带痛 L" })).toBeVisible();
