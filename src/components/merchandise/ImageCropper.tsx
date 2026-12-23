@@ -7,14 +7,14 @@ import {
   type PictureCrop,
 } from "@/domain/crop";
 import type { SizeMm } from "@/domain/geometry";
-import type { MerchandiseGeometry } from "@/domain/merchandise";
-import { merchandisePath } from "@/domain/shapes";
+import type { ShapePath } from "@/domain/shapes";
 import { strings } from "@/i18n";
+import { ARROW_KEY_STEPS } from "../common/arrowKeys";
 
 interface ImageCropperProps {
   image: HTMLImageElement;
   size: SizeMm;
-  geometry: MerchandiseGeometry;
+  outline: ShapePath;
   crop: PictureCrop;
   /** Receives a function, because several finger movements can arrive before the next redraw. */
   onChange: (change: (crop: PictureCrop) => PictureCrop) => void;
@@ -22,13 +22,6 @@ interface ImageCropperProps {
 
 /** Room around the frame, so the part being cut off stays visible. */
 const MARGIN_RATIO = 0.16;
-const ARROW_KEY_STEP_MM = 1;
-const ARROW_DIRECTIONS: Record<string, FramePoint> = {
-  ArrowLeft: { x: -ARROW_KEY_STEP_MM, y: 0 },
-  ArrowRight: { x: ARROW_KEY_STEP_MM, y: 0 },
-  ArrowUp: { x: 0, y: -ARROW_KEY_STEP_MM },
-  ArrowDown: { x: 0, y: ARROW_KEY_STEP_MM },
-};
 const FRAME_CENTRE: FramePoint = { x: 0, y: 0 };
 /** A trackpad pinch reports much smaller steps than a mouse wheel. */
 const WHEEL_ZOOM_SPEED = 0.002;
@@ -49,7 +42,7 @@ function toFramePoint(svg: SVGSVGElement, clientX: number, clientY: number): Fra
 }
 
 /** Positions a picture behind an outline by dragging, pinching, scrolling or arrow keys. */
-export function ImageCropper({ image, size, geometry, crop, onChange }: ImageCropperProps) {
+export function ImageCropper({ image, size, outline, crop, onChange }: ImageCropperProps) {
   const clipId = useId();
   const svgRef = useRef<SVGSVGElement>(null);
   const pointers = useRef(new Map<number, FramePoint>());
@@ -60,7 +53,6 @@ export function ImageCropper({ image, size, geometry, crop, onChange }: ImageCro
   const margin = Math.max(frame.width, frame.height) * MARGIN_RATIO;
   const viewWidth = frame.width + margin * 2;
   const viewHeight = frame.height + margin * 2;
-  const outline = merchandisePath(geometry, size);
   const outlineTransform =
     `translate(${-frame.width / 2} ${-frame.height / 2}) ` +
     `scale(${outline.scaleX} ${outline.scaleY})`;
@@ -129,7 +121,7 @@ export function ImageCropper({ image, size, geometry, crop, onChange }: ImageCro
   };
 
   const moveWithKeyboard = (event: KeyboardEvent) => {
-    const step = ARROW_DIRECTIONS[event.key];
+    const step = ARROW_KEY_STEPS[event.key];
     if (step) {
       event.preventDefault();
       applyGesture({ from: FRAME_CENTRE, to: step, scaleBy: 1 });

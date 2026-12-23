@@ -2,7 +2,13 @@ import { useMemo } from "react";
 import { Group, Shape } from "react-konva";
 import type { ContentBySlot } from "@/domain/assignment";
 import type { MerchandiseSlot } from "@/domain/layout";
-import { createItemPath, MerchandiseRenderer } from "./MerchandiseRenderer";
+import {
+  createItemPath,
+  itemTransform,
+  MerchandiseRenderer,
+  type SlotDragHandler,
+  type SlotDropHandler,
+} from "./MerchandiseRenderer";
 
 export type ImagesByAssetId = Readonly<Record<string, HTMLImageElement>>;
 
@@ -13,11 +19,15 @@ interface LayoutRendererProps {
   showEmptySlots: boolean;
   activeSlotId?: string;
   onSelectSlot?: (slotId: string) => void;
+  /** Items can be dragged when both of these are given. */
+  onDragSlot?: SlotDragHandler;
+  onDropSlot?: SlotDropHandler;
 }
 
 /** Draws every slot of a layout in panel millimetres. Later slots sit on top. */
 export function LayoutRenderer(props: LayoutRendererProps) {
-  const { slots, content, images, showEmptySlots, activeSlotId, onSelectSlot } = props;
+  const { slots, content, images, showEmptySlots, activeSlotId } = props;
+  const { onSelectSlot, onDragSlot, onDropSlot } = props;
   const activeSlot = slots.find((slot) => slot.id === activeSlotId);
   return (
     <>
@@ -31,6 +41,8 @@ export function LayoutRenderer(props: LayoutRendererProps) {
             image={slotContent && images[slotContent.assetId]}
             showWhenEmpty={showEmptySlots}
             onSelect={onSelectSlot}
+            onDrag={onDragSlot}
+            onDrop={onDropSlot}
           />
         );
       })}
@@ -47,7 +59,7 @@ const OUTLINE_HALO_WIDTH_MM = 2.8;
 function SelectionOutline({ slot }: { slot: MerchandiseSlot }) {
   const path = useMemo(() => createItemPath(slot.geometry, slot), [slot]);
   return (
-    <Group x={slot.xMm} y={slot.yMm} listening={false}>
+    <Group {...itemTransform(slot)} listening={false}>
       <Shape
         sceneFunc={(konvaContext) => {
           const context = konvaContext._context;

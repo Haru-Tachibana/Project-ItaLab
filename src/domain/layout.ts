@@ -46,6 +46,8 @@ export interface MerchandiseSlot extends RectMm {
   category: MerchandiseCategory;
   geometry: MerchandiseGeometry;
   orientation: Orientation;
+  /** Clockwise around the centre. The position and size describe the item before it is turned. */
+  rotationDegrees: number;
 }
 
 export type FindMerchandise = (definitionId: string) => MerchandiseDefinition;
@@ -99,6 +101,7 @@ export function resolveLayout(
     category: placed.category,
     geometry: placed.geometry,
     orientation: placed.orientation,
+    rotationDegrees: 0,
     xMm: area.xMm + placed.xMm,
     yMm: area.yMm + placed.yMm,
     widthMm: placed.widthMm,

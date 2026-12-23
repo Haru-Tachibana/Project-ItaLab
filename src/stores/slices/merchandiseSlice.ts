@@ -1,18 +1,13 @@
 import { bagRegistry } from "@/config/bags";
-import {
-  fillSlots,
-  newSlotContent,
-  withoutAsset,
-  withoutSlot,
-  type ContentBySlot,
-} from "@/domain/assignment";
-import type { Design } from "@/domain/design";
+import { fillSlots, newSlotContent, withoutSlot, type ContentBySlot } from "@/domain/assignment";
+import type { Design, MerchandiseInstance } from "@/domain/design";
+import { withoutPicture } from "@/domain/pictureUse";
 import type { EditDesign } from "../designStore";
 
 export interface MerchandiseSlice {
   /** Adds pictures and places them in one step, so a single undo reverses an upload. */
   addPictures: (assetIds: readonly string[], placement: ContentBySlot) => void;
-  /** Removes a picture from the design, including every slot that shows it. */
+  /** Removes a picture from the design, including every layout that shows it. */
   removeAsset: (assetId: string) => void;
   assignAsset: (slotId: string, assetId: string) => void;
   fillAllSlots: (slotIds: readonly string[], assetIds: readonly string[]) => void;
@@ -20,8 +15,50 @@ export interface MerchandiseSlice {
   clearAllSlots: () => void;
 }
 
+type ChangeContent = (content: ContentBySlot) => ContentBySlot;
+
+/** Changes which pictures are shown where, in the mode that is active. */
+function changeContent(design: Design, change: ChangeContent): Design {
+  switch (design.layout.mode) {
+    case "predefined":
+      return changeTemplateContent(design, change);
+    case "custom":
+      return changeArrangementContent(design, change);
+    case "full-panel":
+      // The artwork slice looks after the single picture of this mode.
+      return design;
+  }
+}
+
+/** Items of a free arrangement hold their own picture, so the change is written back to each. */
+function changeArrangementContent(design: Design, change: ChangeContent): Design {
+  const { panelId } = bagRegistry.get(design.bagId);
+  const instances = design.layout.customByPanel[panelId] ?? [];
+  const content: ContentBySlot = {};
+  for (const { id, assetId } of instances) {
+    if (assetId !== null) {
+      content[id] = newSlotContent(assetId);
+    }
+  }
+  const changed = change(content);
+  if (changed === content) {
+    return design;
+  }
+  const withPicture = (instance: MerchandiseInstance): MerchandiseInstance => {
+    const assetId = changed[instance.id]?.assetId ?? null;
+    return instance.assetId === assetId ? instance : { ...instance, assetId };
+  };
+  return {
+    ...design,
+    layout: {
+      ...design.layout,
+      customByPanel: { ...design.layout.customByPanel, [panelId]: instances.map(withPicture) },
+    },
+  };
+}
+
 /** Changes the content of the selected layout. Does nothing when no layout is selected. */
-function changeContent(design: Design, change: (content: ContentBySlot) => ContentBySlot): Design {
+function changeTemplateContent(design: Design, change: ChangeContent): Design {
   const { panelId } = bagRegistry.get(design.bagId);
   const arrangement = design.layout.predefinedByPanel[panelId];
   if (!arrangement?.templateId) {
@@ -48,28 +85,6 @@ function changeContent(design: Design, change: (content: ContentBySlot) => Conte
   };
 }
 
-function removeAssetEverywhere(design: Design, assetId: string): Design {
-  const predefinedByPanel = Object.fromEntries(
-    Object.entries(design.layout.predefinedByPanel).map(([panelId, arrangement]) => [
-      panelId,
-      {
-        ...arrangement,
-        contentByTemplate: Object.fromEntries(
-          Object.entries(arrangement.contentByTemplate).map(([templateId, content]) => [
-            templateId,
-            withoutAsset(content, assetId),
-          ]),
-        ),
-      },
-    ]),
-  );
-  return {
-    ...design,
-    assetIds: design.assetIds.filter((id) => id !== assetId),
-    layout: { ...design.layout, predefinedByPanel },
-  };
-}
-
 export function createMerchandiseSlice(edit: EditDesign): MerchandiseSlice {
   return {
     addPictures: (assetIds, placement) =>
@@ -80,7 +95,7 @@ export function createMerchandiseSlice(edit: EditDesign): MerchandiseSlice {
         })),
       ),
     removeAsset: (assetId) =>
-      edit(`remove-asset-${assetId}`, (design) => removeAssetEverywhere(design, assetId)),
+      edit(`remove-asset-${assetId}`, (design) => withoutPicture(design, assetId)),
     assignAsset: (slotId, assetId) =>
       edit(`assign-${slotId}-${assetId}`, (design) =>
         changeContent(design, (content) => ({ ...content, [slotId]: newSlotContent(assetId) })),

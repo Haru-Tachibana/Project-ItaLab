@@ -9,6 +9,9 @@ const ICON_PATHS = {
   rename: "M4 16 L4.8 12.6 L13 4.4 a1.6 1.6 0 0 1 2.6 2.6 L7.4 15.2 Z M11.6 5.8 L14.2 8.4",
   duplicate: "M7.5 7.5 h8.5 v8.5 h-8.5 Z M12.5 7.5 V4 H4 v8.5 H7.5",
   remove: "M4 6 H16 M8 6 V4 h4 v2 M5.5 6 L6.3 16 h7.4 L14.5 6 M8.5 9 V13 M11.5 9 V13",
+  orientation: "M3.5 4 h6 v9 h-6 Z M12 9.5 h4.5 v7 h-9 V15.5",
+  toFront: "M4 16.5 H16 M10 13 V3.5 M6 7.5 L10 3.5 L14 7.5",
+  toBack: "M4 3.5 H16 M10 7 V16.5 M6 12.5 L10 16.5 L14 12.5",
 } as const;
 
 export type IconName = keyof typeof ICON_PATHS;

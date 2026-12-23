@@ -8,11 +8,20 @@ import { ImageUploadTile } from "./ImageUploader";
 interface ImageLibraryProps {
   /** Pictures with a position in the mixed order, shown as a number. */
   orderedAssetIds?: readonly string[];
+  /** The one picture in use, where only one can be. */
+  selectedAssetId?: string;
+  /** Accepts one file at a time. */
+  isSingle?: boolean;
   onChoose: (assetId: string) => void;
 }
 
 /** The pictures in this design. Files can be dropped anywhere on it. */
-export function ImageLibrary({ orderedAssetIds, onChoose }: ImageLibraryProps) {
+export function ImageLibrary({
+  orderedAssetIds,
+  selectedAssetId,
+  isSingle = false,
+  onChoose,
+}: ImageLibraryProps) {
   const assetIds = useDesignStore((state) => selectDesign(state).assetIds);
   const { isBusy, openFiles } = useAssetStore();
   const [isDraggingOver, setIsDraggingOver] = useState(false);
@@ -21,7 +30,8 @@ export function ImageLibrary({ orderedAssetIds, onChoose }: ImageLibraryProps) {
     event.preventDefault();
     setIsDraggingOver(false);
     if (!isBusy) {
-      void openFiles([...event.dataTransfer.files]);
+      const files = [...event.dataTransfer.files];
+      void openFiles(isSingle ? files.slice(0, 1) : files);
     }
   };
 
@@ -38,13 +48,14 @@ export function ImageLibrary({ orderedAssetIds, onChoose }: ImageLibraryProps) {
       onDrop={drop}
     >
       <li>
-        <ImageUploadTile />
+        <ImageUploadTile isSingle={isSingle} />
       </li>
       {assetIds.map((assetId) => (
         <li key={assetId} className="group relative">
           <ImageThumbnail
             assetId={assetId}
             order={orderedAssetIds && orderedAssetIds.indexOf(assetId) + 1}
+            isSelected={selectedAssetId === undefined ? undefined : selectedAssetId === assetId}
             onChoose={onChoose}
           />
         </li>
@@ -57,10 +68,12 @@ interface ImageThumbnailProps {
   assetId: string;
   /** Position in the mixed order, or 0 when not chosen. Undefined outside mixed placement. */
   order: number | undefined;
+  /** Undefined where pictures are not a single choice. */
+  isSelected: boolean | undefined;
   onChoose: (assetId: string) => void;
 }
 
-function ImageThumbnail({ assetId, order, onChoose }: ImageThumbnailProps) {
+function ImageThumbnail({ assetId, order, isSelected, onChoose }: ImageThumbnailProps) {
   const asset = useAssetStore((state) => state.assets[assetId]);
   const removeAsset = useDesignStore((state) => state.removeAsset);
   if (!asset) {
@@ -72,7 +85,7 @@ function ImageThumbnail({ assetId, order, onChoose }: ImageThumbnailProps) {
       <button
         type="button"
         aria-label={strings.images.choose(fileName)}
-        aria-pressed={order === undefined ? undefined : order > 0}
+        aria-pressed={order === undefined ? isSelected : order > 0}
         className="block aspect-square w-full overflow-hidden rounded-2xl bg-stage p-1.5 transition-colors hover:bg-stage-strong aria-pressed:outline-3 aria-pressed:outline-accent"
         onClick={() => onChoose(assetId)}
       >

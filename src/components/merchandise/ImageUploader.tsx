@@ -4,7 +4,7 @@ import { useAssetStore } from "@/stores/assetStore";
 import { Icon } from "../common/Icon";
 
 /** A square that sits among the picture thumbnails and opens the file chooser. */
-export function ImageUploadTile() {
+export function ImageUploadTile({ isSingle }: { isSingle: boolean }) {
   const isBusy = useAssetStore((state) => state.isBusy);
   const openFiles = useAssetStore((state) => state.openFiles);
   return (
@@ -13,7 +13,7 @@ export function ImageUploadTile() {
       {isBusy ? strings.images.importing : strings.images.upload}
       <input
         type="file"
-        multiple
+        multiple={!isSingle}
         className="sr-only"
         accept={SUPPORTED_IMAGE_TYPES.join()}
         disabled={isBusy}
@@ -29,12 +29,13 @@ export function ImageUploadTile() {
 }
 
 /** Says which files work, and explains any that could not be used. */
-export function ImageUploadNotes() {
+export function ImageUploadNotes({ isSingle = false }: { isSingle?: boolean }) {
   const failures = useAssetStore((state) => state.failures);
   const missingCount = useAssetStore((state) => state.missingCount);
   return (
     <>
       <p className="text-xs leading-relaxed text-muted">
+        {isSingle ? strings.images.dropOne : strings.images.dropSeveral}
         {strings.images.formats(MAXIMUM_IMAGE_MEGABYTES)}
       </p>
       {missingCount > 0 && (

@@ -4,39 +4,112 @@ import { layoutRegistry, layoutsForPanel } from "@/config/layouts";
 import { merchandiseRegistry } from "@/config/merchandise";
 import { panelRegistry } from "@/config/panels";
 import { nextEmptySlotId, type ContentBySlot } from "@/domain/assignment";
-import type { Design } from "@/domain/design";
+import { inStackingOrder, resolveInstance } from "@/domain/customArrangement";
+import type {
+  Design,
+  FullPanelArtwork,
+  LayoutMode,
+  MerchandiseInstance,
+  SlotContent,
+} from "@/domain/design";
 import { resolveLayout, type LayoutTemplate, type MerchandiseSlot } from "@/domain/layout";
 import { summariseLayout, type LayoutSummary } from "@/domain/layoutSummary";
 import { selectDesign, useDesignStore } from "./designStore";
 import { useEditorStore } from "./editorStore";
 
-export interface CurrentLayout {
-  template: LayoutTemplate | null;
+interface PlacedMerchandise {
   slots: readonly MerchandiseSlot[];
   content: ContentBySlot;
 }
 
+export interface PredefinedLayout extends PlacedMerchandise {
+  template: LayoutTemplate | null;
+}
+
+/**
+ * What the display window shows. Items of a free arrangement take the form of slots, so choosing
+ * pictures and drawing work alike in both modes.
+ */
+export interface CurrentLayout extends PredefinedLayout {
+  mode: LayoutMode;
+  artwork: FullPanelArtwork | null;
+}
+
+type LayoutSource = Pick<Design, "bagId" | "layout">;
+
 /** Shared empty values keep their identity, so unchanged layouts do not redraw. */
-const NO_CONTENT: ContentBySlot = {};
-const NO_SLOTS: readonly MerchandiseSlot[] = [];
+const NOTHING_PLACED: PlacedMerchandise = { slots: [], content: {} };
 
-function currentArrangement(design: Design) {
-  return design.layout.predefinedByPanel[bagRegistry.get(design.bagId).panelId];
+/** Resolved once per template or item, so that editing one item redraws only that item. */
+const slotsByTemplate = new WeakMap<LayoutTemplate, readonly MerchandiseSlot[]>();
+const itemByInstance = new WeakMap<
+  MerchandiseInstance,
+  { slot: MerchandiseSlot; content: SlotContent | undefined }
+>();
+
+function slotsOf(template: LayoutTemplate): readonly MerchandiseSlot[] {
+  const known = slotsByTemplate.get(template);
+  if (known) {
+    return known;
+  }
+  const slots = resolveLayout(
+    template,
+    panelRegistry.get(template.panelId),
+    merchandiseRegistry.get,
+  );
+  slotsByTemplate.set(template, slots);
+  return slots;
 }
 
-function slotsOf(template: LayoutTemplate): MerchandiseSlot[] {
-  return resolveLayout(template, panelRegistry.get(template.panelId), merchandiseRegistry.get);
+function itemOf(instance: MerchandiseInstance) {
+  const known = itemByInstance.get(instance);
+  if (known) {
+    return known;
+  }
+  const item = {
+    slot: resolveInstance(instance, merchandiseRegistry.get),
+    content: instance.assetId === null ? undefined : { assetId: instance.assetId },
+  };
+  itemByInstance.set(instance, item);
+  return item;
 }
 
-/** The layout of any design. A template that no longer exists counts as none selected. */
-export function layoutOf(design: Design): CurrentLayout {
-  const arrangement = currentArrangement(design);
+/** The predefined layout, whichever mode is active. An unknown template counts as none selected. */
+function predefinedLayoutOf({ bagId, layout }: LayoutSource): PredefinedLayout {
+  const arrangement = layout.predefinedByPanel[bagRegistry.get(bagId).panelId];
   if (!arrangement?.templateId || !layoutRegistry.has(arrangement.templateId)) {
-    return { template: null, slots: NO_SLOTS, content: NO_CONTENT };
+    return { template: null, ...NOTHING_PLACED };
   }
   const template = layoutRegistry.get(arrangement.templateId);
-  const content = arrangement.contentByTemplate[template.id] ?? NO_CONTENT;
+  const content = arrangement.contentByTemplate[template.id] ?? NOTHING_PLACED.content;
   return { template, slots: slotsOf(template), content };
+}
+
+function customArrangementOf({ bagId, layout }: LayoutSource): PlacedMerchandise {
+  const instances = layout.customByPanel[bagRegistry.get(bagId).panelId] ?? [];
+  const items = inStackingOrder(instances)
+    .filter((instance) => merchandiseRegistry.has(instance.definitionId))
+    .map(itemOf);
+  const content: ContentBySlot = {};
+  for (const item of items) {
+    if (item.content) {
+      content[item.slot.id] = item.content;
+    }
+  }
+  return { slots: items.map((item) => item.slot), content };
+}
+
+/** The layout of any design, in its active mode. */
+export function layoutOf(source: LayoutSource): CurrentLayout {
+  const { mode, fullPanel } = source.layout;
+  switch (mode) {
+    case "predefined":
+      return { mode, artwork: null, ...predefinedLayoutOf(source) };
+    case "custom":
+      return { mode, artwork: null, template: null, ...customArrangementOf(source) };
+    case "full-panel":
+      return { mode, artwork: fullPanel, template: null, ...NOTHING_PLACED };
+  }
 }
 
 /** The current layout outside React, for use in store actions. */
@@ -44,20 +117,20 @@ export function getCurrentLayout(): CurrentLayout {
   return layoutOf(selectDesign(useDesignStore.getState()));
 }
 
+function useLayoutSource(): LayoutSource {
+  const bagId = useDesignStore((state) => selectDesign(state).bagId);
+  const layout = useDesignStore((state) => selectDesign(state).layout);
+  return useMemo(() => ({ bagId, layout }), [bagId, layout]);
+}
+
 export function useCurrentLayout(): CurrentLayout {
-  const templateId = useDesignStore(
-    (state) => currentArrangement(selectDesign(state))?.templateId ?? null,
-  );
-  const content = useDesignStore((state) => {
-    const arrangement = currentArrangement(selectDesign(state));
-    return arrangement?.templateId
-      ? (arrangement.contentByTemplate[arrangement.templateId] ?? NO_CONTENT)
-      : NO_CONTENT;
-  });
-  const template =
-    templateId && layoutRegistry.has(templateId) ? layoutRegistry.get(templateId) : null;
-  const slots = useMemo(() => (template ? slotsOf(template) : NO_SLOTS), [template]);
-  return { template, slots, content };
+  const source = useLayoutSource();
+  return useMemo(() => layoutOf(source), [source]);
+}
+
+export function usePredefinedLayout(): PredefinedLayout {
+  const source = useLayoutSource();
+  return useMemo(() => predefinedLayoutOf(source), [source]);
 }
 
 /** The slot being worked on: the picked one, otherwise the first that is empty. */

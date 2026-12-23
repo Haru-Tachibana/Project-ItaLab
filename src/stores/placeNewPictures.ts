@@ -5,11 +5,15 @@ import { useEditorStore } from "./editorStore";
 
 /**
  * Adds freshly cropped pictures to the design and shows them straight away.
- * With "repeat", the newest picture replaces every slot. Otherwise the pictures take turns in the
- * empty slots, so nothing the user already placed is overwritten.
+ * Full-panel artwork shows the first. On items, "repeat" puts the newest picture everywhere.
+ * Otherwise the pictures take turns in the empty slots, so nothing already placed is overwritten.
  */
 export function placeNewPictures(assetIds: readonly string[]): void {
-  const { slots, content } = getCurrentLayout();
+  const { mode, slots, content } = getCurrentLayout();
+  if (mode === "full-panel") {
+    useDesignStore.getState().addArtworkPictures(assetIds);
+    return;
+  }
   const slotIds = slots.map((slot) => slot.id);
   const isRepeating = useEditorStore.getState().assignmentMode === "repeat";
   const placement = isRepeating

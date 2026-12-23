@@ -52,9 +52,11 @@ export const fullPanelArtworkSchema = z.object({
   rotationDegrees: z.number(),
 });
 
+export const LAYOUT_MODES = ["predefined", "custom", "full-panel"] as const;
+
 /** All three modes are stored side by side, so switching mode never destroys work. */
 export const layoutConfigurationSchema = z.object({
-  mode: z.enum(["predefined", "custom", "full-panel"]),
+  mode: z.enum(LAYOUT_MODES),
   predefinedByPanel: z.record(z.string(), predefinedArrangementSchema),
   customByPanel: z.record(z.string(), z.array(merchandiseInstanceSchema)),
   fullPanel: fullPanelArtworkSchema.nullable(),

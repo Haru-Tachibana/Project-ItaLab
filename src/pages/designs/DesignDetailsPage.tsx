@@ -55,11 +55,18 @@ function BackLink() {
   );
 }
 
+function layoutName(design: Design): string {
+  const { mode, template } = layoutOf(design);
+  return mode === "predefined"
+    ? (template?.name ?? strings.designs.noLayout)
+    : strings.layout.modes[mode];
+}
+
 function DesignFacts({ design }: { design: Design }) {
-  const { fields, noLayout, pictureCount } = strings.designs;
+  const { fields, pictureCount } = strings.designs;
   const facts = [
     [fields.bag, bagRegistry.get(design.bagId).name],
-    [fields.layout, layoutOf(design).template?.name ?? noLayout],
+    [fields.layout, layoutName(design)],
     [fields.pictures, pictureCount(design.assetIds.length)],
     [fields.created, formatDate(design.createdAt)],
     [fields.updated, formatDate(design.updatedAt)],

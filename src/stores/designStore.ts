@@ -5,6 +5,8 @@ import { createDesign, type Design } from "@/domain/design";
 import { createHistory, mapHistory, recordEdit, redo, undo, type History } from "@/domain/history";
 import { strings } from "@/i18n";
 import { createAppearanceSlice, type AppearanceSlice } from "./slices/appearanceSlice";
+import { createArrangementSlice, type ArrangementSlice } from "./slices/arrangementSlice";
+import { createArtworkSlice, type ArtworkSlice } from "./slices/artworkSlice";
 import { createBagSlice, type BagSlice } from "./slices/bagSlice";
 import { createLayoutSlice, type LayoutSlice } from "./slices/layoutSlice";
 import { createMerchandiseSlice, type MerchandiseSlice } from "./slices/merchandiseSlice";
@@ -29,7 +31,9 @@ export type DesignStore = HistorySlice &
   BagSlice &
   AppearanceSlice &
   LayoutSlice &
-  MerchandiseSlice;
+  MerchandiseSlice &
+  ArrangementSlice &
+  ArtworkSlice;
 
 export function createDefaultDesign(bagId = DEFAULT_BAG_ID): Design {
   const bag = bagRegistry.get(bagId);
@@ -72,6 +76,8 @@ export const useDesignStore = create<DesignStore>()((set) => {
     ...createAppearanceSlice(edit),
     ...createLayoutSlice(edit),
     ...createMerchandiseSlice(edit),
+    ...createArrangementSlice(edit),
+    ...createArtworkSlice(edit),
   };
 });
 

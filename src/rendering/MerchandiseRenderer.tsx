@@ -3,10 +3,14 @@ import { memo, useMemo } from "react";
 import { Group, Image as KonvaImage, Shape } from "react-konva";
 import { coverSourceRect } from "@/domain/crop";
 import type { SlotContent } from "@/domain/design";
-import type { SizeMm } from "@/domain/geometry";
+import type { PointMm, SizeMm } from "@/domain/geometry";
 import type { MerchandiseSlot } from "@/domain/layout";
 import type { MerchandiseGeometry } from "@/domain/merchandise";
 import { merchandisePath } from "@/domain/shapes";
+
+/** Receives where the pointer would take the item, and answers where it may go. */
+export type SlotDragHandler = (slot: MerchandiseSlot, target: PointMm) => PointMm;
+export type SlotDropHandler = (slot: MerchandiseSlot, position: PointMm) => void;
 
 interface MerchandiseRendererProps {
   slot: MerchandiseSlot;
@@ -15,6 +19,8 @@ interface MerchandiseRendererProps {
   /** Draws a placeholder while the slot has no picture. */
   showWhenEmpty: boolean;
   onSelect?: (slotId: string) => void;
+  onDrag?: SlotDragHandler;
+  onDrop?: SlotDropHandler;
 }
 
 const EMPTY_FILL = "rgba(251, 211, 221, 0.9)";
@@ -29,6 +35,23 @@ export function createItemPath(geometry: MerchandiseGeometry, size: SizeMm): Pat
   return path;
 }
 
+/** Places an item so that it turns around its own centre. */
+export function itemTransform(slot: MerchandiseSlot) {
+  const offsetX = slot.widthMm / 2;
+  const offsetY = slot.heightMm / 2;
+  return {
+    x: slot.xMm + offsetX,
+    y: slot.yMm + offsetY,
+    offsetX,
+    offsetY,
+    rotation: slot.rotationDegrees,
+  };
+}
+
+function itemPosition(node: Konva.Node): PointMm {
+  return { xMm: node.x() - node.offsetX(), yMm: node.y() - node.offsetY() };
+}
+
 /**
  * Draws one item of merchandise at its physical size. It knows nothing about bags, and it is
  * memoised so that changing one item does not redraw the others.
@@ -39,6 +62,8 @@ export const MerchandiseRenderer = memo(function MerchandiseRenderer({
   image,
   showWhenEmpty,
   onSelect,
+  onDrag,
+  onDrop,
 }: MerchandiseRendererProps) {
   const { widthMm, heightMm, geometry } = slot;
   const path = useMemo(
@@ -71,7 +96,19 @@ export const MerchandiseRenderer = memo(function MerchandiseRenderer({
   const select = onSelect ? () => onSelect(slot.id) : undefined;
 
   return (
-    <Group x={slot.xMm} y={slot.yMm}>
+    <Group
+      {...itemTransform(slot)}
+      draggable={onDrag !== undefined && onDrop !== undefined}
+      onDragStart={select}
+      onDragMove={(event) => {
+        const allowed = onDrag?.(slot, itemPosition(event.target));
+        if (allowed) {
+          const { x, y } = itemTransform({ ...slot, ...allowed });
+          event.target.position({ x, y });
+        }
+      }}
+      onDragEnd={(event) => onDrop?.(slot, itemPosition(event.target))}
+    >
       {hasPicture && (
         <Group clipFunc={() => [path]} listening={false}>
           <KonvaImage

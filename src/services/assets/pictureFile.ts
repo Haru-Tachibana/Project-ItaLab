@@ -22,6 +22,15 @@ export interface PendingPicture {
   file: File;
   /** A reduced copy for the crop window. The final crop is cut from the file itself. */
   preview: HTMLImageElement;
+  /** Set when a picture already in the design is being cropped again. */
+  recropOf?: PreviousCrop;
+}
+
+export interface PreviousCrop {
+  assetId: string;
+  crop: PictureCrop;
+  /** Width divided by height. The crop only makes sense in a frame of this shape. */
+  aspectRatio: number;
 }
 
 export interface CroppedPicture {
@@ -61,6 +70,43 @@ export async function openPicture(file: File): Promise<PictureResult<PendingPict
   } catch (error) {
     console.error("Could not open image", error);
     return failed(file, "cannot-decode");
+  }
+}
+
+/** Reopens the original of a stored picture, so that it can be cropped differently. */
+export async function reopenPicture(
+  picture: AssetMetadata,
+  repository: IAssetRepository,
+): Promise<PictureResult<PendingPicture>> {
+  const cannotOpen = {
+    ok: false,
+    failure: { fileName: picture.fileName, reason: "cannot-decode" },
+  } as const;
+  try {
+    const asset = await repository.find(picture.id);
+    if (!asset) {
+      return cannotOpen;
+    }
+    const { originalImage, crop, fileName } = asset;
+    const opened = await openPicture(
+      new File([originalImage], fileName, { type: originalImage.type }),
+    );
+    return opened.ok
+      ? {
+          ok: true,
+          value: {
+            ...opened.value,
+            recropOf: {
+              assetId: asset.id,
+              crop,
+              aspectRatio: asset.widthPx / asset.heightPx,
+            },
+          },
+        }
+      : opened;
+  } catch (error) {
+    console.error("Could not reopen a stored picture", error);
+    return cannotOpen;
   }
 }
 

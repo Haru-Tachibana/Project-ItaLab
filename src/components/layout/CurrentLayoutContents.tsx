@@ -1,17 +1,14 @@
-import { LayoutRenderer } from "@/rendering/LayoutRenderer";
 import { useAssetImages } from "@/stores/assetStore";
 import { useCurrentLayout } from "@/stores/currentLayout";
+import { useCurrentSceneModel } from "@/stores/sceneModel";
+import { LayoutContents } from "./LayoutContents";
 
-/** The current design's merchandise, for use inside any scene. */
-export function CurrentLayoutContents({ showEmptySlots }: { showEmptySlots: boolean }) {
-  const { slots, content } = useCurrentLayout();
+/** The contents of the current design's window, for use inside any scene. */
+export function CurrentLayoutContents({ showEmptySlots }: { showEmptySlots?: boolean }) {
+  const layout = useCurrentLayout();
+  const { panel } = useCurrentSceneModel();
   const images = useAssetImages();
   return (
-    <LayoutRenderer
-      slots={slots}
-      content={content}
-      images={images}
-      showEmptySlots={showEmptySlots}
-    />
+    <LayoutContents layout={layout} panel={panel} images={images} showEmptySlots={showEmptySlots} />
   );
 }

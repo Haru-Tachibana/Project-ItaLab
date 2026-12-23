@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { merchandiseRegistry } from "@/config/merchandise";
 import {
   clampCrop,
   INITIAL_CROP,
@@ -8,58 +7,68 @@ import {
   ZOOM_LIMITS,
   type PictureCrop,
 } from "@/domain/crop";
-import type { MerchandiseSlot } from "@/domain/layout";
+import { aspectRatio } from "@/domain/merchandise";
 import { strings } from "@/i18n";
-import type { PendingPicture } from "@/services/assets/pictureFile";
+import type { PendingPicture, PreviousCrop } from "@/services/assets/pictureFile";
 import { useAssetStore } from "@/stores/assetStore";
 import { buttonStyles } from "../common/buttonStyles";
 import { ChoiceGroup } from "../common/ChoiceGroup";
 import { IconButton } from "../common/IconButton";
 import { Modal } from "../common/Modal";
 import { Slider } from "../common/Slider";
+import type { CropShape, CropShapesFor } from "./cropShapes";
 import { ImageCropper } from "./ImageCropper";
 
 const QUARTER_TURN_DEGREES = 90;
 
-/** Opens for each uploaded picture in turn. */
-export function CropDialog({ slots }: { slots: readonly MerchandiseSlot[] }) {
+/** Shapes match when their proportions differ by less than this share. */
+const ASPECT_TOLERANCE = 0.01;
+
+interface CropDialogProps {
+  shapesFor: CropShapesFor;
+}
+
+/** Opens for each uploaded picture in turn, or for one that is being cropped again. */
+export function CropDialog({ shapesFor }: CropDialogProps) {
   const picture = useAssetStore((state) => state.pending[0]);
   // The key gives every picture a fresh window with its own crop.
-  return picture ? <CropWindow key={picture.id} picture={picture} slots={slots} /> : null;
+  return picture ? <CropWindow key={picture.id} picture={picture} shapesFor={shapesFor} /> : null;
 }
 
-function shapeKey(slot: MerchandiseSlot): string {
-  return `${slot.definitionId}-${slot.orientation}`;
+/** The shape a picture was cropped to before, if it is still on offer. */
+function previousShape(
+  shapes: readonly CropShape[],
+  recropOf: PreviousCrop | undefined,
+): CropShape | undefined {
+  return (
+    recropOf &&
+    shapes.find(
+      ({ size }) => Math.abs(aspectRatio(size) / recropOf.aspectRatio - 1) < ASPECT_TOLERANCE,
+    )
+  );
 }
 
-/** One slot for each different shape in the layout. */
-function distinctShapes(slots: readonly MerchandiseSlot[]): MerchandiseSlot[] {
-  return [...new Map(slots.map((slot) => [shapeKey(slot), slot])).values()];
-}
-
-function describeShape(slot: MerchandiseSlot): string {
-  const { name } = merchandiseRegistry.get(slot.definitionId);
-  return `${name} ${slot.widthMm}×${slot.heightMm}`;
-}
-
-interface CropWindowProps {
+interface CropWindowProps extends CropDialogProps {
   picture: PendingPicture;
-  slots: readonly MerchandiseSlot[];
 }
 
-function CropWindow({ picture, slots }: CropWindowProps) {
+function CropWindow({ picture, shapesFor }: CropWindowProps) {
   const { uploadTotal, pending, isBusy, confirmCrop, skipPicture } = useAssetStore();
-  const shapes = distinctShapes(slots);
-  const [shapeId, setShapeId] = useState<string | null>(null);
-  const [crop, setCrop] = useState<PictureCrop>(INITIAL_CROP);
-  const shape = shapes.find((candidate) => shapeKey(candidate) === shapeId) ?? shapes[0];
+  const { preview, recropOf } = picture;
+  const imageSize = { width: preview.naturalWidth, height: preview.naturalHeight };
+  const shapes = shapesFor(imageSize);
+  const startingShape = previousShape(shapes, recropOf);
+  /** A picture that is cropped again starts from its last crop. */
+  const startingCrop = (chosen: CropShape | undefined) =>
+    recropOf && startingShape && chosen?.id === startingShape.id ? recropOf.crop : INITIAL_CROP;
+  const [shapeId, setShapeId] = useState(startingShape?.id);
+  const [crop, setCrop] = useState<PictureCrop>(() => startingCrop(startingShape));
+  const shape = shapes.find((candidate) => candidate.id === shapeId) ?? shapes[0];
   if (!shape) {
     return null;
   }
 
-  const { preview } = picture;
-  const imageSize = { width: preview.naturalWidth, height: preview.naturalHeight };
-  const frame = { width: shape.widthMm, height: shape.heightMm };
+  const frame = { width: shape.size.widthMm, height: shape.size.heightMm };
   const adjust = (changes: Partial<PictureCrop>) =>
     setCrop((current) => clampCrop({ ...current, ...changes }, imageSize, frame));
 
@@ -68,24 +77,28 @@ function CropWindow({ picture, slots }: CropWindowProps) {
     uploadTotal > 1 ? strings.crop.titleWithCount(position, uploadTotal) : strings.crop.title;
 
   return (
-    <Modal title={title} closeLabel={strings.crop.skip} onClose={skipPicture}>
+    <Modal
+      title={title}
+      closeLabel={recropOf ? strings.crop.keep : strings.crop.skip}
+      onClose={skipPicture}
+    >
       <div className="space-y-4">
         {shapes.length > 1 && (
           <ChoiceGroup
             legend={strings.crop.shape}
             look="pills"
-            choices={shapes.map((slot) => ({ value: shapeKey(slot), label: describeShape(slot) }))}
-            value={shapeKey(shape)}
+            choices={shapes.map(({ id, label }) => ({ value: id, label }))}
+            value={shape.id}
             onChange={(nextShapeId) => {
               setShapeId(nextShapeId);
-              setCrop(INITIAL_CROP);
+              setCrop(startingCrop(shapes.find((candidate) => candidate.id === nextShapeId)));
             }}
           />
         )}
         <ImageCropper
           image={preview}
-          size={shape}
-          geometry={shape.geometry}
+          size={shape.size}
+          outline={shape.outline}
           crop={crop}
           onChange={setCrop}
         />
@@ -123,7 +136,7 @@ function CropWindow({ picture, slots }: CropWindowProps) {
             className={buttonStyles.text}
             disabled={isBusy}
             title={strings.crop.cancelHint}
-            onClick={() => setCrop(INITIAL_CROP)}
+            onClick={() => setCrop(startingCrop(shape))}
           >
             {strings.crop.cancel}
           </button>

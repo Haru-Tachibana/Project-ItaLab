@@ -5,6 +5,7 @@ import {
   closePicture,
   loadStoredPictures,
   openPicture,
+  reopenPicture,
   releasePictures,
   saveCroppedPicture,
   type CroppedPicture,
@@ -12,6 +13,7 @@ import {
   type PictureFailure,
 } from "@/services/assets/pictureFile";
 import { assetRepository } from "@/services/storage";
+import { useDesignStore } from "./designStore";
 import { placeNewPictures } from "./placeNewPictures";
 
 interface AssetStore {
@@ -30,6 +32,8 @@ interface AssetStore {
   /** Loads the pictures of a design that was just opened and releases all others. */
   loadPictures: (assetIds: readonly string[]) => Promise<void>;
   openFiles: (files: readonly File[]) => Promise<void>;
+  /** Opens the crop window again for the full-panel artwork. */
+  recropArtwork: (assetId: string) => Promise<void>;
   confirmCrop: (crop: PictureCrop, frame: ImageSize) => Promise<void>;
   /** Skips the picture in the crop window without adding it. */
   skipPicture: () => void;
@@ -88,6 +92,22 @@ export const useAssetStore = create<AssetStore>()((set, get) => {
       set({ isBusy: false, failures, pending, uploadTotal: pending.length, confirmedIds: [] });
     },
 
+    recropArtwork: async (assetId) => {
+      const asset = get().assets[assetId];
+      if (!asset || get().isBusy) {
+        return;
+      }
+      set({ isBusy: true, failures: [] });
+      const result = await reopenPicture(asset.metadata, assetRepository);
+      set({
+        isBusy: false,
+        failures: result.ok ? [] : [result.failure],
+        pending: result.ok ? [result.value] : [],
+        uploadTotal: 1,
+        confirmedIds: [],
+      });
+    },
+
     confirmCrop: async (crop, frame) => {
       const picture = get().pending[0];
       if (!picture || get().isBusy) {
@@ -100,10 +120,15 @@ export const useAssetStore = create<AssetStore>()((set, get) => {
           ? {
               isBusy: false,
               assets: { ...state.assets, [picture.id]: result.value },
-              confirmedIds: [...state.confirmedIds, picture.id],
+              confirmedIds: picture.recropOf
+                ? state.confirmedIds
+                : [...state.confirmedIds, picture.id],
             }
           : { isBusy: false, failures: [...state.failures, result.failure] },
       );
+      if (result.ok && picture.recropOf) {
+        useDesignStore.getState().replaceArtworkCrop(picture.id);
+      }
       advance();
     },
 

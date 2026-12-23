@@ -4,11 +4,12 @@ import { Layer, Stage } from "react-konva";
 import type { Design } from "@/domain/design";
 import { bagDrawingBounds } from "@/domain/scene";
 import { DesignScene } from "@/rendering/DesignScene";
-import { LayoutRenderer, type ImagesByAssetId } from "@/rendering/LayoutRenderer";
+import type { ImagesByAssetId } from "@/rendering/LayoutRenderer";
 import { fitViewport } from "@/rendering/viewport";
 import { layoutOf } from "@/stores/currentLayout";
 import { useDesignThumbnail } from "@/stores/designThumbnail";
 import { buildSceneModel } from "@/stores/sceneModel";
+import { LayoutContents } from "../layout/LayoutContents";
 
 /** Large enough for the details page on a high-density screen. */
 const THUMBNAIL_SIZE_PX = 960;
@@ -45,7 +46,7 @@ interface ThumbnailPainterProps {
 function ThumbnailPainter({ design, images, onPainted }: ThumbnailPainterProps) {
   const stageRef = useRef<Konva.Stage>(null);
   const model = useMemo(() => buildSceneModel(design.bagId, design.appearance), [design]);
-  const { slots, content } = useMemo(() => layoutOf(design), [design]);
+  const layout = useMemo(() => layoutOf(design), [design]);
   const size = { width: THUMBNAIL_SIZE_PX, height: THUMBNAIL_SIZE_PX };
 
   const onPaintedRef = useRef(onPainted);
@@ -75,12 +76,7 @@ function ThumbnailPainter({ design, images, onPainted }: ThumbnailPainterProps) 
             model={model}
             viewport={fitViewport(bagDrawingBounds(model.bag), size, THUMBNAIL_PADDING_PX)}
           >
-            <LayoutRenderer
-              slots={slots}
-              content={content}
-              images={images}
-              showEmptySlots={false}
-            />
+            <LayoutContents layout={layout} panel={model.panel} images={images} />
           </DesignScene>
         </Layer>
       </Stage>
