@@ -22,7 +22,7 @@ export function ConfigurePage() {
           className="h-[40dvh] lg:h-[calc(100dvh-8rem)]"
         >
           <HistoryButtons />
-          <button type="button" className={buttonStyles.overlay} onClick={resetAppearance}>
+          <button type="button" className={buttonStyles.compactOverlay} onClick={resetAppearance}>
             {strings.configure.reset}
           </button>
         </BagStage>

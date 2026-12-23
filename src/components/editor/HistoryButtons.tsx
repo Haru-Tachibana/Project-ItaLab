@@ -9,8 +9,20 @@ export function HistoryButtons() {
   const redo = useDesignStore((state) => state.redo);
   return (
     <div className="flex rounded-full bg-canvas">
-      <IconButton icon="undo" label={strings.common.undo} disabled={!canUndo} onClick={undo} />
-      <IconButton icon="redo" label={strings.common.redo} disabled={!canRedo} onClick={redo} />
+      <IconButton
+        isCompact
+        icon="undo"
+        label={strings.common.undo}
+        disabled={!canUndo}
+        onClick={undo}
+      />
+      <IconButton
+        isCompact
+        icon="redo"
+        label={strings.common.redo}
+        disabled={!canRedo}
+        onClick={redo}
+      />
     </div>
   );
 }

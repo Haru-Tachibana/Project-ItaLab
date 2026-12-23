@@ -15,15 +15,15 @@ interface CanvasToolbarProps {
 export function CanvasToolbar(props: CanvasToolbarProps) {
   const { status, clearLabel, canClear, onClear, children } = props;
   return (
-    <div className="rounded-[2rem] bg-stage px-3 pt-3 pb-4 sm:px-8 sm:pb-8">
-      <div className="mb-2 flex items-center justify-between">
+    <div className="rounded-3xl bg-stage p-2.5 sm:rounded-[2rem] sm:px-8 sm:pt-3 sm:pb-8">
+      <div className="mb-1.5 flex sm:mb-2 items-center justify-between">
         <HistoryButtons />
-        <p className="text-sm text-muted tabular-nums" aria-live="polite">
+        <p className="text-[0.8125rem] text-muted tabular-nums" aria-live="polite">
           {status}
         </p>
         <button
           type="button"
-          className={buttonStyles.overlay}
+          className={buttonStyles.compactOverlay}
           disabled={!canClear}
           onClick={onClear}
         >

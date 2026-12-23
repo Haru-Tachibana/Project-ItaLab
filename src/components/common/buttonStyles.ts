@@ -19,8 +19,11 @@ export const buttonStyles = {
   compact: `${COMPACT_SHAPE} bg-stage px-3 hover:bg-stage-strong`,
   /** Secondary actions laid over a pink or patterned backdrop. */
   overlay: `${SHAPE} bg-canvas px-4 hover:bg-stage-strong`,
+  /** Controls above or on top of the canvas, which should take little room from it. */
+  compactOverlay: `${COMPACT_SHAPE} bg-canvas px-3 hover:bg-stage-strong`,
   /** Quiet actions beside stronger ones. */
   text: `${SHAPE} text-muted hover:text-ink`,
   /** A round button holding only an icon. */
   icon: `${SHAPE} w-9 shrink-0 hover:bg-stage-strong pointer-coarse:w-10 pointer-coarse:before:-inset-x-0.5`,
+  compactIcon: `${COMPACT_SHAPE} w-9 shrink-0 hover:bg-stage-strong`,
 };
