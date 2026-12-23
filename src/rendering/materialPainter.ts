@@ -6,7 +6,7 @@ const TEXTURE_TILE_PX = 64;
 const TEXTURE_TILE_MM = 16;
 
 /** Size of the smallest repeated detail in each texture. */
-const TEXTURE_DETAIL_MM: Record<MaterialTexture, number> = { none: 0, weave: 1, grain: 2 };
+const TEXTURE_DETAIL_MM: Record<MaterialTexture, number> = { none: 0, pebble: 1, twill: 1 };
 /** Detail at or below the first size would shimmer, so texture fades in between the two sizes. */
 const DETAIL_HIDDEN_PX = 1;
 const DETAIL_VISIBLE_PX = 3;
@@ -105,46 +105,37 @@ function createTextureTile(texture: MaterialTexture): HTMLCanvasElement | null {
   if (!context) {
     return null;
   }
-  if (texture === "weave") {
-    drawWeave(context);
+  if (texture === "pebble") {
+    drawPebble(context);
   } else {
-    drawGrain(context);
+    drawTwill(context);
   }
   return canvas;
 }
 
-function drawWeave(context: CanvasRenderingContext2D): void {
-  const thread = 4;
-  for (let y = 0; y < TEXTURE_TILE_PX; y += thread) {
-    for (let x = 0; x < TEXTURE_TILE_PX; x += thread) {
-      const isRaised = (x / thread + y / thread) % 2 === 0;
+/** Alternating raised and recessed points, which read as fine leather grain. */
+function drawPebble(context: CanvasRenderingContext2D): void {
+  const bump = 4;
+  for (let y = 0; y < TEXTURE_TILE_PX; y += bump) {
+    for (let x = 0; x < TEXTURE_TILE_PX; x += bump) {
+      const isRaised = (x / bump + y / bump) % 2 === 0;
       context.fillStyle = isRaised ? "#FFFFFF" : "#000000";
-      context.fillRect(x, y, thread, thread);
+      context.fillRect(x, y, bump, bump);
     }
   }
 }
 
-/** Small overlapping cells. The arithmetic is deterministic, so every render looks the same. */
-function drawGrain(context: CanvasRenderingContext2D): void {
-  const cell = 8;
-  context.lineWidth = 1.2;
-  for (let row = 0; row < TEXTURE_TILE_PX / cell; row += 1) {
-    for (let column = 0; column < TEXTURE_TILE_PX / cell; column += 1) {
-      const variation = ((row * 7 + column * 13) % 5) / 5;
-      const centreX = (column + (row % 2) / 2 + 0.25) * cell;
-      const centreY = (row + 0.5) * cell;
-      context.strokeStyle = variation > 0.5 ? "#000000" : "#FFFFFF";
-      context.beginPath();
-      context.ellipse(
-        centreX,
-        centreY,
-        3 + variation,
-        2.4 + variation,
-        variation * 3,
-        0,
-        Math.PI * 2,
-      );
-      context.stroke();
+/** Fine diagonal ribs. Soft edges keep them smooth, and the period divides the tile evenly. */
+function drawTwill(context: CanvasRenderingContext2D): void {
+  const ribPeriodPx = 8;
+  const image = context.createImageData(TEXTURE_TILE_PX, TEXTURE_TILE_PX);
+  for (let y = 0; y < TEXTURE_TILE_PX; y += 1) {
+    for (let x = 0; x < TEXTURE_TILE_PX; x += 1) {
+      const height = Math.sin(((x + y) / ribPeriodPx) * Math.PI * 2);
+      const channel = height > 0 ? 255 : 0;
+      const index = (y * TEXTURE_TILE_PX + x) * 4;
+      image.data.set([channel, channel, channel, Math.abs(height) * 255], index);
     }
   }
+  context.putImageData(image, 0, 0);
 }
