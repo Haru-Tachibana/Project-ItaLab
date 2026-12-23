@@ -3,6 +3,7 @@ const ICON_PATHS = {
   redo: "M13 5 16.5 8.5 13 12 M16.5 8.5 H8 a4 4 0 0 0 0 8 H11",
   close: "M5 5 15 15 M15 5 5 15",
   menu: "M3.5 5.5 H16.5 M3.5 10 H16.5 M3.5 14.5 H16.5",
+  download: "M10 3.5 V12.5 M6 9 L10 13 L14 9 M4 16.5 H16",
   minus: "M4 10 H16",
   plus: "M10 4 V16 M4 10 H16",
   previous: "M12 5 7 10 12 15",

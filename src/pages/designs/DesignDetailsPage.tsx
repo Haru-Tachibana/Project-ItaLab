@@ -3,6 +3,7 @@ import { buttonStyles } from "@/components/common/buttonStyles";
 import { LoadingMark } from "@/components/common/LoadingMark";
 import { PageHeading } from "@/components/common/PageHeading";
 import { WorkArea } from "@/components/common/WorkArea";
+import { BackupNotice } from "@/components/project/BackupNotice";
 import { DesignActions } from "@/components/project/DesignActions";
 import { DesignThumbnail } from "@/components/project/DesignThumbnail";
 import { StorageFailureNotice } from "@/components/project/StorageFailureNotice";
@@ -42,6 +43,7 @@ export function DesignDetailsPage() {
       <DesignFacts design={design} />
       <StorageFailureNotice reason={failure} />
       <DesignActions design={design} />
+      <BackupNotice />
       <BackLink />
     </WorkArea>
   );

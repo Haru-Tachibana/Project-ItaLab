@@ -80,6 +80,11 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='white' fill-opacity='.6'%3E%3Cpath d='M16 23C9 18 8 14 8 12.5A4 4 0 0 1 16 11A4 4 0 0 1 24 12.5C24 14 23 18 16 23Z'/%3E%3Cpath d='M48 55C41 50 40 46 40 44.5A4 4 0 0 1 48 43A4 4 0 0 1 56 44.5C56 46 55 50 48 55Z'/%3E%3Ccircle cx='48' cy='16' r='3'/%3E%3Ccircle cx='16' cy='48' r='3'/%3E%3C/svg%3E");
   }
 
+  /* Stands for transparency. */
+  .checkerboard {
+    background: repeating-conic-gradient(var(--color-stage) 0 25%, white 0 50%) 0 0 / 1rem 1rem;
+  }
+
   .heart-checkbox {
     appearance: none;
     height: 1.375rem;

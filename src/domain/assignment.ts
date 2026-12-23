@@ -22,10 +22,6 @@ export function withoutSlot(content: ContentBySlot, slotId: string): ContentBySl
   return Object.fromEntries(Object.entries(content).filter(([id]) => id !== slotId));
 }
 
-export function withoutAsset(content: ContentBySlot, assetId: string): ContentBySlot {
-  return Object.fromEntries(Object.entries(content).filter(([, slot]) => slot.assetId !== assetId));
-}
-
 /** The first empty slot after the given one, wrapping around. Null when every slot is filled. */
 export function nextEmptySlotId(
   slotIds: readonly string[],

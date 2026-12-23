@@ -23,6 +23,7 @@
     "@chinese-fonts/hcqyt": "^2.0.0",
     "@fontsource/zcool-kuaile": "^5.3.1",
     "dexie": "^4.4.7",
+    "fflate": "^0.8.4",
     "konva": "^10.14.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

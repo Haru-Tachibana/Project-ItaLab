@@ -21,7 +21,7 @@ export function SwatchChoiceGroup<T extends string>(props: SwatchChoiceGroupProp
   return (
     <fieldset>
       <legend className="sr-only">{legend}</legend>
-      <div className="flex gap-4">
+      <div className="flex flex-wrap gap-3">
         {choices.map((choice) => (
           <label
             key={choice.value}

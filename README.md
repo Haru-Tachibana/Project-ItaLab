@@ -3,6 +3,9 @@
 A browser-based ita bag designer. Choose a bag, customise it, arrange merchandise and export the
 result. No account or server is required.
 
+Designs are stored in the browser only, and browsers may clear that storage. To keep a design safe or
+move it to another device, save a backup (`.italab`) on the export page and open it under 我的设计.
+
 ## Development
 
 Requires Node.js 22.12 or later.

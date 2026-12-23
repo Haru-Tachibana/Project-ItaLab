@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import type { Design } from "@/domain/design";
 import { strings } from "@/i18n";
 import { selectDesign, useDesignStore } from "@/stores/designStore";
+import { useBackupStore } from "@/stores/backupStore";
 import { useLibraryStore } from "@/stores/libraryStore";
 import { useProjectStore } from "@/stores/projectStore";
 import { buttonStyles } from "../common/buttonStyles";
@@ -16,6 +17,7 @@ export function DesignActions({ design }: { design: Design }) {
   const navigate = useNavigate();
   const open = useProjectStore((state) => state.open);
   const { rename, duplicate, remove } = useLibraryStore();
+  const saveBackup = useBackupStore((state) => state.save);
   const { guard, dialog } = useDraftGuard();
   const [openDialog, setOpenDialog] = useState<"rename" | "remove" | null>(null);
   const closeDialog = () => setOpenDialog(null);
@@ -53,6 +55,11 @@ export function DesignActions({ design }: { design: Design }) {
         icon="duplicate"
         label={strings.designs.duplicate}
         onClick={() => void duplicate(design)}
+      />
+      <IconButton
+        icon="download"
+        label={strings.backup.save}
+        onClick={() => void saveBackup(design)}
       />
       <IconButton
         icon="remove"

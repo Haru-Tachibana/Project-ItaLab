@@ -5,11 +5,13 @@ import { ConfigurePage } from "@/pages/configure/ConfigurePage";
 import { DesignDetailsPage } from "@/pages/designs/DesignDetailsPage";
 import { MyDesignsPage } from "@/pages/designs/MyDesignsPage";
 import { EditorPage } from "@/pages/editor/EditorPage";
+import { ExportPage } from "@/pages/export/ExportPage";
 import { LandingPage } from "@/pages/landing/LandingPage";
 import { LayoutPage } from "@/pages/layout/LayoutPage";
 import { MerchandisePage } from "@/pages/merchandise/MerchandisePage";
 import { NotFoundPage } from "@/pages/notFound/NotFoundPage";
 import { PlaceholderPage } from "@/pages/placeholder/PlaceholderPage";
+import { PreviewPage } from "@/pages/preview/PreviewPage";
 import { AppShell } from "./AppShell";
 import { ErrorPage } from "./ErrorPage";
 
@@ -27,8 +29,8 @@ const router = createBrowserRouter([
         element: <MerchandisePage />,
       },
       { path: "/design/editor", element: <EditorPage /> },
-      { path: "/design/preview", element: <PlaceholderPage title={strings.steps.preview} /> },
-      { path: "/design/export", element: <PlaceholderPage title={strings.steps.export} /> },
+      { path: "/design/preview", element: <PreviewPage /> },
+      { path: "/design/export", element: <ExportPage /> },
       { path: "/designs", element: <MyDesignsPage /> },
       { path: "/designs/:id", element: <DesignDetailsPage /> },
       { path: "/library", element: <PlaceholderPage title={strings.nav.library} /> },

@@ -3,8 +3,10 @@ import { buttonStyles } from "@/components/common/buttonStyles";
 import { Kaomoji } from "@/components/common/Decorations";
 import { LoadingMark } from "@/components/common/LoadingMark";
 import { PageHeading } from "@/components/common/PageHeading";
+import { BackupNotice } from "@/components/project/BackupNotice";
 import { DesignCard } from "@/components/project/DesignCard";
 import { DraftNotice } from "@/components/project/DraftNotice";
+import { OpenBackupButton } from "@/components/project/OpenBackupButton";
 import { StorageFailureNotice } from "@/components/project/StorageFailureNotice";
 import { useDraftGuard } from "@/components/project/useDraftGuard";
 import { strings } from "@/i18n";
@@ -28,16 +30,20 @@ export function MyDesignsPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <PageHeading title={strings.nav.myDesigns} intro={strings.designs.intro} />
-        <button
-          type="button"
-          className={buttonStyles.primary}
-          onClick={() => guard(() => void createDesign())}
-        >
-          {strings.designs.startNew}
-        </button>
+        <div className="flex items-center gap-3">
+          <OpenBackupButton />
+          <button
+            type="button"
+            className={buttonStyles.primary}
+            onClick={() => guard(() => void createDesign())}
+          >
+            {strings.designs.startNew}
+          </button>
+        </div>
         {dialog}
       </div>
       <StorageFailureNotice reason={failure ?? projectFailure} />
+      <BackupNotice />
       <DraftNotice onAdded={() => void refresh()} />
       {unreadableCount > 0 && (
         <p className="text-sm text-muted">{strings.designs.unreadable(unreadableCount)}</p>
