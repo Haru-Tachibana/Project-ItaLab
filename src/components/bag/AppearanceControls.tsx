@@ -1,9 +1,9 @@
-import { useState } from "react";
 import { materialRegistry } from "@/config/materials";
 import { isOptionalComponent, type ColourRole } from "@/domain/bag";
 import { strings } from "@/i18n";
 import { SampleCanvas } from "@/rendering/SampleCanvas";
 import { useDesignStore } from "@/stores/designStore";
+import { useEditorStore } from "@/stores/editorStore";
 import { useCurrentSceneModel } from "@/stores/sceneModel";
 import { ChoiceGroup } from "../common/ChoiceGroup";
 import { ColourPicker } from "../common/ColourPicker";
@@ -14,14 +14,14 @@ import { PatternControls } from "../pattern/PatternControls";
 export function AppearanceControls() {
   return (
     <div className="space-y-9">
-      <MaterialSelector />
+      <MaterialControls />
       <ColourControls />
       <PatternControls />
     </div>
   );
 }
 
-function MaterialSelector() {
+export function MaterialControls() {
   const { appearance, material } = useCurrentSceneModel();
   const setMaterial = useDesignStore((state) => state.setMaterial);
   return (
@@ -40,13 +40,14 @@ function MaterialSelector() {
   );
 }
 
-function ColourControls() {
+export function ColourControls() {
   const { bag, appearance } = useCurrentSceneModel();
   const setColour = useDesignStore((state) => state.setColour);
   const hideComponent = useDesignStore((state) => state.hideComponent);
-  const [selectedRole, setSelectedRole] = useState<ColourRole>("body");
+  const pickedRole = useEditorStore((state) => state.pickedRole);
+  const pickRole = useEditorStore((state) => state.pickRole);
 
-  const activeRole = bag.colourRoles.includes(selectedRole) ? selectedRole : "body";
+  const activeRole = bag.colourRoles.includes(pickedRole) ? pickedRole : "body";
   const isHidden = (role: ColourRole) =>
     isOptionalComponent(role) && !appearance.visibleComponents[role];
   const noneOption = isOptionalComponent(activeRole)
@@ -69,7 +70,7 @@ function ColourControls() {
             icon: <RoleDot colour={isHidden(role) ? null : appearance.colours[role]} />,
           }))}
           value={activeRole}
-          onChange={setSelectedRole}
+          onChange={pickRole}
         />
         <ColourPicker
           label={strings.roles[activeRole]}

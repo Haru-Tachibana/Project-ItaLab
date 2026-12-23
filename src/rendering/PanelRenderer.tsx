@@ -11,6 +11,8 @@ interface PanelRendererProps {
   appearance: BagAppearance;
   /** The clear film adds reflections. Close-up editing views leave it out. */
   showFilm?: boolean;
+  /** Makes the lining clickable wherever nothing covers it. */
+  onSelectLining?: () => void;
   /** Panel contents, positioned in panel millimetres and clipped to the window. */
   children?: ReactNode;
 }
@@ -20,6 +22,7 @@ export function PanelRenderer({
   panel,
   appearance,
   showFilm = true,
+  onSelectLining,
   children,
 }: PanelRendererProps) {
   const pathData = panelPath(panel.shape, panel.size);
@@ -32,6 +35,7 @@ export function PanelRenderer({
         pathData={pathData}
         colour={appearance.colours.lining}
         pattern={showsPattern ? appearance.pattern : undefined}
+        onSelect={onSelectLining}
       />
       {children}
       {showFilm && (

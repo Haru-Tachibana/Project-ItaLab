@@ -21,6 +21,7 @@ interface MerchandiseRendererProps {
   onSelect?: (slotId: string) => void;
   onDrag?: SlotDragHandler;
   onDrop?: SlotDropHandler;
+  isDragEnabled: boolean;
 }
 
 const EMPTY_FILL = "rgba(251, 211, 221, 0.9)";
@@ -64,6 +65,7 @@ export const MerchandiseRenderer = memo(function MerchandiseRenderer({
   onSelect,
   onDrag,
   onDrop,
+  isDragEnabled,
 }: MerchandiseRendererProps) {
   const { widthMm, heightMm, geometry } = slot;
   const path = useMemo(
@@ -93,12 +95,13 @@ export const MerchandiseRenderer = memo(function MerchandiseRenderer({
     context.fillStyle = shape.colorKey;
     context.fill(path);
   };
+  const isDraggable = isDragEnabled && onDrag !== undefined && onDrop !== undefined;
   const select = onSelect ? () => onSelect(slot.id) : undefined;
 
   return (
     <Group
       {...itemTransform(slot)}
-      draggable={onDrag !== undefined && onDrop !== undefined}
+      draggable={isDraggable}
       onDragStart={select}
       onDragMove={(event) => {
         const allowed = onDrag?.(slot, itemPosition(event.target));
@@ -126,6 +129,8 @@ export const MerchandiseRenderer = memo(function MerchandiseRenderer({
         sceneFunc={paintSurface}
         hitFunc={paintHitArea}
         listening={select !== undefined}
+        // A finger on an item that stays put should still scroll the page.
+        preventDefault={isDraggable}
         onClick={select}
         onTap={select}
       />

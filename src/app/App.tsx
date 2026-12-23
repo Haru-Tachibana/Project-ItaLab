@@ -4,6 +4,7 @@ import { CataloguePage } from "@/pages/catalogue/CataloguePage";
 import { ConfigurePage } from "@/pages/configure/ConfigurePage";
 import { DesignDetailsPage } from "@/pages/designs/DesignDetailsPage";
 import { MyDesignsPage } from "@/pages/designs/MyDesignsPage";
+import { EditorPage } from "@/pages/editor/EditorPage";
 import { LandingPage } from "@/pages/landing/LandingPage";
 import { LayoutPage } from "@/pages/layout/LayoutPage";
 import { MerchandisePage } from "@/pages/merchandise/MerchandisePage";
@@ -25,7 +26,7 @@ const router = createBrowserRouter([
         path: "/design/merchandise",
         element: <MerchandisePage />,
       },
-      { path: "/design/editor", element: <PlaceholderPage title={strings.steps.editor} /> },
+      { path: "/design/editor", element: <EditorPage /> },
       { path: "/design/preview", element: <PlaceholderPage title={strings.steps.preview} /> },
       { path: "/design/export", element: <PlaceholderPage title={strings.steps.export} /> },
       { path: "/designs", element: <MyDesignsPage /> },

@@ -13,6 +13,8 @@ interface SurfaceShapeProps {
   colour: string;
   material?: MaterialDefinition;
   pattern?: PatternSettings;
+  /** Makes the area clickable. */
+  onSelect?: () => void;
 }
 
 const EDGE_WIDTH_MM = 1.2;
@@ -20,7 +22,7 @@ const EDGE_SHADE = -0.35;
 const PLAIN_EDGE_OPACITY = 0.25;
 
 /** A filled area: colour, then pattern, then the material's sheen and texture, then its edge. */
-export function SurfaceShape({ pathData, colour, material, pattern }: SurfaceShapeProps) {
+export function SurfaceShape({ pathData, colour, material, pattern, onSelect }: SurfaceShapeProps) {
   const path = useMemo(() => new Path2D(pathData), [pathData]);
 
   const paint = (konvaContext: Konva.Context) => {
@@ -48,5 +50,20 @@ export function SurfaceShape({ pathData, colour, material, pattern }: SurfaceSha
     context.restore();
   };
 
-  return <Shape sceneFunc={paint} listening={false} />;
+  const paintHitArea = (konvaContext: Konva.Context, shape: Konva.Shape) => {
+    const context = konvaContext._context;
+    context.fillStyle = shape.colorKey;
+    context.fill(path);
+  };
+
+  return (
+    <Shape
+      sceneFunc={paint}
+      hitFunc={paintHitArea}
+      listening={onSelect !== undefined}
+      preventDefault={false}
+      onClick={onSelect}
+      onTap={onSelect}
+    />
+  );
 }
