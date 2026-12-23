@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "@/app/App";
+import "@chinese-fonts/hcqyt/dist/ChillRoundFRegular/result.css";
 import "@fontsource/zcool-kuaile/index.css";
 import "./index.css";
 

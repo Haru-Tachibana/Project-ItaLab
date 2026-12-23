@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { BagStage } from "@/components/bag/BagStage";
 import { buttonStyles } from "@/components/common/buttonStyles";
+import { Bow, Heart } from "@/components/common/Decorations";
 import { ColourPicker } from "@/components/common/ColourPicker";
 import { strings } from "@/i18n";
 import { useDesignStore } from "@/stores/designStore";
@@ -23,6 +24,7 @@ export function LandingPage() {
           className="h-[52dvh] lg:h-[calc(100dvh-8rem)] lg:min-h-120"
         />
         <div>
+          <Bow className="mb-3 h-10" />
           <h1 className="text-3xl leading-tight lg:text-[2.75rem] lg:leading-[1.2]">
             {strings.landing.title.map((line) => (
               <span key={line} className="block">
@@ -32,7 +34,7 @@ export function LandingPage() {
           </h1>
           <p className="mt-5 leading-relaxed text-pretty text-muted">{strings.landing.intro}</p>
           <div className="mt-8">
-            <p className="mb-1 text-sm font-medium">{strings.landing.tryColour}</p>
+            <p className="mb-1 text-sm">{strings.landing.tryColour}</p>
             <ColourPicker
               label={strings.roles.body}
               value={model.appearance.colours.body}
@@ -55,9 +57,12 @@ export function LandingPage() {
           {strings.landing.features.map((feature, index) => (
             <div
               key={feature.title}
-              className={`rounded-3xl p-6 ${FEATURE_COLOURS[index % FEATURE_COLOURS.length]}`}
+              className={`stitched rounded-[2rem] p-7 ${FEATURE_COLOURS[index % FEATURE_COLOURS.length]}`}
             >
-              <dt className="font-display text-lg">{feature.title}</dt>
+              <dt className="flex items-center gap-2 font-display text-xl">
+                <Heart />
+                {feature.title}
+              </dt>
               <dd className="mt-1.5 text-sm leading-relaxed text-muted">{feature.body}</dd>
             </div>
           ))}

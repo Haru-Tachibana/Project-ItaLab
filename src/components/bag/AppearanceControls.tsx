@@ -62,7 +62,7 @@ function ColourControls() {
       <div className="space-y-3">
         <ChoiceGroup
           legend={strings.configure.colours}
-          look="tabs"
+          look="pills"
           choices={bag.colourRoles.map((role) => ({
             value: role,
             label: strings.roles[role],

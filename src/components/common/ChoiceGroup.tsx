@@ -8,25 +8,25 @@ export interface Choice<T extends string> {
 
 interface ChoiceGroupProps<T extends string> {
   legend: string;
-  /** Tabs suit a list of names. Segments suit two or three short, equal choices. */
-  look: "tabs" | "segments";
+  /** Pills suit a list of names. Segments suit two or three short, equal choices. */
+  look: "pills" | "segments";
   choices: readonly Choice<T>[];
   value: T;
   onChange: (value: T) => void;
 }
 
 const LOOKS = {
-  tabs: {
-    group: "flex flex-wrap gap-x-5",
+  pills: {
+    group: "flex flex-wrap gap-1",
     choice:
-      "flex items-center gap-1.5 border-b-[1.5px] border-transparent py-1.5 text-muted " +
-      "hover:text-ink has-checked:border-accent has-checked:text-ink pointer-coarse:py-2.5",
+      "flex h-8 items-center gap-1.5 rounded-full px-2.5 text-muted hover:bg-stage " +
+      "hover:text-ink has-checked:bg-accent has-checked:text-ink pointer-coarse:h-10",
   },
   segments: {
     group: "grid auto-cols-fr grid-flow-col rounded-full bg-stage p-0.5",
     choice:
       "flex h-8 items-center justify-center rounded-full px-2 whitespace-nowrap text-muted " +
-      "hover:text-ink has-checked:bg-canvas has-checked:text-accent has-checked:shadow-sm " +
+      "hover:text-ink has-checked:bg-accent has-checked:text-ink " +
       "pointer-coarse:h-10",
   },
 };
@@ -43,7 +43,7 @@ export function ChoiceGroup<T extends string>(props: ChoiceGroupProps<T>) {
         {choices.map((choice) => (
           <label
             key={choice.value}
-            className={`cursor-pointer text-sm transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink ${styles.choice}`}
+            className={`cursor-pointer text-sm transition-colors has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent ${styles.choice}`}
           >
             <input
               type="radio"

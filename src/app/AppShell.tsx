@@ -22,35 +22,42 @@ export function AppShell() {
   const isDesigning = DESIGN_STEPS.some((step) => step.path === pathname);
 
   return (
-    <div className="mx-auto min-h-dvh max-w-[90rem] px-4 sm:px-8">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-canvas focus:p-3"
-      >
-        {strings.common.skipToContent}
-      </a>
-      <header className="flex flex-wrap items-center gap-x-6 py-3 text-[0.8125rem] lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        <Link to="/" className="mr-auto flex items-center gap-2 font-display text-2xl">
-          <img src="/logo.svg" alt="" className="size-9" />
-          {strings.common.brand}
-        </Link>
-        {isDesigning && <StepNavigation />}
-        <nav
-          aria-label={strings.nav.label}
-          className="flex gap-x-4 sm:gap-x-6 lg:col-start-3 lg:justify-self-end"
+    <>
+      <div className="lace" />
+      <div className="mx-auto min-h-[calc(100dvh-16px)] max-w-[90rem] px-4 sm:px-8">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-canvas focus:p-3"
         >
-          {MAIN_LINKS.map((link) => (
-            <NavLink key={link.to} to={link.to} className={LINK_STYLE}>
-              {link.label}
-            </NavLink>
-          ))}
-        </nav>
-      </header>
-      <main id="main" className="pt-2 pb-12 lg:pt-4">
-        <Outlet />
-      </main>
-      <ScrollRestoration getKey={scrollKey} />
-    </div>
+          {strings.common.skipToContent}
+        </a>
+        <header className="flex flex-wrap items-center gap-x-6 py-3 text-[0.8125rem] lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          <Link to="/" className="group mr-auto flex items-center gap-2 font-display text-2xl">
+            <img
+              src="/logo.svg"
+              alt=""
+              className="size-11 transition-transform group-hover:-rotate-12"
+            />
+            {strings.common.brand}
+          </Link>
+          {isDesigning && <StepNavigation />}
+          <nav
+            aria-label={strings.nav.label}
+            className="flex gap-x-4 sm:gap-x-6 lg:col-start-3 lg:justify-self-end"
+          >
+            {MAIN_LINKS.map((link) => (
+              <NavLink key={link.to} to={link.to} className={LINK_STYLE}>
+                {link.label}
+              </NavLink>
+            ))}
+          </nav>
+        </header>
+        <main id="main" className="pt-2 pb-12 lg:pt-4">
+          <Outlet />
+        </main>
+        <ScrollRestoration getKey={scrollKey} />
+      </div>
+    </>
   );
 }
 
@@ -61,13 +68,13 @@ function StepNavigation() {
       aria-label={strings.nav.steps}
       className="order-last -mx-4 w-[calc(100%+2rem)] overflow-x-auto px-4 lg:order-none lg:mx-0 lg:w-auto lg:px-0"
     >
-      <ol className="flex min-w-max gap-6">
+      <ol className="flex min-w-max gap-1">
         {DESIGN_STEPS.map((step) => (
           <li key={step.id}>
             <NavLink
               end
               to={step.path}
-              className={`${LINK_STYLE} border-b-[1.5px] border-transparent aria-[current=page]:border-accent aria-[current=page]:font-medium`}
+              className={`${LINK_STYLE} rounded-full px-3 hover:bg-stage aria-[current=page]:bg-accent`}
             >
               {strings.steps[step.id]}
             </NavLink>

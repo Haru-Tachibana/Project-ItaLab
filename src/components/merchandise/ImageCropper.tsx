@@ -170,7 +170,7 @@ export function ImageCropper({ image, size, geometry, crop, onChange }: ImageCro
       <path
         d={outline.pathData}
         transform={outlineTransform}
-        className="fill-none stroke-accent stroke-[1.5]"
+        className="fill-none stroke-accent stroke-[2.5]"
         vectorEffect="non-scaling-stroke"
       />
     </svg>

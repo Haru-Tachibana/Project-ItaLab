@@ -51,7 +51,7 @@ function PanelWorkspace({ layout }: { layout: CurrentLayout }) {
   const clearAllSlots = useDesignStore((state) => state.clearAllSlots);
   const filledCount = Object.keys(layout.content).length;
   return (
-    <div className="rounded-3xl bg-stage px-3 pt-3 pb-4 sm:px-8 sm:pb-8">
+    <div className="rounded-[2rem] bg-stage px-3 pt-3 pb-4 sm:px-8 sm:pb-8">
       <div className="mb-2 flex items-center justify-between">
         <HistoryButtons />
         <p className="text-sm text-muted tabular-nums" aria-live="polite">
@@ -59,7 +59,7 @@ function PanelWorkspace({ layout }: { layout: CurrentLayout }) {
         </p>
         <button
           type="button"
-          className={buttonStyles.text}
+          className={buttonStyles.overlay}
           disabled={filledCount === 0}
           onClick={clearAllSlots}
         >

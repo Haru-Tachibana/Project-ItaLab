@@ -73,13 +73,13 @@ function ImageThumbnail({ assetId, order, onChoose }: ImageThumbnailProps) {
         type="button"
         aria-label={strings.images.choose(fileName)}
         aria-pressed={order === undefined ? undefined : order > 0}
-        className="block aspect-square w-full overflow-hidden rounded-xl bg-stage p-1.5 transition-colors hover:bg-stage-strong aria-pressed:outline-[1.5px] aria-pressed:outline-accent"
+        className="block aspect-square w-full overflow-hidden rounded-2xl bg-stage p-1.5 transition-colors hover:bg-stage-strong aria-pressed:outline-3 aria-pressed:outline-accent"
         onClick={() => onChoose(assetId)}
       >
         <img src={asset.image.src} alt="" className="size-full object-contain" />
       </button>
       {order !== undefined && order > 0 && (
-        <span className="pointer-events-none absolute bottom-1 left-1 grid size-5 place-items-center rounded-full bg-accent text-xs text-white">
+        <span className="pointer-events-none absolute bottom-1 left-1 grid size-5 place-items-center rounded-full bg-accent text-xs">
           {order}
         </span>
       )}

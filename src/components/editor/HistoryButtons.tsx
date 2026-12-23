@@ -8,7 +8,7 @@ export function HistoryButtons() {
   const undo = useDesignStore((state) => state.undo);
   const redo = useDesignStore((state) => state.redo);
   return (
-    <div className="flex">
+    <div className="flex rounded-full bg-canvas">
       <IconButton icon="undo" label={strings.common.undo} disabled={!canUndo} onClick={undo} />
       <IconButton icon="redo" label={strings.common.redo} disabled={!canRedo} onClick={redo} />
     </div>

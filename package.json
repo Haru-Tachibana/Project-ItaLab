@@ -19,6 +19,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@chinese-fonts/hcqyt": "^2.0.0",
     "@fontsource/zcool-kuaile": "^5.3.1",
     "konva": "^10.14.0",
     "react": "^19.3.1",

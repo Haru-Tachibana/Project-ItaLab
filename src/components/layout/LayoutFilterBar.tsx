@@ -26,7 +26,7 @@ export function LayoutFilterBar({ layouts, filters, onChange }: LayoutFilterBarP
     <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-3">
       <ChoiceGroup
         legend={strings.layout.category}
-        look="tabs"
+        look="pills"
         choices={categoryChoices}
         value={filters.category}
         onChange={(category) => onChange({ ...filters, category })}

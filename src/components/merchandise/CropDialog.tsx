@@ -73,7 +73,7 @@ function CropWindow({ picture, slots }: CropWindowProps) {
         {shapes.length > 1 && (
           <ChoiceGroup
             legend={strings.crop.shape}
-            look="tabs"
+            look="pills"
             choices={shapes.map((slot) => ({ value: shapeKey(slot), label: describeShape(slot) }))}
             value={shapeKey(shape)}
             onChange={(nextShapeId) => {

@@ -27,7 +27,7 @@ export function BagCard({ bag, isSelected, onSelect }: BagCardProps) {
 
   return (
     <article className="group relative">
-      <div className="stage-dots rounded-3xl bg-stage p-5 transition-colors group-hover:bg-stage-strong">
+      <div className="bag-backdrop stitched rounded-[2rem] p-5 transition group-hover:-translate-y-1 group-hover:-rotate-1">
         <BagPreview model={model} label={bag.name} className="h-72" />
       </div>
       <div className="mt-4 flex items-baseline justify-between gap-2">
@@ -42,7 +42,11 @@ export function BagCard({ bag, isSelected, onSelect }: BagCardProps) {
             {bag.name}
           </button>
         </h2>
-        {isSelected && <span className="text-xs text-accent">{strings.catalogue.selected}</span>}
+        {isSelected && (
+          <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs">
+            {strings.catalogue.selected}
+          </span>
+        )}
       </div>
       <p className="mt-0.5 text-sm text-muted">{bag.description}</p>
       <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 text-sm tabular-nums">

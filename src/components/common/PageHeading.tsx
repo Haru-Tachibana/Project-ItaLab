@@ -1,4 +1,5 @@
 import { strings } from "@/i18n";
+import { Bow } from "./Decorations";
 
 interface PageHeadingProps {
   title: string;
@@ -9,7 +10,10 @@ export function PageHeading({ title, intro }: PageHeadingProps) {
   return (
     <header>
       <title>{`${title} - ${strings.common.brand}`}</title>
-      <h1 className="text-[1.75rem] leading-tight">{title}</h1>
+      <h1 className="flex items-center gap-2.5 text-3xl leading-tight">
+        {title}
+        <Bow />
+      </h1>
       {intro && <p className="mt-1.5 max-w-prose text-muted">{intro}</p>}
     </header>
   );

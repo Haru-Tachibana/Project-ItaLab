@@ -20,7 +20,7 @@ export function ColourPicker({ label, value, onChange, noneOption }: ColourPicke
 
   return (
     <div role="group" aria-label={label}>
-      <div className="mb-2 flex min-h-7 items-start justify-between gap-4 text-sm">
+      <div className="mb-2 flex min-h-7 items-center justify-between gap-4 text-sm">
         <span className="py-1 text-muted">{colourName}</span>
         {/* Remounting on an outside change discards any half-typed text. */}
         {!isNone && <HexInput key={value} value={value} onChange={onChange} />}
@@ -49,7 +49,7 @@ export function ColourPicker({ label, value, onChange, noneOption }: ColourPicke
 }
 
 const SWATCH_RING =
-  "grid size-9 place-items-center rounded-full border-[1.5px] border-transparent " +
+  "grid size-9 place-items-center rounded-full border-[2.5px] border-transparent " +
   "transition-colors hover:border-line pointer-coarse:size-11";
 const SWATCH_FILL =
   "block size-6.5 overflow-hidden rounded-full inset-ring inset-ring-black/15 pointer-coarse:size-8";
@@ -93,7 +93,7 @@ function CustomColourSwatch(props: {
     <label
       title={strings.configure.pickColour}
       data-selected={isSelected}
-      className={`${SWATCH_RING} relative cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-ink data-[selected=true]:border-accent`}
+      className={`${SWATCH_RING} relative cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-accent data-[selected=true]:border-accent`}
     >
       <span
         className={SWATCH_FILL}
@@ -131,7 +131,7 @@ function HexInput({ value, onChange }: Pick<ColourPickerProps, "value" | "onChan
         aria-label={strings.configure.hexLabel}
         aria-invalid={hasError}
         aria-describedby={hasError ? errorId : undefined}
-        className="w-20 border-b border-line bg-transparent py-1 text-right tabular-nums uppercase hover:border-control aria-invalid:border-accent"
+        className="h-8 w-24 rounded-full bg-stage text-center tabular-nums uppercase hover:bg-stage-strong pointer-coarse:h-10"
         value={draft}
         spellCheck={false}
         onChange={(event) => setDraft(event.target.value)}
@@ -143,7 +143,7 @@ function HexInput({ value, onChange }: Pick<ColourPickerProps, "value" | "onChan
         }}
       />
       {hasError && (
-        <p id={errorId} role="alert" className="mt-1 text-xs text-accent">
+        <p id={errorId} role="alert" className="mt-1 text-xs text-berry">
           {strings.configure.hexError}
         </p>
       )}

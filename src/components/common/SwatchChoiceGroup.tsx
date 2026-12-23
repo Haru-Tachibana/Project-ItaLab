@@ -21,7 +21,7 @@ export function SwatchChoiceGroup<T extends string>(props: SwatchChoiceGroupProp
   return (
     <fieldset>
       <legend className="sr-only">{legend}</legend>
-      <div className="flex gap-5">
+      <div className="flex gap-4">
         {choices.map((choice) => (
           <label
             key={choice.value}
@@ -35,7 +35,7 @@ export function SwatchChoiceGroup<T extends string>(props: SwatchChoiceGroupProp
               checked={choice.value === value}
               onChange={() => onChange(choice.value)}
             />
-            <span className="grid size-13 place-items-center rounded-full border-[1.5px] border-transparent transition-colors group-hover:border-line group-has-checked:border-accent group-has-focus-visible:outline-2 group-has-focus-visible:outline-offset-2 group-has-focus-visible:outline-ink">
+            <span className="grid size-14 place-items-center rounded-full border-[2.5px] border-transparent transition-colors group-hover:border-line group-has-checked:border-accent group-has-focus-visible:outline-3 group-has-focus-visible:outline-offset-2 group-has-focus-visible:outline-accent">
               <span className="block size-11 overflow-hidden rounded-full inset-ring inset-ring-black/10">
                 {choice.sample}
               </span>

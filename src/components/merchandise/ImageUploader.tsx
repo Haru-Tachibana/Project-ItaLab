@@ -8,7 +8,7 @@ export function ImageUploadTile() {
   const isBusy = useAssetStore((state) => state.isBusy);
   const openFiles = useAssetStore((state) => state.openFiles);
   return (
-    <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-xl bg-stage text-xs transition-colors hover:bg-stage-strong has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink">
+    <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-accent bg-stage text-xs transition-colors hover:bg-stage-strong has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
       <Icon name="plus" />
       {isBusy ? strings.images.importing : strings.images.upload}
       <input
@@ -37,7 +37,7 @@ export function ImageUploadNotes() {
         {strings.images.formats(MAXIMUM_IMAGE_MEGABYTES)}
       </p>
       {failures.length > 0 && (
-        <ul role="alert" className="space-y-1 text-sm text-accent">
+        <ul role="alert" className="space-y-1 text-sm text-berry">
           {failures.map((failure, index) => (
             <li key={index} className="break-words">
               {failure.fileName}: {strings.images.failures[failure.reason]}
