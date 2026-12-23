@@ -18,8 +18,6 @@ npm run dev
 Run `npm run typecheck`, `npm run lint` and `npm test` before committing. End-to-end tests use
 Playwright: run `npx playwright install chromium webkit` once, then `npm run test:e2e`.
 
-See `CLAUDE.md` for the architecture and engineering rules.
-
 ## Licence
 
 The code is released under the [MIT licence](LICENSE). The interface fonts come from npm packages

@@ -1,5 +1,23 @@
 import type { Page } from "@playwright/test";
 
+/** One address for every page. */
+export const ROUTES = [
+  "/",
+  "/design",
+  "/design/configure",
+  "/design/layout",
+  "/design/merchandise",
+  "/design/editor",
+  "/design/preview",
+  "/design/export",
+  "/designs",
+  "/designs/example",
+  "/library",
+  "/settings",
+  "/help",
+  "/missing-page",
+];
+
 /** Creates a two-colour PNG in the browser, so that crops and rotations change its pixels. */
 export async function createPicture(page: Page, name: string, colours: [string, string]) {
   const dataUrl = await page.evaluate(([left, right]) => {

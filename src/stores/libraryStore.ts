@@ -17,11 +17,13 @@ interface LibraryStore {
   rename: (design: Design, name: string) => Promise<void>;
   duplicate: (design: Design) => Promise<void>;
   remove: (design: Design) => Promise<void>;
+  /** Empties storage and starts afresh. Resolves to false when that was not possible. */
+  removeEverything: () => Promise<boolean>;
 }
 
 const isOpen = (design: Design) => selectDesign(useDesignStore.getState()).id === design.id;
 
-export const useLibraryStore = create<LibraryStore>()((set) => {
+export const useLibraryStore = create<LibraryStore>()((set, get) => {
   const refresh = async () => {
     try {
       // The open design may have changes that are still waiting for autosave.
@@ -71,6 +73,10 @@ export const useLibraryStore = create<LibraryStore>()((set) => {
         }
         await designRepository.removeFromLibrary(design.id);
       }),
+    removeEverything: async () => {
+      await change(() => useProjectStore.getState().removeEverything());
+      return get().failure === null;
+    },
   };
 });
 

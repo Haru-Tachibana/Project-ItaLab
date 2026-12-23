@@ -1,45 +1,53 @@
+import type { ComponentType } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router";
-import { strings } from "@/i18n";
-import { CataloguePage } from "@/pages/catalogue/CataloguePage";
-import { ConfigurePage } from "@/pages/configure/ConfigurePage";
-import { DesignDetailsPage } from "@/pages/designs/DesignDetailsPage";
-import { MyDesignsPage } from "@/pages/designs/MyDesignsPage";
-import { EditorPage } from "@/pages/editor/EditorPage";
-import { ExportPage } from "@/pages/export/ExportPage";
+import { LoadingMark } from "@/components/common/LoadingMark";
 import { LandingPage } from "@/pages/landing/LandingPage";
-import { LayoutPage } from "@/pages/layout/LayoutPage";
-import { MerchandisePage } from "@/pages/merchandise/MerchandisePage";
 import { NotFoundPage } from "@/pages/notFound/NotFoundPage";
-import { PlaceholderPage } from "@/pages/placeholder/PlaceholderPage";
-import { PreviewPage } from "@/pages/preview/PreviewPage";
 import { AppShell } from "./AppShell";
 import { ErrorPage } from "./ErrorPage";
+
+type LoadPage = () => Promise<ComponentType>;
+
+/** Each page is its own download, so the first visit fetches only what it shows. */
+const PAGES: Record<string, LoadPage> = {
+  "/design": async () => (await import("@/pages/catalogue/CataloguePage")).CataloguePage,
+  "/design/configure": async () => (await import("@/pages/configure/ConfigurePage")).ConfigurePage,
+  "/design/layout": async () => (await import("@/pages/layout/LayoutPage")).LayoutPage,
+  "/design/merchandise": async () =>
+    (await import("@/pages/merchandise/MerchandisePage")).MerchandisePage,
+  "/design/editor": async () => (await import("@/pages/editor/EditorPage")).EditorPage,
+  "/design/preview": async () => (await import("@/pages/preview/PreviewPage")).PreviewPage,
+  "/design/export": async () => (await import("@/pages/export/ExportPage")).ExportPage,
+  "/designs": async () => (await import("@/pages/designs/MyDesignsPage")).MyDesignsPage,
+  "/designs/:id": async () => (await import("@/pages/designs/DesignDetailsPage")).DesignDetailsPage,
+  "/library": async () => (await import("@/pages/library/LibraryPage")).LibraryPage,
+  "/settings": async () => (await import("@/pages/settings/SettingsPage")).SettingsPage,
+  "/help": async () => (await import("@/pages/help/HelpPage")).HelpPage,
+};
 
 const router = createBrowserRouter([
   {
     element: <AppShell />,
     errorElement: <ErrorPage />,
+    HydrateFallback: LoadingMark,
     children: [
       { path: "/", element: <LandingPage /> },
-      { path: "/design", element: <CataloguePage /> },
-      { path: "/design/configure", element: <ConfigurePage /> },
-      { path: "/design/layout", element: <LayoutPage /> },
-      {
-        path: "/design/merchandise",
-        element: <MerchandisePage />,
-      },
-      { path: "/design/editor", element: <EditorPage /> },
-      { path: "/design/preview", element: <PreviewPage /> },
-      { path: "/design/export", element: <ExportPage /> },
-      { path: "/designs", element: <MyDesignsPage /> },
-      { path: "/designs/:id", element: <DesignDetailsPage /> },
-      { path: "/library", element: <PlaceholderPage title={strings.nav.library} /> },
-      { path: "/settings", element: <PlaceholderPage title={strings.nav.settings} /> },
-      { path: "/help", element: <PlaceholderPage title={strings.nav.help} /> },
+      ...Object.entries(PAGES).map(([path, load]) => ({
+        path,
+        lazy: async () => ({ Component: await load() }),
+      })),
       { path: "*", element: <NotFoundPage /> },
     ],
   },
 ]);
+
+/** Fetches the other pages once the first is busy no longer, so that moving on is instant. */
+export function preloadPages(): void {
+  Promise.all(Object.values(PAGES).map((load) => load())).catch((error: unknown) => {
+    // Each page is fetched again when it is opened.
+    console.warn("Could not fetch pages in advance", error);
+  });
+}
 
 export function App() {
   return <RouterProvider router={router} />;

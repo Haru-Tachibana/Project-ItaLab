@@ -332,11 +332,121 @@ export const zhCN = {
     skip: "不添加这张图片",
     keep: "保持原来的裁剪",
   },
-  placeholder: {
-    body: "这个页面还在开发中，暂时不能使用。",
-    back: "返回首页",
+  library: {
+    intro: "所有周边都按同一个比例画，谁大谁小一眼就能看出来。",
+    bag: "放进",
+    count: (count: number) => `整齐平铺最多 ${count} 个`,
+    tooLarge: "放不下",
   },
-  notFound: { title: "找不到这个页面", body: "链接可能已失效，或地址输入有误。" },
+  settings: {
+    intro: "管一管存在这个浏览器里的东西。",
+    storageTitle: "存在哪里",
+    storageBody:
+      "设计和图片只存在这个浏览器里，不会上传，也不会自动同步到别的设备。清除浏览器数据时，它们会一起消失。",
+    used: (megabytes: string) => `现在大约用了 ${megabytes} MB。`,
+    persistent: "浏览器答应了，空间不够时也不会自己清理这里。",
+    notPersistent: "空间不够时，浏览器可能会自己清理这里。",
+    declined: "浏览器这次没有答应。重要的设计记得存一份备份。",
+    requestPersistence: "请浏览器别清理",
+    moveTitle: "搬家和备份",
+    moveBody: "每个设计都可以存成一个备份文件，换电脑、换浏览器时再打开。",
+    toDesigns: "去我的设计",
+    removeTitle: "全部清空",
+    removeBody: "删掉这个浏览器里所有的设计、草稿和图片。用的是别人的电脑时，走之前可以清一下。",
+    remove: "清空所有数据",
+    removed: "都清空了。",
+    confirmTitle: "真的要全部清空吗？",
+    confirmBody: "所有设计、草稿和图片都会删掉，找不回来。想留的先存备份。",
+    confirm: "全部清空",
+    aboutTitle: "关于 Italab",
+    aboutBody: "免费、开源，不用注册。",
+    sourceCode: "在 GitHub 看源代码",
+  },
+  help: {
+    intro: "点开问题看答案。",
+    sections: [
+      {
+        title: "开始做包",
+        items: [
+          {
+            question: "从哪里开始？",
+            answer:
+              "先选包型，再换颜色、选布局、放图片。上面的步骤随时可以来回跳，做好的部分都会留着。",
+          },
+          {
+            question: "三种摆法有什么区别？",
+            answer:
+              "现成布局的位置是固定的，把图片放进去就好。自由摆放可以一件一件拖动、旋转、叠放。整面大图是用一张图铺满痛层。换摆法时，原来摆好的样子不会丢。",
+          },
+          {
+            question: "横竖切换和旋转不一样吗？",
+            answer: "不一样。横竖切换只换外框，图片还是正的。旋转是把整件周边连同图片一起转过去。",
+          },
+        ],
+      },
+      {
+        title: "尺寸准不准",
+        items: [
+          {
+            question: "周边是真实大小吗？",
+            answer:
+              "是的，痛层和周边都按毫米计算。不同厂家的成品会差一点，买之前最好再量一下实物。",
+          },
+          {
+            question: "为什么有的包身尺寸写着“约”？",
+            answer: "这些尺寸是照参考图估算的。痛层的尺寸不受影响。",
+          },
+          {
+            question: "布局写着“边缘会重叠”，是放不下吗？",
+            answer: "放得下，只是周边之间会互相压住一点边。很多人扎包时也会这样摆。",
+          },
+        ],
+      },
+      {
+        title: "图片",
+        items: [
+          {
+            question: "图片会传到网上吗？",
+            answer: "不会。图片只留在你的浏览器里。",
+          },
+          {
+            question: "图片传不上来怎么办？",
+            answer: "支持 JPG、PNG 和 WebP，单张不超过 40 MB。iPhone 的 HEIC 照片要先转成 JPG。",
+          },
+        ],
+      },
+      {
+        title: "保存和备份",
+        items: [
+          {
+            question: "要自己保存吗？",
+            answer:
+              "正在做的这只会自动存成草稿，下次打开还在。想同时留着好几只，就点“收进我的设计”。",
+          },
+          {
+            question: "换了手机或电脑，设计还在吗？",
+            answer:
+              "不会自动过去。在导出页点“保存备份”，把文件传到新设备，再到“我的设计”里点“打开备份”。",
+          },
+          {
+            question: "设计会不会自己消失？",
+            answer:
+              "清除浏览器数据会删掉它们，无痕窗口关掉后也不会保留。Safari 还可能清理很久没打开的网站。喜欢的设计记得存一份备份。",
+          },
+        ],
+      },
+    ],
+    keysTitle: "快捷键和手势",
+    keys: [
+      { keys: "Ctrl / Command + Z", action: "撤销，加 Shift 是重做" },
+      { keys: "方向键", action: "先点一下画布，再把选中的周边挪动 1 毫米" },
+      { keys: "Delete", action: "拿走选中的周边（自由摆放）" },
+      { keys: "+ 和 -", action: "放大、缩小整只包，按 0 看整包" },
+      { keys: "两指张合", action: "放大、缩小，放大后可以拖着看" },
+      { keys: "Ctrl / Command + 滚轮", action: "用鼠标缩放" },
+    ],
+  },
+  notFound: { title: "找不到这个页面", body: "链接可能已失效，或地址输入有误。", back: "返回首页" },
   error: {
     title: "页面出错了",
     body: "请重新加载页面。如果问题仍然出现，请稍后再试。",

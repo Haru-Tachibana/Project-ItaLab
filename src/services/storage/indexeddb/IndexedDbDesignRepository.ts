@@ -113,4 +113,14 @@ export class IndexedDbDesignRepository implements IDesignRepository {
       await this.database.thumbnails.put({ ...thumbnail, image });
     });
   }
+
+  removeEverything(): Promise<void> {
+    const { tables } = this.database;
+    return withStorageErrors(async () => {
+      await this.database.transaction("rw", tables, () =>
+        Promise.all(tables.map((table) => table.clear())),
+      );
+      clearExitDraft();
+    });
+  }
 }

@@ -1,22 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { previewPixels } from "./helpers";
-
-const ROUTES = [
-  "/",
-  "/design",
-  "/design/configure",
-  "/design/layout",
-  "/design/merchandise",
-  "/design/editor",
-  "/design/preview",
-  "/design/export",
-  "/designs",
-  "/designs/example",
-  "/library",
-  "/settings",
-  "/help",
-  "/missing-page",
-];
+import { previewPixels, ROUTES } from "./helpers";
 
 function collectErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -69,16 +52,18 @@ test("the large-window bag has no bow until one is chosen", async ({ page }) => 
   await expect.poll(() => previewPixels(page)).toBe(plain);
 });
 
-test("every route renders on a phone without sideways scrolling", async ({ page }) => {
-  const errors = collectErrors(page);
-  await page.setViewportSize({ width: 375, height: 740 });
-  for (const route of ROUTES) {
-    await page.goto(route);
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(overflow, route).toBeLessThanOrEqual(0);
-  }
-  expect(errors).toEqual([]);
-});
+for (const width of [320, 375, 768, 1024]) {
+  test(`every route fits a screen ${width} pixels wide`, async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.setViewportSize({ width, height: 740 });
+    for (const route of ROUTES) {
+      await page.goto(route);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, route).toBeLessThanOrEqual(0);
+    }
+    expect(errors).toEqual([]);
+  });
+}

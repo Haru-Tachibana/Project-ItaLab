@@ -9,7 +9,7 @@ export function NotFoundPage() {
       <img src="/logo.svg" alt="" className="size-32" />
       <PageHeading title={strings.notFound.title} intro={strings.notFound.body} />
       <Link to="/" className={buttonStyles.primary}>
-        {strings.placeholder.back}
+        {strings.notFound.back}
       </Link>
     </div>
   );

@@ -7,12 +7,12 @@ import {
   type MerchandiseDefinition,
 } from "@/domain/merchandise";
 import { usableArea } from "@/domain/panel";
-import { merchandisePath } from "@/domain/shapes";
 import { strings } from "@/i18n";
 import { useDesignStore } from "@/stores/designStore";
 import { useEditorStore } from "@/stores/editorStore";
 import { useCurrentSceneModel } from "@/stores/sceneModel";
 import { ChoiceGroup } from "../common/ChoiceGroup";
+import { ItemOutline } from "./ItemOutline";
 
 const CATEGORIES = [...new Set(merchandiseRegistry.all.map((definition) => definition.category))];
 
@@ -53,15 +53,9 @@ interface ItemTileProps {
   onAdd: () => void;
 }
 
-/** Room for the outline's own thickness, in millimetres. */
-const OUTLINE_MARGIN_MM = 3;
-
 function ItemTile({ definition, onAdd }: ItemTileProps) {
   const { name, geometry, orientations } = definition;
   const size = merchandiseFootprint(definition, orientations[0] ?? "portrait");
-  const outline = merchandisePath(geometry, size);
-  const viewWidth = size.widthMm + OUTLINE_MARGIN_MM * 2;
-  const viewHeight = size.heightMm + OUTLINE_MARGIN_MM * 2;
   return (
     <button
       type="button"
@@ -69,18 +63,7 @@ function ItemTile({ definition, onAdd }: ItemTileProps) {
       className="flex w-full flex-col items-center rounded-2xl bg-stage px-0.5 pt-2.5 pb-2 text-xs transition-colors hover:bg-stage-strong"
       onClick={onAdd}
     >
-      <svg
-        viewBox={`${-OUTLINE_MARGIN_MM} ${-OUTLINE_MARGIN_MM} ${viewWidth} ${viewHeight}`}
-        className="mb-1.5 h-8 w-full"
-        aria-hidden="true"
-      >
-        <path
-          d={outline.pathData}
-          transform={`scale(${outline.scaleX} ${outline.scaleY})`}
-          className="fill-canvas stroke-accent stroke-[1.5]"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
+      <ItemOutline geometry={geometry} size={size} className="mb-1.5 h-8 w-full" />
       <span>{name}</span>
       <span className="mt-0.5 text-muted tabular-nums">
         {size.widthMm}×{size.heightMm}

@@ -10,3 +10,5 @@ export const DESIGN_STEPS = [
 ] as const;
 
 export type DesignStepId = (typeof DESIGN_STEPS)[number]["id"];
+
+export const SOURCE_CODE_URL = "https://github.com/Haru-Tachibana/Project-ItaLab";

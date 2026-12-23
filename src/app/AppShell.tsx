@@ -1,4 +1,12 @@
-import { Link, NavLink, Outlet, ScrollRestoration, useLocation, type Location } from "react-router";
+import {
+  Link,
+  NavLink,
+  Outlet,
+  ScrollRestoration,
+  useLocation,
+  useNavigation,
+  type Location,
+} from "react-router";
 import { LoadingMark } from "@/components/common/LoadingMark";
 import { SaveBar } from "@/components/project/SaveBar";
 import { DESIGN_STEPS } from "@/config/navigation";
@@ -15,6 +23,8 @@ function scrollKey({ key, pathname }: Location): string {
 export function AppShell() {
   const { pathname } = useLocation();
   const isReady = useProjectStore((state) => state.isReady);
+  /** True while the next page is still downloading. */
+  const isOpeningPage = useNavigation().state === "loading";
   useSaveBeforeLeaving();
   const isDesigning = DESIGN_STEPS.some((step) => step.path === pathname);
 
@@ -51,7 +61,11 @@ export function AppShell() {
           </div>
           {isDesigning && <StepNavigation />}
         </header>
-        <main id="main" className="pt-2 pb-12 lg:pt-4">
+        <main
+          id="main"
+          aria-busy={isOpeningPage}
+          className="pt-2 pb-12 transition-opacity delay-150 aria-busy:opacity-50 lg:pt-4"
+        >
           {isReady ? <Outlet /> : <LoadingMark />}
         </main>
         <ScrollRestoration getKey={scrollKey} />

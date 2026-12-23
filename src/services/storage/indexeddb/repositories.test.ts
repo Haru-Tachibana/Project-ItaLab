@@ -92,6 +92,20 @@ describe("IndexedDbDesignRepository", () => {
   });
 });
 
+describe("removeEverything", () => {
+  it("empties every table and the changes kept on exit", async () => {
+    const stored = design();
+    await assets.save(asset("picture", 1));
+    await designs.saveToLibrary(stored);
+    await designs.saveDraft(stored);
+    designs.keepDraftOnExit(stored);
+    await designs.removeEverything();
+    expect(await designs.loadDraft()).toBe("none");
+    expect(await designs.loadLibrary()).toEqual({ designs: [], unreadableCount: 0 });
+    expect(await assets.find("picture")).toBeNull();
+  });
+});
+
 describe("IndexedDbAssetRepository", () => {
   it("returns pictures as they were stored", async () => {
     await assets.save(asset("cat", 1));

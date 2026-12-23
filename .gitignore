@@ -1,6 +1,10 @@
 # Private reference material: must never be pushed
 ita bag ref/
 
+# Personal notes, kept on this computer only
+CLAUDE.md
+docs/manual-testing.md
+
 # Dependencies and build output
 node_modules/
 dist/

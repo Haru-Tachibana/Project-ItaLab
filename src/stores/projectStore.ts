@@ -3,6 +3,7 @@ import type { Design } from "@/domain/design";
 import { assetRepository, designRepository } from "@/services/storage";
 import { requestPersistentStorage } from "@/services/storage/persistence";
 import { storageFailureReason, type StorageFailureReason } from "@/services/storage/StorageError";
+import { announceDraftChange, onDraftChangedElsewhere } from "@/services/storage/tabMessages";
 import { useAssetStore } from "./assetStore";
 import { createDefaultDesign, selectDesign, useDesignStore } from "./designStore";
 import { useEditorStore } from "./editorStore";
@@ -34,6 +35,8 @@ interface ProjectStore {
   /** Both keep the current design open when its latest changes cannot be stored. */
   open: (designId: string) => Promise<boolean>;
   startNew: () => Promise<boolean>;
+  /** Deletes all stored work and opens a fresh design. Rejects when storage fails. */
+  removeEverything: () => Promise<void>;
 }
 
 const currentDesign = () => selectDesign(useDesignStore.getState());
@@ -60,6 +63,7 @@ export const useProjectStore = create<ProjectStore>()((set, get) => {
     try {
       const isInLibrary = await write(design);
       storedDesign = design;
+      announceDraftChange();
       set({
         isInLibrary,
         failure: null,
@@ -107,6 +111,28 @@ export const useProjectStore = create<ProjectStore>()((set, get) => {
     await useAssetStore.getState().loadPictures(design.assetIds);
   };
 
+  const showNew = () => show(createDefaultDesign(), { hasStarted: false, isInLibrary: false });
+
+  /**
+   * Shows what another tab saved, so that this tab does not later overwrite it with an older
+   * version. Changes made here and not saved yet are kept: they are the newest.
+   */
+  const followOtherTab = async () => {
+    const known = storedDesign;
+    if (currentDesign() !== known) {
+      return;
+    }
+    const draft = await designRepository.loadDraft();
+    if (draft === "unreadable" || currentDesign() !== known) {
+      return;
+    }
+    if (draft !== "none") {
+      await show(draft.design, { hasStarted: true, isInLibrary: draft.isInLibrary });
+    } else if (get().hasStarted) {
+      await showNew();
+    }
+  };
+
   const removeUnusedPictures = async () => {
     try {
       await assetRepository.removeUnused(Date.now() - UNUSED_PICTURE_GRACE_MS);
@@ -139,6 +165,7 @@ export const useProjectStore = create<ProjectStore>()((set, get) => {
           trackChange();
         }
       });
+      onDraftChangedElsewhere(() => void inOrder(followOtherTab).catch(storageFailureReason));
       set({ isReady: true });
       void removeUnusedPictures();
     },
@@ -182,6 +209,7 @@ export const useProjectStore = create<ProjectStore>()((set, get) => {
           return false;
         }
         await inOrder(() => designRepository.saveDraft(design));
+        announceDraftChange();
         await show(design, { hasStarted: true, isInLibrary: true });
         return true;
       } catch (error) {
@@ -196,12 +224,21 @@ export const useProjectStore = create<ProjectStore>()((set, get) => {
       }
       try {
         await inOrder(() => designRepository.clearDraft());
-        await show(createDefaultDesign(), { hasStarted: false, isInLibrary: false });
+        announceDraftChange();
+        await showNew();
         return true;
       } catch (error) {
         set({ failure: storageFailureReason(error) });
         return false;
       }
     },
+
+    removeEverything: () =>
+      inOrder(async () => {
+        clearTimeout(autosaveTimer);
+        await designRepository.removeEverything();
+        announceDraftChange();
+        await showNew();
+      }),
   };
 });

@@ -32,7 +32,7 @@ const layerBoundaries = Object.entries(FORBIDDEN_IMPORTS).map(([layer, forbidden
         patterns: [
           {
             group: forbidden.map((folder) => `@/${folder}/**`),
-            message: `The ${layer} layer must not depend on this folder. See CLAUDE.md.`,
+            message: `The ${layer} layer must not depend on this folder.`,
           },
           { group: ["../../*"], message: "Use the @/ alias for imports across folders." },
         ],

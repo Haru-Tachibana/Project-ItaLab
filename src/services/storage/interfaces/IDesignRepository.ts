@@ -45,4 +45,7 @@ export interface IDesignRepository {
 
   findThumbnail: (designId: string) => Promise<DesignThumbnail | null>;
   saveThumbnail: (thumbnail: DesignThumbnail) => Promise<void>;
+
+  /** Deletes every design, draft, thumbnail and picture, including unreadable ones. */
+  removeEverything: () => Promise<void>;
 }
