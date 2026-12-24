@@ -8,43 +8,77 @@ interface ColourPickerProps {
   label: string;
   value: string;
   onChange: (hexColour: string) => void;
-  /** Adds a "none" choice, for parts that can be left off. */
-  noneOption?: { label: string; isSelected: boolean; onSelect: () => void };
+  /** Choices ahead of the presets that are not a colour of their own. */
+  specialChoices?: readonly SpecialColourChoice[];
+}
+
+export interface SpecialColourChoice {
+  label: string;
+  /** Shown in the swatch. Null leaves it empty, for parts that can be left off. */
+  colour: string | null;
+  isSelected: boolean;
+  onSelect: () => void;
 }
 
 /** Round preset swatches, the system colour picker and direct HEX entry. */
-export function ColourPicker({ label, value, onChange, noneOption }: ColourPickerProps) {
-  const isNone = noneOption?.isSelected ?? false;
+export function ColourPicker(props: ColourPickerProps) {
+  const { label, value, onChange, specialChoices = [] } = props;
+  const special = specialChoices.find((choice) => choice.isSelected);
   const preset = COLOUR_SWATCHES.find((swatch) => swatch.hex === value);
-  const colourName = isNone ? noneOption?.label : (preset?.name ?? strings.configure.customColour);
+  const colourName = special?.label ?? preset?.name ?? strings.configure.customColour;
 
   return (
     <div role="group" aria-label={label}>
       <div className="mb-2 flex min-h-7 items-center justify-between gap-4 text-sm">
         <span className="py-1 text-muted">{colourName}</span>
         {/* Remounting on an outside change discards any half-typed text. */}
-        {!isNone && <HexInput key={value} value={value} onChange={onChange} />}
+        {special?.colour !== null && <HexInput key={value} value={value} onChange={onChange} />}
       </div>
       <div className="-mx-1 flex flex-wrap">
-        {noneOption && (
-          <SwatchButton label={noneOption.label} isSelected={isNone} onClick={noneOption.onSelect}>
-            <svg viewBox="0 0 24 24" className="size-full text-control" aria-hidden="true">
-              <path d="M4 20 20 4" stroke="currentColor" strokeWidth="1.4" />
-            </svg>
+        {specialChoices.map((choice) => (
+          <SwatchButton
+            key={choice.label}
+            label={choice.label}
+            colour={choice.colour ?? undefined}
+            isSelected={choice.isSelected}
+            onClick={choice.onSelect}
+          >
+            {choice.colour === null ? <EmptyMark /> : <MatchingMark />}
           </SwatchButton>
-        )}
+        ))}
         {COLOUR_SWATCHES.map(({ name, hex }) => (
           <SwatchButton
             key={hex}
             label={`${name} ${hex}`}
             colour={hex}
-            isSelected={!isNone && hex === value}
+            isSelected={!special && hex === value}
             onClick={() => onChange(hex)}
           />
         ))}
-        <CustomColourSwatch value={value} isSelected={!isNone && !preset} onChange={onChange} />
+        <CustomColourSwatch value={value} isSelected={!special && !preset} onChange={onChange} />
       </div>
     </div>
+  );
+}
+
+function EmptyMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-full text-control" aria-hidden="true">
+      <path d="M4 20 20 4" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+/** Two linked rings on a light disc, which stay visible on any colour. */
+function MatchingMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-full text-ink" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="8" fill="white" fillOpacity="0.85" />
+      <g stroke="currentColor" strokeWidth="1.5">
+        <circle cx="9.7" cy="12" r="3.1" />
+        <circle cx="14.3" cy="12" r="3.1" />
+      </g>
+    </svg>
   );
 }
 

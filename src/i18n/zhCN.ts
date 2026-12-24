@@ -81,6 +81,7 @@ export const zhCN = {
     hexError: "请输入 6 位色值，例如 #A34F63",
     pickColour: "自选颜色",
     customColour: "自选颜色",
+    matchBody: "和包身同色",
     preview: "包包预览",
     reset: "恢复默认外观",
   },

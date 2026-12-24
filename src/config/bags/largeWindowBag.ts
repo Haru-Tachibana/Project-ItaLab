@@ -3,14 +3,15 @@ import type { PointMm, SizeMm } from "@/domain/geometry";
 import { panelRegistry } from "../panels";
 import {
   bodyPart,
-  bowParts,
-  dRingParts,
+  openingParts,
   seam,
   stitching,
+  strapAnchorPart,
   strapParts,
   windowBorderPart,
-  zipParts,
+  type StrapShape,
 } from "./partBuilders";
+import { butterflyBowParts, dRingParts } from "./ribbonParts";
 
 export interface LargeWindowBagSpec {
   size: BagDefinition["size"];
@@ -23,6 +24,8 @@ export interface LargeWindowBagSpec {
 
 const FLARE_MM = 26;
 const BORDER_MM = 5;
+/** Width of the folded side at the top edge. It narrows towards the bottom. */
+const GUSSET_MM = 26;
 
 export function createLargeWindowBag(spec: LargeWindowBagSpec): BagDefinition {
   const { outerSize } = spec;
@@ -33,9 +36,15 @@ export function createLargeWindowBag(spec: LargeWindowBagSpec): BagDefinition {
     yMm: height - spec.windowBottomGapMm - panel.size.heightMm,
   };
   const window = { ...panelOrigin, ...panel.size };
-  const seamInset = 14;
-  const ringInset = 6;
-  const ringY = 28;
+  const strap: StrapShape = {
+    bodyWidthMm: width,
+    dropMm: spec.strapDropMm,
+    bandWidthMm: 20,
+    spreadRatio: 0.44,
+  };
+  const seamBottomInset = 13;
+  const leftRing: PointMm = { xMm: window.xMm - 14, yMm: 24 };
+  const rightRing: PointMm = { xMm: width - leftRing.xMm, yMm: leftRing.yMm };
 
   return {
     id: `large-window-${spec.size.toLowerCase()}`,
@@ -49,35 +58,28 @@ export function createLargeWindowBag(spec: LargeWindowBagSpec): BagDefinition {
     panelOrigin,
     drawingMargin: { top: spec.strapDropMm + 6, right: 46, bottom: 16, left: 36 },
     partsBehindPanel: [
-      ...strapParts({
-        bodyWidthMm: width,
-        dropMm: spec.strapDropMm,
-        bandWidthMm: 20,
-        spreadRatio: 0.5,
-      }),
-      {
-        id: "top-zip-tail",
-        type: "surface",
-        colourRole: "body",
-        shade: -0.08,
-        usesMaterial: true,
-        pathData: `M${width + FLARE_MM - 16} 4 L${width + FLARE_MM + 10} -20 l8 6 L${width + FLARE_MM - 2} 9 Z`,
-      },
+      ...openingParts({ bodyWidthMm: width, flareMm: FLARE_MM, gussetMm: GUSSET_MM }),
+      ...strapParts(strap),
       bodyPart({ size: outerSize, flareMm: FLARE_MM, bottomCornerRadiusMm: 34 }),
-      seam("seam-left", `M${-FLARE_MM + seamInset} 3 L${seamInset - 6} ${height - 18}`),
+      seam("seam-left", `M${-FLARE_MM + GUSSET_MM} 2 L${seamBottomInset} ${height - 5}`),
       seam(
         "seam-right",
-        `M${width + FLARE_MM - seamInset} 3 L${width - seamInset + 6} ${height - 18}`,
+        `M${width + FLARE_MM - GUSSET_MM} 2 L${width - seamBottomInset} ${height - 5}`,
       ),
       stitching("stitch-top", `M${-FLARE_MM + 3} 8 Q${width / 2} 13 ${width + FLARE_MM - 3} 8`),
+      strapAnchorPart(strap),
+      // The window is sewn beneath the top band. This bag has no zip across the front.
+      stitching(
+        "stitch-band",
+        `M${window.xMm - BORDER_MM} ${window.yMm - BORDER_MM - 3} h${window.widthMm + BORDER_MM * 2}`,
+      ),
     ],
     partsInFrontOfPanel: [
       windowBorderPart(window, BORDER_MM),
-      ...zipParts(window.xMm, window.xMm + window.widthMm, window.yMm - 10),
-      ...dRingParts("ring-left", { xMm: ringInset, yMm: ringY }),
-      ...dRingParts("ring-right", { xMm: width - ringInset, yMm: ringY }),
-      ...bowParts("bow-left", { xMm: ringInset, yMm: ringY + 14 }, height * 0.24),
-      ...bowParts("bow-right", { xMm: width - ringInset, yMm: ringY + 14 }, height * 0.24),
+      ...dRingParts("ring-left", leftRing),
+      ...dRingParts("ring-right", rightRing),
+      ...butterflyBowParts({ id: "bow-left", ring: leftRing }),
+      ...butterflyBowParts({ id: "bow-right", ring: rightRing }),
     ],
     colourRoles: ["body", "bow", "windowBorder", "lining"],
     optionalComponents: ["bow"],

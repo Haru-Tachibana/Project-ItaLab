@@ -25,6 +25,36 @@ describe("design migrations", () => {
     expect(() => parseStoredDesign({ schemaVersion: 1, name: "broken" })).toThrow();
   });
 
+  describe("from version 1", () => {
+    const firstColours = {
+      body: "#FAF4E8",
+      ribbon: "#F2E8DA",
+      bow: "#F2E8DA",
+      windowBorder: "#F2E8DA",
+      lining: "#FAF4E8",
+    };
+    const storedWith = (colours: Record<string, string>) => {
+      const design = createDefaultDesign();
+      return { ...design, schemaVersion: 1, appearance: { ...design.appearance, colours } };
+    };
+
+    it("lets the parts of an untouched bag follow the body", () => {
+      const { colours } = parseStoredDesign(storedWith(firstColours)).appearance;
+      expect(colours).toEqual({
+        body: "#FAF4E8",
+        ribbon: null,
+        bow: null,
+        windowBorder: null,
+        lining: null,
+      });
+    });
+
+    it("keeps every colour of a bag that was changed", () => {
+      const colours = { ...firstColours, body: "#7A2438" };
+      expect(parseStoredDesign(storedWith(colours)).appearance.colours).toEqual(colours);
+    });
+  });
+
   it("returns a stored design unchanged", () => {
     const design = createDefaultDesign();
     expect(parseStoredDesign(structuredClone(design))).toEqual(design);

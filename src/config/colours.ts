@@ -21,5 +21,6 @@ export const COLOUR_SWATCHES: readonly ColourSwatch[] = [
   { name: "浅紫", hex: "#C8B6DB" },
   { name: "葡萄紫", hex: "#6A4C86" },
   { name: "银灰", hex: "#B9B6BB" },
+  { name: "灰色", hex: "#8E8B94" },
   { name: "黑色", hex: "#262326" },
 ];

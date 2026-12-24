@@ -1,9 +1,10 @@
 import type Konva from "konva";
 import { useMemo, type ReactNode } from "react";
 import { Group, Shape } from "react-konva";
-import type { BagAppearance } from "@/domain/design";
+import { colourOf, type BagAppearance } from "@/domain/design";
 import type { DisplayPanelDefinition } from "@/domain/panel";
 import { panelPath } from "@/domain/shapes";
+import { LINING_FABRIC } from "./liningFabric";
 import { SurfaceShape } from "./SurfaceShape";
 
 interface PanelRendererProps {
@@ -33,7 +34,8 @@ export function PanelRenderer({
     <Group clipFunc={() => [path]}>
       <SurfaceShape
         pathData={pathData}
-        colour={appearance.colours.lining}
+        colour={colourOf(appearance, "lining")}
+        material={LINING_FABRIC}
         pattern={showsPattern ? appearance.pattern : undefined}
         onSelect={onSelectLining}
       />

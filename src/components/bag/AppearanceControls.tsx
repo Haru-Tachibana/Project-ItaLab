@@ -1,12 +1,13 @@
 import { materialRegistry } from "@/config/materials";
 import { isOptionalComponent, type ColourRole } from "@/domain/bag";
+import { colourOf } from "@/domain/design";
 import { strings } from "@/i18n";
 import { SampleCanvas } from "@/rendering/SampleCanvas";
 import { useDesignStore } from "@/stores/designStore";
 import { useEditorStore } from "@/stores/editorStore";
 import { useCurrentSceneModel } from "@/stores/sceneModel";
 import { ChoiceGroup } from "../common/ChoiceGroup";
-import { ColourPicker } from "../common/ColourPicker";
+import { ColourPicker, type SpecialColourChoice } from "../common/ColourPicker";
 import { ControlSection } from "../common/ControlSection";
 import { SwatchChoiceGroup } from "../common/SwatchChoiceGroup";
 import { PatternControls } from "../pattern/PatternControls";
@@ -43,6 +44,7 @@ export function MaterialControls() {
 export function ColourControls() {
   const { bag, appearance } = useCurrentSceneModel();
   const setColour = useDesignStore((state) => state.setColour);
+  const matchBodyColour = useDesignStore((state) => state.matchBodyColour);
   const hideComponent = useDesignStore((state) => state.hideComponent);
   const pickedRole = useEditorStore((state) => state.pickedRole);
   const pickRole = useEditorStore((state) => state.pickRole);
@@ -50,13 +52,23 @@ export function ColourControls() {
   const activeRole = bag.colourRoles.includes(pickedRole) ? pickedRole : "body";
   const isHidden = (role: ColourRole) =>
     isOptionalComponent(role) && !appearance.visibleComponents[role];
-  const noneOption = isOptionalComponent(activeRole)
-    ? {
-        label: strings.withoutComponent[activeRole],
-        isSelected: isHidden(activeRole),
-        onSelect: () => hideComponent(activeRole),
-      }
-    : undefined;
+  const specialChoices: SpecialColourChoice[] = [];
+  if (isOptionalComponent(activeRole)) {
+    specialChoices.push({
+      label: strings.withoutComponent[activeRole],
+      colour: null,
+      isSelected: isHidden(activeRole),
+      onSelect: () => hideComponent(activeRole),
+    });
+  }
+  if (activeRole !== "body") {
+    specialChoices.push({
+      label: strings.configure.matchBody,
+      colour: appearance.colours.body,
+      isSelected: !isHidden(activeRole) && appearance.colours[activeRole] === null,
+      onSelect: () => matchBodyColour(activeRole),
+    });
+  }
 
   return (
     <ControlSection title={strings.configure.colours}>
@@ -67,15 +79,15 @@ export function ColourControls() {
           choices={bag.colourRoles.map((role) => ({
             value: role,
             label: strings.roles[role],
-            icon: <RoleDot colour={isHidden(role) ? null : appearance.colours[role]} />,
+            icon: <RoleDot colour={isHidden(role) ? null : colourOf(appearance, role)} />,
           }))}
           value={activeRole}
           onChange={pickRole}
         />
         <ColourPicker
           label={strings.roles[activeRole]}
-          value={appearance.colours[activeRole]}
-          noneOption={noneOption}
+          value={colourOf(appearance, activeRole)}
+          specialChoices={specialChoices}
           onChange={(hexColour) => setColour(activeRole, hexColour)}
         />
       </div>
