@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "italab",
+  "compatibility_date": "2026-12-01",
+  // The public address is italab.<account>.workers.dev. Designs are stored per address, so
+  // changing the name or the account strands the designs people already have.
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    // Every address of the application is served by index.html.
+    "not_found_handling": "single-page-application",
+  },
+}
