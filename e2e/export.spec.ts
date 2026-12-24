@@ -10,6 +10,8 @@ async function openDesignWithArtwork(page: Page) {
     .locator('input[type="file"]')
     .setInputFiles(await createPicture(page, "poster.png", ["#CC2244", "#2244CC"]));
   await page.getByRole("button", { name: "确定" }).click();
+  // Until the crop window closes, the save status is still about the change before this one.
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.getByText("草稿已保存")).toBeVisible();
 }
 

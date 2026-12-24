@@ -18,6 +18,15 @@ npm run dev
 Run `npm run typecheck`, `npm run lint` and `npm test` before committing. End-to-end tests use
 Playwright: run `npx playwright install chromium webkit` once, then `npm run test:e2e`.
 
+## Contributing and deployment
+
+Every change is made on its own branch (`feat/...`, `fix/...`) and joins `main` through a pull
+request. GitHub runs all checks on the pull request, and it can be merged only when they pass.
+
+Cloudflare Workers serves the built files (`wrangler.jsonc`, `public/_headers`) and publishes `main`
+after every merge. Designs are stored per web address, so a new address starts without the designs
+that people made at the old one.
+
 ## Licence
 
 The code is released under the [MIT licence](LICENSE). The interface fonts come from npm packages

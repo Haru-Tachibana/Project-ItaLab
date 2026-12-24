@@ -1,0 +1,6 @@
+# There is no long cache time for /assets on purpose. A missing file is answered with index.html,
+# and the rule would apply to that answer too, so a browser could keep it in place of the real file.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY

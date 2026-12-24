@@ -1,12 +1,18 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 5199;
+const isCheckServer = Boolean(process.env.CI);
 
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
+  forbidOnly: isCheckServer,
   reporter: "list",
-  use: { baseURL: `http://localhost:${PORT}` },
+  use: {
+    baseURL: `http://localhost:${PORT}`,
+    // GitHub keeps these recordings, so a failure there can be examined.
+    trace: isCheckServer ? "retain-on-failure" : "off",
+  },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "webkit", use: { ...devices["Desktop Safari"] } },
