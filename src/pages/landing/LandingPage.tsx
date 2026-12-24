@@ -3,15 +3,28 @@ import { BagStage } from "@/components/bag/BagStage";
 import { buttonStyles } from "@/components/common/buttonStyles";
 import { Bow, Heart, Kaomoji } from "@/components/common/Decorations";
 import { ColourPicker } from "@/components/common/ColourPicker";
+import { themeRegistry } from "@/config/themes";
 import { strings } from "@/i18n";
 import { useDesignStore } from "@/stores/designStore";
 import { useCurrentSceneModel } from "@/stores/sceneModel";
+import { useThemeStore } from "@/stores/themeStore";
 
-const FEATURE_COLOURS = ["bg-stage", "bg-butter", "bg-lilac", "bg-mint"];
+/** A card for each feature, in pastels that differ from one another in every theme. */
+function useFeatureColours(): string[] {
+  const { id, colours } = useThemeStore((state) => state.theme);
+  const [second, ...others] = themeRegistry.all.filter((theme) => theme.id !== id);
+  const last = others.at(-1);
+  return [
+    colours.stage,
+    "var(--color-butter)",
+    ...[second, last].flatMap((theme) => (theme ? [theme.colours.stage] : [])),
+  ];
+}
 
 /** Visitors can recolour the bag straight away. It is their real design, not a sample. */
 export function LandingPage() {
   const model = useCurrentSceneModel();
+  const featureColours = useFeatureColours();
   const setColour = useDesignStore((state) => state.setColour);
 
   return (
@@ -58,7 +71,8 @@ export function LandingPage() {
           {strings.landing.features.map((feature, index) => (
             <div
               key={feature.title}
-              className={`stitched rounded-[2rem] p-7 ${FEATURE_COLOURS[index % FEATURE_COLOURS.length]}`}
+              className="stitched rounded-[2rem] p-7"
+              style={{ backgroundColor: featureColours[index % featureColours.length] }}
             >
               <dt className="flex items-center gap-2 font-display text-xl">
                 <Heart />

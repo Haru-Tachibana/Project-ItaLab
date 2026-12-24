@@ -38,11 +38,11 @@ export function AppShell() {
         >
           {strings.common.skipToContent}
         </a>
-        <header className="flex flex-wrap items-center gap-x-2 py-2 sm:gap-x-4 lg:py-3 text-[0.8125rem] lg:grid lg:grid-cols-[1fr_auto_1fr]">
-          <div className="contents lg:flex lg:items-center lg:gap-6">
+        <header className="flex flex-wrap items-center gap-x-2 py-2 sm:gap-x-4 xl:py-3 text-[0.8125rem] xl:grid xl:grid-cols-[1fr_auto_1fr]">
+          <div className="contents xl:flex xl:items-center xl:gap-6">
             <Link
               to="/"
-              className={`group flex items-center gap-2 font-display text-2xl lg:mr-0 ${isDesigning ? "" : "mr-auto"}`}
+              className={`group flex items-center gap-2 font-display text-2xl xl:mr-0 ${isDesigning ? "" : "mr-auto"}`}
             >
               <img
                 src="/logo.svg"
@@ -56,7 +56,7 @@ export function AppShell() {
             </Link>
             {isDesigning && <SaveBar />}
           </div>
-          <div className="lg:col-start-3 lg:justify-self-end">
+          <div className="xl:col-start-3 xl:justify-self-end">
             <MainNavigation />
           </div>
           {isDesigning && <StepNavigation />}
@@ -77,14 +77,14 @@ export function AppShell() {
 /** Sits in the middle of the header on wide screens. Elsewhere it fills a row of its own. */
 function StepNavigation() {
   return (
-    <nav aria-label={strings.nav.steps} className="w-full lg:col-start-2 lg:row-start-1 lg:w-auto">
-      <ol className="grid grid-cols-7 lg:flex lg:gap-1">
+    <nav aria-label={strings.nav.steps} className="w-full xl:col-start-2 xl:row-start-1 xl:w-auto">
+      <ol className="grid grid-cols-7 xl:flex xl:gap-1">
         {DESIGN_STEPS.map((step) => (
           <li key={step.id}>
             <NavLink
               end
               to={step.path}
-              className="group flex h-11 items-center justify-center whitespace-nowrap text-muted transition-colors hover:text-ink aria-[current=page]:text-ink lg:px-3"
+              className="group flex h-11 items-center justify-center whitespace-nowrap text-muted transition-colors hover:text-ink aria-[current=page]:text-ink xl:px-3"
             >
               <span className="relative py-1.5 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-1 after:rounded-full after:transition-colors group-hover:after:bg-stage-strong group-aria-[current=page]:after:bg-accent">
                 {strings.steps[step.id]}

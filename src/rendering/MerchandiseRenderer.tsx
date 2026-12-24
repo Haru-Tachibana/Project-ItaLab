@@ -1,5 +1,5 @@
 import type Konva from "konva";
-import { memo, useMemo } from "react";
+import { memo, use, useMemo } from "react";
 import { Group, Image as KonvaImage, Shape } from "react-konva";
 import { coverSourceRect } from "@/domain/crop";
 import type { SlotContent } from "@/domain/design";
@@ -7,6 +7,7 @@ import type { PointMm, SizeMm } from "@/domain/geometry";
 import type { MerchandiseSlot } from "@/domain/layout";
 import type { MerchandiseGeometry } from "@/domain/merchandise";
 import { merchandisePath } from "@/domain/shapes";
+import { MarkColoursContext } from "./markColours";
 
 /** Receives where the pointer would take the item, and answers where it may go. */
 export type SlotDragHandler = (slot: MerchandiseSlot, target: PointMm) => PointMm;
@@ -24,8 +25,6 @@ interface MerchandiseRendererProps {
   isDragEnabled: boolean;
 }
 
-const EMPTY_FILL = "rgba(251, 211, 221, 0.9)";
-const EMPTY_STROKE = "#D98BA3";
 const ITEM_EDGE = "rgba(0, 0, 0, 0.28)";
 const EDGE_WIDTH_MM = 0.6;
 
@@ -68,6 +67,7 @@ export const MerchandiseRenderer = memo(function MerchandiseRenderer({
   isDragEnabled,
 }: MerchandiseRendererProps) {
   const { widthMm, heightMm, geometry } = slot;
+  const { emptyFill, emptyStroke } = use(MarkColoursContext);
   const path = useMemo(
     () => createItemPath(geometry, { widthMm, heightMm }),
     [geometry, widthMm, heightMm],
@@ -81,10 +81,10 @@ export const MerchandiseRenderer = memo(function MerchandiseRenderer({
     const context = konvaContext._context;
     context.save();
     if (!hasPicture) {
-      context.fillStyle = EMPTY_FILL;
+      context.fillStyle = emptyFill;
       context.fill(path);
     }
-    context.strokeStyle = hasPicture ? ITEM_EDGE : EMPTY_STROKE;
+    context.strokeStyle = hasPicture ? ITEM_EDGE : emptyStroke;
     context.lineWidth = EDGE_WIDTH_MM;
     context.stroke(path);
     context.restore();

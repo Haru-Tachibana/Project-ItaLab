@@ -28,7 +28,7 @@ function BackdropSample({ backdrop }: { backdrop: Backdrop }) {
   return (
     <span
       className={`block size-full ${look}`}
-      style={backdrop.hasHearts ? undefined : { backgroundColor: backdrop.colour ?? undefined }}
+      style={{ backgroundColor: backdrop.colour ?? undefined }}
     />
   );
 }

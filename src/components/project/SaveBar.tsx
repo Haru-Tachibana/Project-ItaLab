@@ -23,8 +23,12 @@ export function SaveBar() {
   const showsState = hasStarted || saveState === "failed";
 
   return (
-    <div className="contents lg:flex lg:items-center lg:gap-3">
-      <p role="status" aria-label={strings.saving.label} className="mr-auto text-muted lg:mr-0">
+    <div className="contents xl:flex xl:items-center xl:gap-3">
+      <p
+        role="status"
+        aria-label={strings.saving.label}
+        className="mr-auto whitespace-nowrap text-muted xl:mr-0"
+      >
         {showsState && describeState(saveState, isInLibrary)}
       </p>
       {!isInLibrary && (
@@ -33,7 +37,7 @@ export function SaveBar() {
         </button>
       )}
       {wasDraftUnreadable && !hasStarted && (
-        <p role="status" className="order-last w-full py-1 text-muted lg:order-none lg:w-56">
+        <p role="status" className="order-last w-full py-1 text-muted xl:order-none xl:w-56">
           {strings.saving.unreadableDraft}
         </p>
       )}

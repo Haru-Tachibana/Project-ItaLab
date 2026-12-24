@@ -1,10 +1,11 @@
 import type Konva from "konva";
-import { useState } from "react";
+import { use, useState } from "react";
 import { Circle, Line } from "react-konva";
 import type { PointMm } from "@/domain/geometry";
 import type { MerchandiseSlot } from "@/domain/layout";
 import { angleTowards, turnHandlePosition, type HandleSide } from "@/domain/turnHandle";
-import { SELECTION_COLOUR, SELECTION_HALO_COLOUR } from "./SelectionOutline";
+import { MarkColoursContext } from "./markColours";
+import { SELECTION_HALO_COLOUR } from "./SelectionOutline";
 
 interface TurnHandleProps {
   slot: MerchandiseSlot;
@@ -24,6 +25,7 @@ const LINE_WIDTH_PX = 2;
 
 /** A knob beside the selected item. Dragging it around turns the item. */
 export function TurnHandle({ slot, pixelsPerMm, isInView, onTurn, onTurnEnd }: TurnHandleProps) {
+  const { selection } = use(MarkColoursContext);
   // The handle must not change sides halfway through a turn.
   const [turningSide, setTurningSide] = useState<HandleSide | null>(null);
   const gapMm = GAP_PX / pixelsPerMm;
@@ -48,7 +50,7 @@ export function TurnHandle({ slot, pixelsPerMm, isInView, onTurn, onTurnEnd }: T
     <>
       <Line
         points={[edge.xMm, edge.yMm, handle.xMm, handle.yMm]}
-        stroke={SELECTION_COLOUR}
+        stroke={selection}
         strokeWidth={LINE_WIDTH_PX / pixelsPerMm}
         listening={false}
       />
@@ -57,7 +59,7 @@ export function TurnHandle({ slot, pixelsPerMm, isInView, onTurn, onTurnEnd }: T
         x={handle.xMm}
         y={handle.yMm}
         radius={RADIUS_PX / pixelsPerMm}
-        fill={SELECTION_COLOUR}
+        fill={selection}
         stroke={SELECTION_HALO_COLOUR}
         strokeWidth={LINE_WIDTH_PX / pixelsPerMm}
         hitStrokeWidth={TOUCH_WIDTH_PX / pixelsPerMm}

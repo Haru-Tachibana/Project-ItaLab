@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useState } from "react";
 import { NavLink } from "react-router";
 import { IconButton } from "@/components/common/IconButton";
+import { usePopover } from "@/components/common/usePopover";
 import { strings } from "@/i18n";
+import { ThemeChoice, ThemeMenu } from "./ThemeMenu";
 
 const MAIN_LINKS = [
   { to: "/designs", label: strings.nav.myDesigns },
@@ -14,7 +15,7 @@ const MAIN_LINKS = [
 export function MainNavigation() {
   return (
     <>
-      <nav aria-label={strings.nav.label} className="hidden gap-x-6 md:flex">
+      <nav aria-label={strings.nav.label} className="hidden items-center gap-x-5 md:flex">
         {MAIN_LINKS.map((link) => (
           <NavLink
             key={link.to}
@@ -24,6 +25,7 @@ export function MainNavigation() {
             {link.label}
           </NavLink>
         ))}
+        <ThemeMenu />
       </nav>
       <NavigationMenu />
     </>
@@ -31,60 +33,40 @@ export function MainNavigation() {
 }
 
 function NavigationMenu() {
-  const [isOpen, setIsOpen] = useState(false);
-  const containerRef = useRef<HTMLElement>(null);
-  const menuId = useId();
-
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-    const closeFromOutside = (event: Event) => {
-      if (event.target instanceof Node && !containerRef.current?.contains(event.target)) {
-        setIsOpen(false);
-      }
-    };
-    const closeWithEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-        containerRef.current?.querySelector("button")?.focus();
-      }
-    };
-    document.addEventListener("pointerdown", closeFromOutside);
-    document.addEventListener("focusin", closeFromOutside);
-    document.addEventListener("keydown", closeWithEscape);
-    return () => {
-      document.removeEventListener("pointerdown", closeFromOutside);
-      document.removeEventListener("focusin", closeFromOutside);
-      document.removeEventListener("keydown", closeWithEscape);
-    };
-  }, [isOpen]);
-
+  const { isOpen, setIsOpen, containerRef, panelId } = usePopover<HTMLElement>();
   return (
     <nav ref={containerRef} aria-label={strings.nav.label} className="relative md:hidden">
       <IconButton
         icon={isOpen ? "close" : "menu"}
         label={isOpen ? strings.nav.closeMenu : strings.nav.openMenu}
-        expansion={{ isExpanded: isOpen, controls: menuId }}
+        expansion={{ isExpanded: isOpen, controls: panelId }}
         onClick={() => setIsOpen(!isOpen)}
       />
-      <ul
-        id={menuId}
+      <div
+        id={panelId}
         hidden={!isOpen}
         className="absolute top-full right-0 z-30 mt-1 w-44 rounded-3xl border-2 border-line bg-canvas p-2 text-sm shadow-lg"
       >
-        {MAIN_LINKS.map((link) => (
-          <li key={link.to}>
-            <NavLink
-              to={link.to}
-              className="flex h-11 items-center rounded-2xl px-4 hover:bg-stage aria-[current=page]:bg-stage"
-              onClick={() => setIsOpen(false)}
-            >
-              {link.label}
-            </NavLink>
-          </li>
-        ))}
-      </ul>
+        <ul>
+          {MAIN_LINKS.map((link) => (
+            <li key={link.to}>
+              <NavLink
+                to={link.to}
+                className="flex h-11 items-center rounded-2xl px-4 hover:bg-stage aria-[current=page]:bg-stage"
+                onClick={() => setIsOpen(false)}
+              >
+                {link.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-2 border-t-2 border-line px-1 pt-3 pb-1">
+          <p className="mb-2 px-3" aria-hidden="true">
+            {strings.nav.theme}
+          </p>
+          <ThemeChoice />
+        </div>
+      </div>
     </nav>
   );
 }

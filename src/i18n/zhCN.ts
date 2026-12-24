@@ -18,6 +18,7 @@ export const zhCN = {
     library: "周边图鉴",
     settings: "设置",
     help: "帮助",
+    theme: "主题",
   },
   steps: {
     catalogue: "选包",
