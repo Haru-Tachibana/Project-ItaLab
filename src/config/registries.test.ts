@@ -73,6 +73,13 @@ describe.each(bagRegistry.all)("bag $id", (bag) => {
     }
   });
 
+  it("offers a colour only for parts it draws", () => {
+    const parts = [...bag.partsBehindPanel, ...bag.partsInFrontOfPanel];
+    const drawn = new Set(parts.flatMap((part) => ("colourRole" in part ? [part.colourRole] : [])));
+    // The lining belongs to the panel.
+    expect(new Set(bag.colourRoles)).toEqual(new Set([...drawn, "lining"]));
+  });
+
   it("has sixteen paper layouts", () => {
     const paperLayouts = layoutsForPanel(panel.id).filter((template) =>
       slotsOf(template.id).every((slot) => slot.category !== "badge"),

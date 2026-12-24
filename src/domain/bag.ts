@@ -1,7 +1,10 @@
 import type { InsetsMm, PointMm, SizeMm } from "./geometry";
+import type { SheenStop } from "./material";
 
 export const COLOUR_ROLES = ["body", "ribbon", "bow", "windowBorder", "lining"] as const;
 export type ColourRole = (typeof COLOUR_ROLES)[number];
+/** Parts that share the colour of the body until they get one of their own. */
+export type AccentRole = Exclude<ColourRole, "body">;
 
 /** Decorations the user can show or hide. Each is also a colour role. */
 export const OPTIONAL_COMPONENTS = ["ribbon", "bow"] as const;
@@ -43,14 +46,30 @@ export interface LinePart extends BagPartBase {
   dashMm?: readonly number[];
 }
 
+/**
+ * A piece of satin ribbon. Light and shadow set it apart from the bag, even in the same colour,
+ * so it is not affected by the bag's material.
+ */
+export interface RibbonPart extends BagPartBase {
+  type: "ribbon";
+  colourRole: ColourRole;
+  /** From 0 to -1. Ribbon lying underneath gets less light. */
+  shade?: ShadeAmount;
+  /** How light falls along the piece, from one point to another. */
+  sheen: { from: PointMm; to: PointMm; stops: readonly SheenStop[] };
+  /** False for folds, which lie within another piece. */
+  castsShadow: boolean;
+}
+
 /** Metal fittings, which keep their own colour. */
 export interface HardwarePart extends BagPartBase {
   type: "hardware";
+  metal: "gold" | "silver";
   finish: "stroke" | "fill";
   widthMm: number;
 }
 
-export type BagPart = SurfacePart | LinePart | HardwarePart;
+export type BagPart = SurfacePart | LinePart | RibbonPart | HardwarePart;
 
 export interface BagDefinition {
   id: string;

@@ -2,6 +2,7 @@ import { appearanceRegistry } from "@/config/appearances";
 import { bagRegistry } from "@/config/bags";
 import {
   isOptionalComponent,
+  type AccentRole,
   type ColourRole,
   type OptionalComponent,
   type PatternTarget,
@@ -13,6 +14,8 @@ import type { EditDesign } from "../designStore";
 export interface AppearanceSlice {
   /** Colouring a hidden decoration also shows it. */
   setColour: (role: ColourRole, hexColour: string) => void;
+  /** Gives a part the colour of the body, also when that changes later. */
+  matchBodyColour: (role: AccentRole) => void;
   setMaterial: (materialId: string) => void;
   hideComponent: (component: OptionalComponent) => void;
   updatePattern: (changes: Partial<PatternSettings>) => void;
@@ -28,16 +31,18 @@ export function createAppearanceSlice(edit: EditDesign): AppearanceSlice {
     edit(editKey, (design) => ({ ...design, appearance: change(design.appearance) }));
   };
 
+  const applyColour = (role: ColourRole, colour: string | null) =>
+    editAppearance(`colour-${role}`, (appearance) => ({
+      ...appearance,
+      colours: { ...appearance.colours, [role]: colour },
+      visibleComponents: isOptionalComponent(role)
+        ? { ...appearance.visibleComponents, [role]: true }
+        : appearance.visibleComponents,
+    }));
+
   return {
-    /** Colouring a hidden decoration also shows it. */
-    setColour: (role, hexColour) =>
-      editAppearance(`colour-${role}`, (appearance) => ({
-        ...appearance,
-        colours: { ...appearance.colours, [role]: hexColour },
-        visibleComponents: isOptionalComponent(role)
-          ? { ...appearance.visibleComponents, [role]: true }
-          : appearance.visibleComponents,
-      })),
+    setColour: applyColour,
+    matchBodyColour: (role) => applyColour(role, null),
     setMaterial: (materialId) =>
       editAppearance("material", (appearance) => ({ ...appearance, materialId })),
     hideComponent: (component) =>

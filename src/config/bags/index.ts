@@ -31,7 +31,7 @@ export const bagRegistry = createRegistry<BagDefinition>("bag", [
     outerSizeVerified: false,
     strapDropMm: 310,
     windowBottomGapMm: 14,
-    description: "线条简洁，包身上宽下窄。",
+    description: "两侧挂着缎面大蝴蝶结，包身上宽下窄。",
   }),
   createLargeWindowBag({
     size: "L",
@@ -39,7 +39,7 @@ export const bagRegistry = createRegistry<BagDefinition>("bag", [
     outerSizeVerified: false,
     strapDropMm: 310,
     windowBottomGapMm: 17,
-    description: "同款简洁包型，痛层更大。",
+    description: "同款蝴蝶结设计，痛层更大。",
   }),
 ]);
 

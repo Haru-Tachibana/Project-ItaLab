@@ -36,20 +36,33 @@ test("a visitor chooses a bag and customises it", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("the large-window bag has no bow until one is chosen", async ({ page }) => {
+test("the bows of the large-window bag can be recoloured and left off", async ({ page }) => {
   await page.goto("/design");
   await page.getByRole("button", { name: "选择 大肠痛 S" }).click();
   await expect(page.getByText("肩带", { exact: true })).toHaveCount(0);
   await page.getByText("蝴蝶结", { exact: true }).click();
   const withoutBow = page.getByRole("button", { name: "无蝴蝶结" });
-  await expect(withoutBow).toHaveAttribute("aria-pressed", "true");
+  const matching = page.getByRole("button", { name: "和包身同色" });
+  await expect(matching).toHaveAttribute("aria-pressed", "true");
 
-  const plain = await previewPixels(page);
+  const original = await previewPixels(page);
+  await withoutBow.click();
+  await expect(withoutBow).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(() => previewPixels(page)).not.toBe(original);
   await page.getByRole("button", { name: "#A34F63" }).click();
   await expect(withoutBow).toHaveAttribute("aria-pressed", "false");
-  await expect.poll(() => previewPixels(page)).not.toBe(plain);
-  await withoutBow.click();
-  await expect.poll(() => previewPixels(page)).toBe(plain);
+  await expect.poll(() => previewPixels(page)).not.toBe(original);
+  await matching.click();
+  await expect.poll(() => previewPixels(page)).toBe(original);
+});
+
+test("ribbons follow the bag, and their bows have no colour of their own", async ({ page }) => {
+  await page.goto("/design");
+  await page.getByRole("button", { name: "选择 丝带痛 S" }).click();
+  await expect(page.getByText("蝴蝶结", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "灰色 #8E8B94" }).click();
+  await page.getByText("丝带", { exact: true }).click();
+  await expect(page.getByRole("textbox", { name: "色值" })).toHaveValue("#8E8B94");
 });
 
 for (const width of [320, 375, 768, 1024]) {

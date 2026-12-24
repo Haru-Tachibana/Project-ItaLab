@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { COLOUR_ROLES, OPTIONAL_COMPONENTS, PATTERN_TARGETS } from "./bag";
+import { COLOUR_ROLES, OPTIONAL_COMPONENTS, PATTERN_TARGETS, type ColourRole } from "./bag";
 import { PATTERN_LIMITS, PATTERN_TYPES } from "./pattern";
 
-export const DESIGN_SCHEMA_VERSION = 1;
+export const DESIGN_SCHEMA_VERSION = 2;
 
 const hexColourSchema = z.string().regex(/^#[0-9A-F]{6}$/);
 
@@ -19,7 +19,14 @@ export const patternSettingsSchema = z.object({
 
 export const bagAppearanceSchema = z.object({
   materialId: z.string(),
-  colours: z.record(z.enum(COLOUR_ROLES), hexColourSchema),
+  /** Null stands for the colour of the body. */
+  colours: z.object({
+    body: hexColourSchema,
+    ribbon: hexColourSchema.nullable(),
+    bow: hexColourSchema.nullable(),
+    windowBorder: hexColourSchema.nullable(),
+    lining: hexColourSchema.nullable(),
+  }),
   visibleComponents: z.record(z.enum(OPTIONAL_COMPONENTS), z.boolean()),
   pattern: patternSettingsSchema,
   patternTargets: z.array(z.enum(PATTERN_TARGETS)),
@@ -83,6 +90,11 @@ export type FullPanelArtwork = z.infer<typeof fullPanelArtworkSchema>;
 export type LayoutConfiguration = z.infer<typeof layoutConfigurationSchema>;
 export type LayoutMode = LayoutConfiguration["mode"];
 export type Design = z.infer<typeof designSchema>;
+
+/** The colour a part is drawn in. */
+export function colourOf({ colours }: BagAppearance, role: ColourRole): string {
+  return colours[role] ?? colours.body;
+}
 
 export function createDesign(input: {
   id: string;

@@ -1,8 +1,9 @@
 import { Path } from "react-konva";
 import type { BagPart, ColourRole, HardwarePart, LinePart, SurfacePart } from "@/domain/bag";
 import { shadeColour } from "@/domain/colour";
-import type { BagAppearance } from "@/domain/design";
+import { colourOf, type BagAppearance } from "@/domain/design";
 import type { MaterialDefinition } from "@/domain/material";
+import { RibbonShape } from "./RibbonShape";
 import { SurfaceShape } from "./SurfaceShape";
 
 interface BagPartsRendererProps {
@@ -15,8 +16,15 @@ interface BagPartsRendererProps {
 
 /** Thin lines get a wider area to click. */
 const LINE_HIT_WIDTH_MM = 7;
-const HARDWARE_COLOUR = "#B79A62";
-const HARDWARE_EDGE_COLOUR = "#7E673B";
+
+const METAL_COLOURS: Record<HardwarePart["metal"], { base: string; edge: string; light: string }> =
+  {
+    gold: { base: "#C6A45F", edge: "#7E673B", light: "#F6E6BC" },
+    silver: { base: "#B4B6BE", edge: "#6C6E77", light: "#FAFBFD" },
+  };
+/** Wires get a dark rim and a bright middle, which makes them look round. */
+const WIRE_RIM_MM = 0.7;
+const WIRE_LIGHT_RATIO = 0.3;
 
 /** Draws bag parts in order. Everything specific to a bag comes from its configuration. */
 export function BagPartsRenderer(props: BagPartsRendererProps) {
@@ -42,6 +50,15 @@ export function BagPartsRenderer(props: BagPartsRendererProps) {
         return (
           <LinePartShape key={part.id} part={part} appearance={appearance} onSelect={select} />
         );
+      case "ribbon":
+        return (
+          <RibbonShape
+            key={part.id}
+            part={part}
+            colour={colourOf(appearance, part.colourRole)}
+            onSelect={select}
+          />
+        );
       case "hardware":
         return <HardwarePartShape key={part.id} part={part} />;
     }
@@ -64,7 +81,7 @@ function SurfacePartShape({
   return (
     <SurfaceShape
       pathData={part.pathData}
-      colour={shadeColour(appearance.colours[part.colourRole], part.shade ?? 0)}
+      colour={shadeColour(colourOf(appearance, part.colourRole), part.shade ?? 0)}
       material={part.usesMaterial ? material : undefined}
       pattern={showsPattern ? appearance.pattern : undefined}
       onSelect={onSelect}
@@ -84,7 +101,7 @@ function LinePartShape({
   return (
     <Path
       data={part.pathData}
-      stroke={shadeColour(appearance.colours[part.colourRole], part.shade ?? 0)}
+      stroke={shadeColour(colourOf(appearance, part.colourRole), part.shade ?? 0)}
       strokeWidth={part.widthMm}
       dash={part.dashMm ? [...part.dashMm] : undefined}
       hitStrokeWidth={Math.max(part.widthMm, LINE_HIT_WIDTH_MM)}
@@ -97,14 +114,19 @@ function LinePartShape({
 }
 
 function HardwarePartShape({ part }: { part: HardwarePart }) {
-  const isFilled = part.finish === "fill";
-  return (
-    <Path
-      data={part.pathData}
-      fill={isFilled ? HARDWARE_COLOUR : undefined}
-      stroke={isFilled ? HARDWARE_EDGE_COLOUR : HARDWARE_COLOUR}
-      strokeWidth={part.widthMm}
-      listening={false}
-    />
-  );
+  const { pathData, widthMm } = part;
+  const { base, edge, light } = METAL_COLOURS[part.metal];
+  if (part.finish === "fill") {
+    return (
+      <Path data={pathData} fill={base} stroke={edge} strokeWidth={widthMm} listening={false} />
+    );
+  }
+  const layers = [
+    { colour: edge, width: widthMm + WIRE_RIM_MM },
+    { colour: base, width: widthMm },
+    { colour: light, width: widthMm * WIRE_LIGHT_RATIO },
+  ];
+  return layers.map(({ colour, width }) => (
+    <Path key={colour} data={pathData} stroke={colour} strokeWidth={width} listening={false} />
+  ));
 }

@@ -13,13 +13,13 @@ const DEFAULT_PATTERN: BagAppearance["pattern"] = {
   density: 1,
 };
 
-/** Every bag starts out cream. Small steps in tone keep the parts distinguishable. */
+/** Every bag starts out cream all over, like the real ones, whose ribbons match the fabric. */
 const CREAM_COLOURS: BagAppearance["colours"] = {
   body: "#FAF4E8",
-  ribbon: "#F2E8DA",
-  bow: "#F2E8DA",
-  windowBorder: "#F2E8DA",
-  lining: "#FAF4E8",
+  ribbon: null,
+  bow: null,
+  windowBorder: null,
+  lining: null,
 };
 
 export const appearanceRegistry = createRegistry<AppearancePreset>("appearance", [
@@ -28,7 +28,7 @@ export const appearanceRegistry = createRegistry<AppearancePreset>("appearance",
     appearance: {
       materialId: "satin",
       colours: CREAM_COLOURS,
-      visibleComponents: { ribbon: true, bow: true },
+      visibleComponents: { ribbon: true, bow: false },
       pattern: DEFAULT_PATTERN,
       patternTargets: ["body"],
     },
@@ -38,7 +38,7 @@ export const appearanceRegistry = createRegistry<AppearancePreset>("appearance",
     appearance: {
       materialId: "nylon",
       colours: CREAM_COLOURS,
-      visibleComponents: { ribbon: false, bow: false },
+      visibleComponents: { ribbon: false, bow: true },
       pattern: DEFAULT_PATTERN,
       patternTargets: ["body"],
     },

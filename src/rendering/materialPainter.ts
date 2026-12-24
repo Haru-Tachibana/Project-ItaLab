@@ -7,7 +7,7 @@ const TEXTURE_TILE_PX = 64;
 const TEXTURE_TILE_MM = 16;
 
 /** Size of the smallest repeated detail in each texture. */
-const TEXTURE_DETAIL_MM: Record<MaterialTexture, number> = { none: 0, twill: 1 };
+const TEXTURE_DETAIL_MM: Record<MaterialTexture, number> = { none: 0, twill: 1, mesh: 0.8 };
 /** Detail at or below the first size would shimmer, so texture fades in between the two sizes. */
 const DETAIL_HIDDEN_PX = 1;
 const DETAIL_VISIBLE_PX = 3;
@@ -44,11 +44,20 @@ function paintSheen(
     centreX + directionX * reach,
     centreY + directionY * reach,
   );
-  for (const stop of sheen.stops) {
-    gradient.addColorStop(stop.offset, sheenColour(stop, shadowColour));
-  }
+  addSheenStops(gradient, sheen.stops, shadowColour);
   context.fillStyle = gradient;
   context.fillRect(bounds.xMm, bounds.yMm, bounds.widthMm, bounds.heightMm);
+}
+
+/** Adds light and shadow to a gradient. It goes over the plain colour of a surface. */
+export function addSheenStops(
+  gradient: CanvasGradient,
+  stops: readonly SheenStop[],
+  shadowColour: string,
+): void {
+  for (const stop of stops) {
+    gradient.addColorStop(stop.offset, sheenColour(stop, shadowColour));
+  }
 }
 
 function sheenColour({ strength }: SheenStop, shadowColour: string): string {
@@ -109,7 +118,11 @@ function createTextureTile(texture: MaterialTexture): HTMLCanvasElement | null {
   if (!context) {
     return null;
   }
-  drawTwill(context);
+  if (texture === "twill") {
+    drawTwill(context);
+  } else {
+    drawMesh(context);
+  }
   return canvas;
 }
 
@@ -126,4 +139,18 @@ function drawTwill(context: CanvasRenderingContext2D): void {
     }
   }
   context.putImageData(image, 0, 0);
+}
+
+/** A net of light threads with small dark holes. */
+function drawMesh(context: CanvasRenderingContext2D): void {
+  const cellPx = 8;
+  const threadPx = 3;
+  context.fillStyle = "#FFFFFF";
+  context.fillRect(0, 0, TEXTURE_TILE_PX, TEXTURE_TILE_PX);
+  context.fillStyle = "#000000";
+  for (let y = 0; y < TEXTURE_TILE_PX; y += cellPx) {
+    for (let x = 0; x < TEXTURE_TILE_PX; x += cellPx) {
+      context.fillRect(x, y, cellPx - threadPx, cellPx - threadPx);
+    }
+  }
 }

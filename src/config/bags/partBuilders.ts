@@ -1,5 +1,5 @@
-import type { BagPart, HardwarePart, LinePart, SurfacePart } from "@/domain/bag";
-import type { PointMm, RectMm, SizeMm } from "@/domain/geometry";
+import type { BagPart, LinePart, SurfacePart } from "@/domain/bag";
+import type { RectMm, SizeMm } from "@/domain/geometry";
 
 /** Reusable building blocks for bag artwork. All coordinates are bag millimetres. */
 
@@ -61,8 +61,65 @@ export function strapParts(shape: StrapShape): BagPart[] {
   const front =
     `M${outer.start} ${anchorY} ${outer.curve} ` + `L${inner.start} ${anchorY} ${inner.curve} Z`;
 
+  const stitchLine = (half: number, top: number) => {
+    const { start, curve } = arch(half, top, 1);
+    return `M${start} ${anchorY} ${curve}`;
+  };
+  const stitchInset = 3;
+
   return [
     { id: "strap", type: "surface", colourRole: "body", usesMaterial: true, pathData: front },
+    stitching("strap-stitch-outer", stitchLine(halfSpread - stitchInset, -dropMm + stitchInset)),
+    stitching(
+      "strap-stitch-inner",
+      stitchLine(halfSpread - band + stitchInset, innerTop - stitchInset),
+    ),
+  ];
+}
+
+/** The pointed stitching that holds the ends of the strap inside the top hem. */
+export function strapAnchorPart({ bodyWidthMm, bandWidthMm, spreadRatio }: StrapShape): LinePart {
+  const centre = bodyWidthMm / 2;
+  const halfSpread = (bodyWidthMm * spreadRatio) / 2;
+  const point = (outerX: number, direction: 1 | -1) =>
+    `M${outerX} 9 l${(bandWidthMm / 2) * direction} 10 l${(bandWidthMm / 2) * direction} -10`;
+  return stitching(
+    "strap-anchors",
+    `${point(centre - halfSpread, 1)} ${point(centre + halfSpread, -1)}`,
+  );
+}
+
+export interface OpeningShape {
+  bodyWidthMm: number;
+  flareMm: number;
+  /** Width of the folded side of the bag at the top edge. */
+  gussetMm: number;
+}
+
+/** What shows above the front: the rim of the back and the end of the main zip. */
+export function openingParts({ bodyWidthMm, flareMm, gussetMm }: OpeningShape): SurfacePart[] {
+  const left = -flareMm + gussetMm;
+  const right = bodyWidthMm + flareMm - gussetMm;
+  const part = (id: string, shade: number, pathData: string): SurfacePart => ({
+    id,
+    type: "surface",
+    colourRole: "body",
+    shade,
+    usesMaterial: true,
+    pathData,
+  });
+  return [
+    part(
+      "top-zip-tail",
+      -0.12,
+      `M${right - 10} 0 C${right + 4} -13 ${right + 18} -12 ${right + 34} 1 l5 -2 l3 9 l-9 3 ` +
+        `C${right + 18} 0 ${right + 6} 0 ${right - 6} 6 Z`,
+    ),
+    part(
+      "back-rim",
+      -0.26,
+      `M${left} -4 Q${bodyWidthMm / 2} 0 ${right} -4 V6 Q${bodyWidthMm / 2} 10 ${left} 6 Z`,
+    ),
   ];
 }
 
@@ -124,119 +181,23 @@ export function zipParts(startX: number, endX: number, y: number): BagPart[] {
       pathData: `M${startX} ${y} H${endX}`,
     },
     {
+      id: "zip-slider",
+      type: "hardware",
+      metal: "gold",
+      finish: "fill",
+      widthMm: 0.6,
+      pathData: `M${startX + 2} ${y - 4} h8 l-1.2 8.5 h-5.6 Z`,
+    },
+    {
       id: "zip-pull",
       type: "hardware",
+      metal: "gold",
       finish: "fill",
-      widthMm: 0.5,
-      pathData: `M${startX + 2} ${y - 4} h8 v6 h-2.5 v12 h-3 v-12 h-2.5 Z`,
+      widthMm: 0.6,
+      pathData:
+        `M${startX + 4.4} ${y + 2} h3.2 l1.6 12 q0 3.4 -3.2 3.4 q-3.2 0 -3.2 -3.4 Z ` +
+        // A slot, cut out by running in the opposite direction.
+        `M${startX + 5} ${y + 9} l-0.5 5 h3 l-0.5 -5 Z`,
     },
-  ];
-}
-
-export function dRingParts(id: string, centre: PointMm): BagPart[] {
-  const { xMm: x, yMm: y } = centre;
-  const ring: HardwarePart = {
-    id: `${id}-ring`,
-    type: "hardware",
-    finish: "stroke",
-    widthMm: 2.4,
-    pathData: `M${x - 9} ${y} h18 c0 12 -4 16 -9 16 s-9 -4 -9 -16 Z`,
-  };
-  const tab: SurfacePart = {
-    id: `${id}-tab`,
-    type: "surface",
-    colourRole: "body",
-    shade: -0.1,
-    usesMaterial: true,
-    pathData: `M${x - 6} ${y - 14} h12 v16 h-12 Z`,
-  };
-  return [ring, tab];
-}
-
-export interface LacingShape {
-  id: string;
-  leftX: number;
-  rightX: number;
-  topY: number;
-  bottomY: number;
-  crossings: number;
-}
-
-/** Criss-cross ribbon threaded through two columns of eyelets. */
-export function lacingParts(shape: LacingShape): BagPart[] {
-  const { id, leftX, rightX, topY, bottomY, crossings } = shape;
-  const step = (bottomY - topY) / crossings;
-  const eyeletRadius = 3;
-  const crossing = (fromX: number, toX: number) =>
-    Array.from({ length: crossings }, (_, index) => {
-      const y = topY + step * index;
-      const bulge = (toX - fromX) * 0.12;
-      return `M${fromX} ${y} Q${(fromX + toX) / 2 + bulge} ${y + step * 0.38} ${toX} ${y + step}`;
-    }).join(" ");
-  const eyelets = [leftX, rightX]
-    .flatMap((x) =>
-      Array.from({ length: crossings + 1 }, (_, index) => {
-        const y = topY + step * index;
-        return (
-          `M${x - eyeletRadius} ${y} a${eyeletRadius} ${eyeletRadius} 0 1 0 ${eyeletRadius * 2} 0 ` +
-          `a${eyeletRadius} ${eyeletRadius} 0 1 0 ${-eyeletRadius * 2} 0`
-        );
-      }),
-    )
-    .join(" ");
-
-  const lace = (suffix: string, pathData: string, shade: number): LinePart => ({
-    id: `${id}-${suffix}`,
-    type: "line",
-    colourRole: "ribbon",
-    component: "ribbon",
-    widthMm: 7,
-    shade,
-    pathData,
-  });
-
-  return [
-    { id: `${id}-eyelets`, type: "hardware", finish: "stroke", widthMm: 1.8, pathData: eyelets },
-    lace("lace-under", crossing(leftX, rightX), -0.24),
-    lace("lace-over", crossing(rightX, leftX), 0),
-  ];
-}
-
-/** A ribbon bow with two loops and two hanging tails. */
-export function bowParts(id: string, knot: PointMm, tailMm: number): BagPart[] {
-  const { xMm: x, yMm: y } = knot;
-  const surface = (suffix: string, pathData: string, shade: number): SurfacePart => ({
-    id: `${id}-${suffix}`,
-    type: "surface",
-    colourRole: "bow",
-    component: "bow",
-    usesMaterial: false,
-    shade,
-    pathData,
-  });
-  const loop = (direction: 1 | -1) =>
-    `M${x} ${y - 3} C${x + direction * 12} ${y - 15} ${x + direction * 32} ${y - 15} ` +
-    `${x + direction * 33} ${y - 6} C${x + direction * 34} ${y + 5} ${x + direction * 30} ${y + 9} ` +
-    `${x + direction * 22} ${y + 8} C${x + direction * 13} ${y + 7} ${x + direction * 6} ${y + 4} ${x} ${y + 3} Z`;
-  const loopFold = (direction: 1 | -1) =>
-    `M${x} ${y} C${x + direction * 10} ${y - 6} ${x + direction * 20} ${y - 7} ${x + direction * 27} ${y - 3} ` +
-    `C${x + direction * 18} ${y + 1} ${x + direction * 9} ${y + 2} ${x} ${y} Z`;
-  const tail = (direction: 1 | -1, length: number) => {
-    const endX = x + direction * 11;
-    return (
-      `M${x - 3} ${y + 2} C${x + direction * 3} ${y + length * 0.35} ${endX - 9} ${y + length * 0.6} ` +
-      `${endX - 5} ${y + length} l5 -5 l5 7 C${endX + 1} ${y + length * 0.6} ` +
-      `${x + direction * 11} ${y + length * 0.3} ${x + 4} ${y + 2} Z`
-    );
-  };
-
-  return [
-    surface("tail-back", tail(-1, tailMm), -0.2),
-    surface("tail-front", tail(1, tailMm * 0.82), -0.06),
-    surface("loop-left", loop(-1), 0),
-    surface("loop-right", loop(1), 0.05),
-    surface("fold-left", loopFold(-1), -0.3),
-    surface("fold-right", loopFold(1), -0.26),
-    surface("knot", `M${x - 5} ${y - 5} q5 -3 10 0 q2 5 0 10 q-5 3 -10 0 q-2 -5 0 -10 Z`, 0.12),
   ];
 }

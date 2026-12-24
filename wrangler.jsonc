@@ -6,6 +6,8 @@
   // changing the name or the account strands the designs people already have.
   "workers_dev": true,
   "preview_urls": true,
+  // Branches get their own preview address. The section must exist, even without settings.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     // Every address of the application is served by index.html.

@@ -23,3 +23,24 @@ export function shadeColour(hexColour: string, amount: number): string {
   });
   return `#${channels.map((channel) => channel.toString(16).padStart(2, "0")).join("")}`.toUpperCase();
 }
+
+/** The share of red, green and blue left in the deepest fold of satin. Slightly warm. */
+const SATIN_SHADOW_RATIOS = [0.47, 0.4, 0.38] as const;
+/** Above zero, folds are more saturated than the lit fabric, as in real satin. */
+const SATIN_SHADOW_SATURATION = 0.7;
+
+/** The darkest shadow of satin. It keeps its hue: blue stays blue instead of turning grey. */
+export function satinShadow(hexColour: string): string {
+  const channels = SATIN_SHADOW_RATIOS.map((ratio, index) => {
+    const start = 1 + index * 2;
+    return { ratio, value: Number.parseInt(hexColour.slice(start, start + 2), 16) };
+  });
+  const brightest = Math.max(...channels.map(({ value }) => value), 1);
+  const digits = channels.map(({ ratio, value }) => {
+    const kept = ratio * (value / brightest) ** SATIN_SHADOW_SATURATION;
+    return Math.round(value * kept)
+      .toString(16)
+      .padStart(2, "0");
+  });
+  return `#${digits.join("")}`.toUpperCase();
+}

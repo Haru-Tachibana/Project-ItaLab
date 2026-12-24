@@ -18,7 +18,7 @@ function hasDefaultAppearance(design: Design): boolean {
 
 /**
  * Keeps the user's colours, material and pattern. Decorations differ between bag models, so
- * a different model starts with its own: for example, no bows on a bag that has none.
+ * a different model starts with its own: one has laced sides, the other clip-on bows.
  */
 function appearanceForBag(design: Design, nextBagId: string): BagAppearance {
   const nextBag = bagRegistry.get(nextBagId);

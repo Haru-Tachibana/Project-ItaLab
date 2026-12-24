@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { designSchema } from "@/domain/design";
+import { colourOf, designSchema } from "@/domain/design";
 import { createHistory } from "@/domain/history";
 import { createDefaultDesign, selectDesign, useDesignStore } from "./designStore";
 
@@ -25,9 +25,25 @@ describe("designStore", () => {
     expect(current().appearance.materialId).toBe("nylon");
   });
 
-  it("adds a bow by colouring it and removes it again", () => {
+  it("keeps parts in the colour of the body until they get their own", () => {
+    actions().setColour("body", "#112233");
+    expect(colourOf(current().appearance, "ribbon")).toBe("#112233");
+
+    actions().setColour("ribbon", "#445566");
+    actions().setColour("body", "#778899");
+    expect(colourOf(current().appearance, "ribbon")).toBe("#445566");
+    expect(colourOf(current().appearance, "lining")).toBe("#778899");
+
+    actions().hideComponent("ribbon");
+    actions().matchBodyColour("ribbon");
+    expect(current().appearance.visibleComponents.ribbon).toBe(true);
+    expect(colourOf(current().appearance, "ribbon")).toBe("#778899");
+  });
+
+  it("removes a bow and adds it again by colouring it", () => {
     actions().selectBag("large-window-s");
-    expect(current().appearance.visibleComponents.bow).toBe(false);
+    expect(current().appearance.visibleComponents.bow).toBe(true);
+    actions().hideComponent("bow");
     actions().setColour("bow", "#112233");
     expect(current().appearance.visibleComponents.bow).toBe(true);
     actions().hideComponent("bow");
@@ -35,11 +51,12 @@ describe("designStore", () => {
     expect(current().appearance.colours.bow).toBe("#112233");
   });
 
-  it("does not carry bows over to a model that has none", () => {
-    actions().setColour("bow", "#112233");
+  it("starts another model with its own decorations and keeps the colours", () => {
+    actions().setColour("ribbon", "#112233");
+    actions().hideComponent("ribbon");
     actions().selectBag("large-window-l");
-    expect(current().appearance.visibleComponents.bow).toBe(false);
-    expect(current().appearance.colours.bow).toBe("#112233");
+    expect(current().appearance.visibleComponents.bow).toBe(true);
+    expect(current().appearance.colours.ribbon).toBe("#112233");
   });
 
   it("undoes and redoes edits across slices", () => {
