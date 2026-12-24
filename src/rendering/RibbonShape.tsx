@@ -12,10 +12,17 @@ interface RibbonShapeProps {
   onSelect?: () => void;
 }
 
-/** Widening strokes add up to a soft shadow. Canvas blur is slow and differs between browsers. */
-const SHADOW_STROKES_MM = [1, 2.6, 4.4, 6.4];
-const SHADOW_COLOUR = "rgba(34, 22, 26, 0.075)";
-const SHADOW_OFFSET_MM = { x: 0.5, y: 1.3 };
+/**
+ * Copies of the piece, each a little further down, add up to a soft shadow. Canvas blur is slow and
+ * differs between browsers, and outlines take several times longer to draw than filled shapes.
+ */
+const SHADOW_STEPS_MM = [
+  { x: 0.5, y: 0.8 },
+  { x: 0.4, y: 0.8 },
+  { x: 0.4, y: 0.9 },
+  { x: 0.4, y: 1 },
+];
+const SHADOW_COLOUR = "rgba(34, 22, 26, 0.11)";
 
 /** The woven border along both sides of a ribbon catches the light. */
 const SELVAGE_WIDTH_MM = 2.6;
@@ -76,11 +83,10 @@ export function RibbonShape({ part, colour, onSelect }: RibbonShapeProps) {
 
 function paintShadow(context: CanvasRenderingContext2D, path: Path2D): void {
   context.save();
-  context.translate(SHADOW_OFFSET_MM.x, SHADOW_OFFSET_MM.y);
-  context.strokeStyle = SHADOW_COLOUR;
-  for (const width of SHADOW_STROKES_MM) {
-    context.lineWidth = width;
-    context.stroke(path);
+  context.fillStyle = SHADOW_COLOUR;
+  for (const { x, y } of SHADOW_STEPS_MM) {
+    context.translate(x, y);
+    context.fill(path);
   }
   context.restore();
 }
