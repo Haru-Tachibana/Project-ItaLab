@@ -8,6 +8,8 @@ export interface ThemeColours {
   muted: string;
   accent: string;
   accentStrong: string;
+  /** The highlight, dark enough for text and icons. */
+  accentDeep: string;
 }
 
 export interface Theme {

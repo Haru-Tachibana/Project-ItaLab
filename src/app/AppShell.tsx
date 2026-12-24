@@ -14,6 +14,7 @@ import { strings } from "@/i18n";
 import { useProjectStore } from "@/stores/projectStore";
 import { useSaveBeforeLeaving } from "@/stores/useSaveBeforeLeaving";
 import { MainNavigation } from "./MainNavigation";
+import { SiteFooter } from "./SiteFooter";
 
 /** The first page of every visit shares one key, so its path is used to tell visits apart. */
 function scrollKey({ key, pathname }: Location): string {
@@ -31,7 +32,7 @@ export function AppShell() {
   return (
     <>
       <div className="lace" />
-      <div className="mx-auto min-h-[calc(100dvh-16px)] max-w-[90rem] px-4 sm:px-8">
+      <div className="mx-auto flex min-h-[calc(100dvh-16px)] max-w-[90rem] flex-col px-4 sm:px-8">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-canvas focus:p-3"
@@ -64,10 +65,11 @@ export function AppShell() {
         <main
           id="main"
           aria-busy={isOpeningPage}
-          className="pt-2 pb-12 transition-opacity delay-150 aria-busy:opacity-50 lg:pt-4"
+          className="grow pt-2 pb-12 transition-opacity delay-150 aria-busy:opacity-50 lg:pt-4"
         >
           {isReady ? <Outlet /> : <LoadingMark />}
         </main>
+        {pathname === "/" && <SiteFooter />}
         <ScrollRestoration getKey={scrollKey} />
       </div>
     </>
