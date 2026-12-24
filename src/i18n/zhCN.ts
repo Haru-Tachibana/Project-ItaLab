@@ -34,30 +34,8 @@ export const zhCN = {
     intro: "选一个喜欢的颜色吧～",
     introKaomoji: "(｡･ω･｡)ﾉ♡",
     start: "去挑包包",
-    featuresTitle: "这里可以玩什么",
-    features: [
-      {
-        title: "给包包换新衣",
-        kaomoji: "(≧▽≦)",
-        body: "包身、丝带、蝴蝶结都能换颜色，还可以加上波点和小爱心。",
-      },
-      {
-        title: "谷子塞得下吗？",
-        kaomoji: "(・_・?)",
-        body: "小卡、拍立得、吧唧都是真实大小，塞不塞得下，摆一摆就知道啦。",
-      },
-      {
-        title: "放上你家推",
-        kaomoji: "(っ・ω・)っ",
-        body: "图片只留在你的浏览器里，不会传到别的地方，放心摆！",
-      },
-      {
-        title: "先偷看一眼成品",
-        kaomoji: "(｡♡‿♡｡)",
-        body: "还没动手，就能看到整只包的样子。",
-      },
-    ],
   },
+  footer: { copyright: "© 2026 Ruka", sourceCode: "在 GitHub 上看源代码" },
   catalogue: {
     title: "选择包型",
     intro: "尺寸决定能放多少周边。之后可以随时更换。",

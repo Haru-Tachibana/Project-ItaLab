@@ -21,6 +21,7 @@ export const themeRegistry = createRegistry<Theme>("theme", [
       muted: "#855f70",
       accent: "#ff8bb0",
       accentStrong: "#ee6c98",
+      accentDeep: "#a0315c",
     },
   },
   {
@@ -35,6 +36,7 @@ export const themeRegistry = createRegistry<Theme>("theme", [
       muted: "#706586",
       accent: "#c3a0ff",
       accentStrong: "#ae85f1",
+      accentDeep: "#6e49a3",
     },
   },
   {
@@ -49,6 +51,7 @@ export const themeRegistry = createRegistry<Theme>("theme", [
       muted: "#537085",
       accent: "#64bffc",
       accentStrong: "#36a8ec",
+      accentDeep: "#046798",
     },
   },
   {
@@ -63,6 +66,7 @@ export const themeRegistry = createRegistry<Theme>("theme", [
       muted: "#537467",
       accent: "#5fcda7",
       accentStrong: "#28b88e",
+      accentDeep: "#017255",
     },
   },
 ]);

@@ -13,6 +13,7 @@ const CSS_PROPERTIES: Record<keyof ThemeColours, string> = {
   muted: "--color-muted",
   accent: "--color-accent",
   accentStrong: "--color-accent-strong",
+  accentDeep: "--color-accent-deep",
 };
 
 /** Gives the chosen theme to the style sheet, and to canvases, which cannot read style sheets. */

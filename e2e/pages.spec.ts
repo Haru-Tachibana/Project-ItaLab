@@ -66,3 +66,18 @@ test("the application still works when the browser stores nothing", async ({ pag
   await navy.click();
   await expect(navy).toHaveAttribute("aria-pressed", "true");
 });
+
+test("only the home page ends with the maker's name and a link to the source code", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer).toContainText("© 2026 Ruka");
+  await expect(footer.getByRole("link", { name: "在 GitHub 上看源代码" })).toHaveAttribute(
+    "href",
+    "https://github.com/Haru-Tachibana/Project-ItaLab",
+  );
+  await page.getByRole("link", { name: "去挑包包" }).click();
+  await expect(page).toHaveURL("/design");
+  await expect(footer).toHaveCount(0);
+});

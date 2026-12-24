@@ -24,6 +24,8 @@ describe("themes", () => {
       ["ink", "accent"],
       ["ink", "stageStrong"],
       ["muted", "stage"],
+      ["accentDeep", "stageStrong"],
+      ["accentDeep", "canvas"],
       ["muted", "canvas"],
     ];
     for (const [text, background] of pairs) {

@@ -16,6 +16,8 @@
   /* The one highlight colour: main buttons, selections, focus. Text on it is always ink. */
   --color-accent: #ff8bb0;
   --color-accent-strong: #ee6c98;
+  /* The highlight, dark enough for text and icons. */
+  --color-accent-deep: #a0315c;
   /* Error text only, where the highlight would be too pale to read. */
   --color-berry: #b8446b;
 
