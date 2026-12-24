@@ -16,14 +16,14 @@ async function expectNoViolations(page: Page, place: string) {
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
 for (const width of [375, 1280]) {
-  test(`every page passes the accessibility rules at ${width} pixels`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 800 });
-    for (const route of ROUTES) {
+  for (const route of ROUTES) {
+    test(`${route} passes the accessibility rules at ${width} pixels`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
       await page.goto(route);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await expectNoViolations(page, route);
-    }
-  });
+    });
+  }
 }
 
 test("windows and a filled design pass the accessibility rules", async ({ page }) => {
