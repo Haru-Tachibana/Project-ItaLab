@@ -19,7 +19,7 @@ function formatSize({ widthMm, heightMm }: SizeMm): string {
 
 export function BagCard({ bag, isSelected, onSelect }: BagCardProps) {
   const strings = useStrings();
-  const { name, description } = nameFor(strings.names.bags, bag.id);
+  const name = nameFor(strings.names.bags, bag.id);
   const model = useMemo(() => buildDefaultSceneModel(bag.id), [bag.id]);
   const panel = panelRegistry.get(bag.panelId);
   const usable = usableArea(panel);
@@ -46,7 +46,6 @@ export function BagCard({ bag, isSelected, onSelect }: BagCardProps) {
           {name}
         </button>
       </h2>
-      <p className="mt-0.5 text-sm text-muted">{description}</p>
       <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 text-sm tabular-nums">
         <dt className="text-muted">{strings.catalogue.outerSize}</dt>
         <dd>{outerPrefix + formatSize(bag.outerSize)}</dd>

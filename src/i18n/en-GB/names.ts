@@ -4,19 +4,10 @@ const DIRECTIONS = { portrait: "portrait", landscape: "landscape" };
 
 export const namesText: Strings["names"] = {
   bags: {
-    "ribbon-s": {
-      name: "Lace-Up Ita Bag S",
-      description: "Ribbons lace up both sides. A good everyday size.",
-    },
-    "ribbon-l": { name: "Lace-Up Ita Bag L", description: "The same lace-up look, bigger window." },
-    "large-window-s": {
-      name: "Plain Ita Bag S",
-      description: "Tapers towards the base, with a big satin bow on each side.",
-    },
-    "large-window-l": {
-      name: "Plain Ita Bag L",
-      description: "The same bag with bows, bigger window.",
-    },
+    "ribbon-s": "Lace-Up Ita Bag S",
+    "ribbon-l": "Lace-Up Ita Bag L",
+    "large-window-s": "Plain Ita Bag S",
+    "large-window-l": "Plain Ita Bag L",
   },
   materials: { nylon: "Nylon", leather: "Faux leather", satin: "Satin", "clear-pvc": "Clear PVC" },
   colours: {

@@ -47,7 +47,7 @@ export function LibraryPage() {
 
   return (
     <div className="space-y-8">
-      <PageHeading title={strings.nav.library} intro={strings.library.intro} />
+      <PageHeading title={strings.nav.library} />
       <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
         <ChoiceGroup
           legend={strings.layout.category}
@@ -60,7 +60,7 @@ export function LibraryPage() {
           label={strings.library.bag}
           choices={bagRegistry.all.map(({ id }) => ({
             value: id,
-            label: nameFor(strings.names.bags, id).name,
+            label: nameFor(strings.names.bags, id),
           }))}
           value={bagId}
           onChange={setBagId}

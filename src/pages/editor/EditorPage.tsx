@@ -12,7 +12,7 @@ import { ArtworkControls } from "@/components/merchandise/ArtworkControls";
 import { PredefinedControls } from "@/components/merchandise/PredefinedControls";
 import { PatternControls } from "@/components/pattern/PatternControls";
 import type { ColourRole } from "@/domain/bag";
-import { layoutName, useStrings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { useCurrentLayout, type CurrentLayout } from "@/stores/currentLayout";
 import { useEditorStore } from "@/stores/editorStore";
 import { useCurrentSceneModel } from "@/stores/sceneModel";
@@ -91,11 +91,9 @@ function ContentsControls({ layout }: { layout: CurrentLayout }) {
         <>
           {layout.template && <PredefinedControls layout={layout} />}
           <div className="space-y-3">
-            <p className="text-sm text-muted">
-              {layout.template
-                ? strings.editor.fixedPositions(layoutName(layout.template, strings))
-                : strings.merchandise.needsLayout}
-            </p>
+            {!layout.template && (
+              <p className="text-sm text-muted">{strings.merchandise.needsLayout}</p>
+            )}
             <Link to="/design/layout" className={buttonStyles.secondary}>
               {layout.template ? strings.editor.changeLayout : strings.merchandise.chooseLayout}
             </Link>

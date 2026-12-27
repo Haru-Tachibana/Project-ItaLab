@@ -42,12 +42,9 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
   footer: { copyright: "© 2026 Ruka", sourceCode: "GitHubでソースコードを見る" },
   catalogue: {
     title: "バッグを選ぶ",
-    intro: "サイズによって入るグッズの数が変わります。あとからいつでも変更できます。",
     outerSize: "本体",
     panelSize: "窓",
     usableSize: "使える範囲",
-    estimatedNote:
-      "「約」のついた本体サイズは写真から見積もったものです。買う前にお店に確認すると安心です。",
     select: "選ぶ",
   },
   configure: {
@@ -134,13 +131,8 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
   },
   layout: {
     title: "配置を選ぶ",
-    intro: "3つのモードはいつでも切り替えられます。それぞれの配置はそのまま残ります。",
     mode: "配置モード",
     modes: { predefined: "テンプレート", custom: "自由配置", "full-panel": "一枚絵" },
-    modeIntros: {
-      custom: "グッズを選んで、好きな場所へドラッグ。角度を変えたり、重ねたりもできます。",
-      "full-panel": "ポスターやイラスト、写真など、1枚の画像で窓いっぱいに飾れます。",
-    },
     category: "グッズの種類",
     categories: {
       all: "すべて",
@@ -181,27 +173,23 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     progress: (filled, total) => `${total}個中${filled}個`,
   },
   arrangement: {
-    intro: "グッズを追加して、好きな場所へドラッグしてください。",
     canvas: "窓。グッズはドラッグで移動、矢印キーで微調整できます",
     empty: "まだグッズがありません",
     addTitle: "グッズを追加",
     add: (name) => `${name}を追加`,
     itemTitle: "選択中のグッズ",
     rotation: "回転",
-    rotationLimited:
-      "大きいグッズなので、角度によっては入りません。入る角度でスライダーが止まります。",
+    rotationLimited: "大きいグッズなので、入らない角度があります。",
     switchOrientation: "縦横を切り替える",
     toFront: "一番上へ",
     toBack: "一番下へ",
     duplicate: "もう1つ追加",
     remove: "これを外す",
-    copyLayoutHint: (name) =>
-      `「${name}」を写して、そこから調整することもできます。元の配置は変わりません。`,
-    copyLayout: "写してくる",
+    copyLayout: (name) => `「${name}」から始める`,
   },
   editor: {
     title: "細かく調整",
-    intro: "バッグの変えたいところをクリックすると、ここで編集できます。",
+    intro: "変えたいところをクリックしてください。",
     canvas:
       "バッグ全体。クリックで編集、2本指またはCtrlかCommandを押しながらのスクロールで拡大縮小できます",
     focus: "編集中",
@@ -211,8 +199,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     zoomOut: "縮小",
     showPanel: "窓を見る",
     showBag: "全体を見る",
-    fixedPositions: (name) =>
-      `「${name}」は位置が決まっています。ドラッグで動かしたいときは自由配置に切り替えてください。`,
     changeLayout: "配置を変える",
   },
   preview: {
@@ -238,12 +224,11 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
   },
   backup: {
     title: "バックアップ",
-    intro:
-      "デザインと元の画像を1つのファイルにまとめます。別のパソコンやブラウザでは「マイデザイン」から開くと続きが作れます。",
+    intro: "別の端末では「マイデザイン」から開くと続きが作れます。",
     save: "バックアップを保存",
     open: "バックアップを開く",
     working: "処理中",
-    saved: "バックアップを保存しました。見つけやすい場所に置いてください。",
+    saved: "バックアップを保存しました。",
     savedIncomplete: (count) =>
       `バックアップを保存しましたが、見つからない画像${count}枚は入っていません。`,
     notSaved: "バックアップを保存できませんでした。もう一度お試しください。",
@@ -263,11 +248,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     remove: "画像を外す",
     fitTitle: "合わせ方",
     fitModes: { cover: "いっぱい", contain: "全体を表示", stretch: "引き伸ばす" },
-    fitHints: {
-      cover: "窓いっぱいに表示します。はみ出した部分は切り取られます。",
-      contain: "画像全体を表示します。余白には内側シートが見えます。",
-      stretch: "窓と同じ大きさに合わせるため、画像がゆがむことがあります。",
-    },
     recrop: "切り抜きを調整",
     panelShape: (widthMm, heightMm) => `窓 ${widthMm}×${heightMm}`,
     wholePicture: "元の比率",
@@ -293,9 +273,9 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     legend: "画像の入れ方",
     modes: { individual: "1つずつ", repeat: "全部同じ", mixed: "順番に" },
     hints: {
-      individual: "窓の中の位置を選んでから、入れたい画像をクリックしてください。",
-      repeat: "画像をクリックすると、すべての位置がその画像になります。",
-      mixed: "画像を順番に選んで「すべての位置に入れる」を押すと、くり返し並びます。",
+      individual: "位置を選んでから、画像をクリックしてください。",
+      repeat: null,
+      mixed: "画像を順番に選んで「すべての位置に入れる」を押してください。",
     },
     fill: "すべての位置に入れる",
   },
@@ -322,7 +302,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     keep: "前の切り抜きのままにする",
   },
   library: {
-    intro: "すべて同じ縮尺なので、大きさをひと目で比べられます。",
     bag: "入れるバッグ",
     count: (count) => `格子状で最大${count}個`,
     tooLarge: "入りません",
@@ -330,15 +309,14 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
   settings: {
     storageTitle: "デザインの保存場所",
     storageBody:
-      "デザインと画像はこのブラウザの中だけに保存されます。アップロードも、ほかの端末との同期もしません。閲覧データを消去すると一緒に消えます。",
+      "デザインと画像はこのブラウザの中だけに保存されます。閲覧データを消去すると一緒に消えます。",
     used: (megabytes) => `現在、約${megabytes} MB使っています。`,
     persistent: "容量が足りなくなっても、ブラウザが勝手に消すことはありません。",
     notPersistent: "容量が足りなくなると、ブラウザが自動で消すことがあります。",
     declined: "ブラウザに許可されませんでした。大切なデザインはバックアップしてください。",
     requestPersistence: "消さないようブラウザに頼む",
     removeTitle: "すべて削除",
-    removeBody:
-      "このブラウザにあるデザイン、下書き、画像をすべて消します。共用のパソコンを使ったあとにどうぞ。",
+    removeBody: "このブラウザにあるデザイン、下書き、画像をすべて消します。",
     remove: "すべてのデータを削除",
     removed: "すべて削除しました。",
     confirmTitle: "本当にすべて削除しますか？",

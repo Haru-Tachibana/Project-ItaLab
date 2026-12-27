@@ -6,7 +6,7 @@ import { buttonStyles } from "../common/buttonStyles";
 import { PanelStage } from "../panel/PanelStage";
 import { CurrentLayoutContents } from "./CurrentLayoutContents";
 
-/** What a mode without templates currently holds, and what to do with it next. */
+/** What a mode without templates currently holds. Freestyle can start from the chosen layout. */
 export function ModePreview({ mode }: { mode: "custom" | "full-panel" }) {
   const strings = useStrings();
   const { panel, appearance } = useCurrentSceneModel();
@@ -22,23 +22,15 @@ export function ModePreview({ mode }: { mode: "custom" | "full-panel" }) {
           <CurrentLayoutContents showEmptySlots />
         </PanelStage>
       </div>
-      <div className="space-y-5">
-        <p>{strings.layout.modeIntros[mode]}</p>
-        {canCopyLayout && predefined.template && (
-          <div className="space-y-3">
-            <p className="text-sm text-muted">
-              {strings.arrangement.copyLayoutHint(layoutName(predefined.template, strings))}
-            </p>
-            <button
-              type="button"
-              className={buttonStyles.secondary}
-              onClick={() => startFromLayout(predefined.slots, predefined.content)}
-            >
-              {strings.arrangement.copyLayout}
-            </button>
-          </div>
-        )}
-      </div>
+      {canCopyLayout && predefined.template && (
+        <button
+          type="button"
+          className={`${buttonStyles.secondary} justify-self-start`}
+          onClick={() => startFromLayout(predefined.slots, predefined.content)}
+        >
+          {strings.arrangement.copyLayout(layoutName(predefined.template, strings))}
+        </button>
+      )}
     </div>
   );
 }

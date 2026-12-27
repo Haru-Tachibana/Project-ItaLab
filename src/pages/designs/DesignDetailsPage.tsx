@@ -72,7 +72,7 @@ function DesignFacts({ design }: { design: Design }) {
   const language = useLanguage();
   const { fields, pictureCount } = strings.designs;
   const facts = [
-    [fields.bag, nameFor(strings.names.bags, design.bagId).name],
+    [fields.bag, nameFor(strings.names.bags, design.bagId)],
     [fields.layout, describeLayout(design, strings)],
     [fields.pictures, pictureCount(design.assetIds.length)],
     [fields.created, formatDate(design.createdAt, language.id)],

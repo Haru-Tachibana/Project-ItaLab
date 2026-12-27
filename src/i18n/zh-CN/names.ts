@@ -5,13 +5,10 @@ const GRID_DIRECTIONS = { portrait: "竖排", landscape: "横排" };
 /** Names of everything in `config`, by ID. Terms follow the glossary in `docs/glossary.md`. */
 export const namesText = {
   bags: {
-    "ribbon-s": { name: "丝带痛 S", description: "两侧丝带交叉系结，适合日常背。" },
-    "ribbon-l": { name: "丝带痛 L", description: "同款丝带设计，痛层更大。" },
-    "large-window-s": {
-      name: "大肠痛 S",
-      description: "两侧挂着缎面大蝴蝶结，包身上宽下窄。",
-    },
-    "large-window-l": { name: "大肠痛 L", description: "同款蝴蝶结设计，痛层更大。" },
+    "ribbon-s": "丝带痛 S",
+    "ribbon-l": "丝带痛 L",
+    "large-window-s": "大肠痛 S",
+    "large-window-l": "大肠痛 L",
   },
   materials: { nylon: "尼龙", leather: "皮面", satin: "缎面", "clear-pvc": "透明PVC" },
   colours: {

@@ -101,7 +101,7 @@ test("a backup opens in another browser with its pictures", async ({ page, brows
   await page.goto("/design/export");
   const backup = await download(page, "保存备份");
   expect(backup.suggestedFilename()).toBe("未命名痛包.italab");
-  await expect(page.getByText("备份存好了，记得放在找得到的地方。")).toBeVisible();
+  await expect(page.getByText("备份存好了。")).toBeVisible();
   const buffer = await readFile(await backup.path());
 
   const context = await browser.newContext();

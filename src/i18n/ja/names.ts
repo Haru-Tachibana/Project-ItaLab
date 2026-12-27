@@ -4,22 +4,10 @@ const DIRECTIONS = { portrait: "縦", landscape: "横" };
 
 export const namesText: Strings["names"] = {
   bags: {
-    "ribbon-s": {
-      name: "レースアップ痛バッグ S",
-      description: "両サイドを編み上げたリボンがポイント。普段使いしやすいサイズ。",
-    },
-    "ribbon-l": {
-      name: "レースアップ痛バッグ L",
-      description: "同じレースアップデザインで、窓が大きめ。",
-    },
-    "large-window-s": {
-      name: "プレーン痛バッグ S",
-      description: "両サイドに大きなサテンリボン。底に向かって細くなる形。",
-    },
-    "large-window-l": {
-      name: "プレーン痛バッグ L",
-      description: "同じリボンつきデザインで、窓が大きめ。",
-    },
+    "ribbon-s": "レースアップ痛バッグ S",
+    "ribbon-l": "レースアップ痛バッグ L",
+    "large-window-s": "プレーン痛バッグ S",
+    "large-window-l": "プレーン痛バッグ L",
   },
   materials: { nylon: "ナイロン", leather: "合皮", satin: "サテン", "clear-pvc": "クリアPVC" },
   colours: {

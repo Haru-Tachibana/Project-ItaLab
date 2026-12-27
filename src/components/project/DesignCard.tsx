@@ -21,8 +21,7 @@ export function DesignCard({ design }: { design: Design }) {
         </div>
         <h2 className="mt-4 truncate text-xl">{name}</h2>
         <p className="mt-0.5 mb-3 text-sm text-muted">
-          {nameFor(strings.names.bags, design.bagId).name} ·{" "}
-          {formatDate(design.updatedAt, language.id)}
+          {nameFor(strings.names.bags, design.bagId)} · {formatDate(design.updatedAt, language.id)}
         </p>
       </Link>
       <DesignActions design={design} />

@@ -19,7 +19,7 @@ export function LandingPage() {
       <section className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-14">
         <BagStage
           model={model}
-          label={nameFor(strings.names.bags, model.bag.id).name}
+          label={nameFor(strings.names.bags, model.bag.id)}
           className="h-[52dvh] lg:h-[calc(100dvh-13.75rem)] lg:min-h-120"
         />
         <div>
