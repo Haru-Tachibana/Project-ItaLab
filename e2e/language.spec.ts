@@ -13,6 +13,13 @@ test("a design keeps going when the language changes, and the choice is remember
   const navy = page.getByRole("button", { name: "Navy #2E3F63" });
   await expect(navy).toHaveAttribute("aria-pressed", "true");
 
+  const fontOf = (name: string) =>
+    page
+      .getByText(name, { exact: true })
+      .evaluate((element) => getComputedStyle(element).fontFamily);
+  expect(await fontOf("Italab")).toContain("Sour Gummy");
+  expect(await fontOf("Style your bag")).toContain("Sour Gummy");
+
   await page.getByText("日本語", { exact: true }).filter({ visible: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await page.reload();

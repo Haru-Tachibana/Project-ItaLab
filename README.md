@@ -42,5 +42,6 @@ that people made at the old one.
 
 The code is released under the [MIT licence](LICENSE). The interface fonts come from npm packages
 and keep their own licence, the SIL Open Font License 1.1: ZCOOL KuaiLe (`@fontsource/zcool-kuaile`),
-寒蝉全圆体 (`@chinese-fonts/hcqyt`), and for Japanese Zen Maru Gothic
+寒蝉全圆体 (`@chinese-fonts/hcqyt`), for English Sour Gummy
+(`@fontsource/sour-gummy`), and for Japanese Zen Maru Gothic
 (`@fontsource/zen-maru-gothic`) and Mochiy Pop One (`@fontsource/mochiy-pop-one`). Pictures that people add to their designs stay their own.

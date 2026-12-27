@@ -7,8 +7,8 @@ export interface Language {
   name: string;
   /** Fetches the texts, and fonts if the shared ones lack the characters. */
   load: () => Promise<Strings>;
-  /** Only for languages that need fonts of their own. */
-  fonts?: { body: string; display: string };
+  /** Only for languages that need fonts of their own. Those left out are the shared ones. */
+  fonts?: { body?: string; display?: string; logo?: string };
 }
 
 /**
@@ -24,7 +24,15 @@ export const LANGUAGES = [
   {
     id: "en-GB",
     name: "English",
-    load: async () => (await import("./en-GB")).strings,
+    load: async () => {
+      const [{ strings }] = await Promise.all([import("./en-GB"), import("./en-GB/fonts")]);
+      return strings;
+    },
+    // The letters of the shared display font are angular. Designs may still have Chinese names.
+    fonts: {
+      display: '"Sour Gummy", "ZCOOL KuaiLe", var(--font-sans)',
+      logo: '"Sour Gummy", sans-serif',
+    },
   },
   {
     id: "ja",
