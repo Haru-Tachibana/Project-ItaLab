@@ -4,9 +4,10 @@ import { createLargeWindowBag } from "./largeWindowBag";
 import { createRibbonBag } from "./ribbonBag";
 
 /**
- * Outer widths are measured along the bottom edge. Only Ribbon S has published measurements.
- * The others were scaled from a product photograph using the known panel width. The same method
- * was within five percent of the published Ribbon S size.
+ * Outer widths are measured along the bottom edge. Ribbon L has no published measurements. It was
+ * scaled from a product photograph using the known panel width. The large-window bags use the
+ * measurements WEGO publishes for its plain ita bag: `docs/glossary.md`. The strap of size S is
+ * not among them and remains an estimate.
  */
 export const bagRegistry = createRegistry<BagDefinition>("bag", [
   createRibbonBag({
@@ -25,16 +26,16 @@ export const bagRegistry = createRegistry<BagDefinition>("bag", [
   }),
   createLargeWindowBag({
     size: "S",
-    outerSize: { widthMm: 360, heightMm: 285 },
-    outerSizeVerified: false,
+    outerSize: { widthMm: 330, heightMm: 260 },
+    outerSizeVerified: true,
     strapDropMm: 310,
     windowBottomGapMm: 14,
   }),
   createLargeWindowBag({
     size: "L",
-    outerSize: { widthMm: 415, heightMm: 340 },
-    outerSizeVerified: false,
-    strapDropMm: 310,
+    outerSize: { widthMm: 400, heightMm: 320 },
+    outerSizeVerified: true,
+    strapDropMm: 290,
     windowBottomGapMm: 17,
   }),
 ]);
