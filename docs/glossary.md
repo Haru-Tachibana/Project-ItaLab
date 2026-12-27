@@ -20,3 +20,6 @@ was found. Terms marked "inferred" have no source that connects the names direct
 
 The provisional name 长卡 (89 x 164 mm) comes from a reference sheet that shows the size without a
 name.
+
+WEGO's measurements of the plain ita bag, width by height: 400 x 320 mm for size L, with a strap
+290 mm high, and 330 x 260 mm for size S. The sizes of other releases may differ.
