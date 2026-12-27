@@ -9,11 +9,12 @@ import { DraftNotice } from "@/components/project/DraftNotice";
 import { OpenBackupButton } from "@/components/project/OpenBackupButton";
 import { StorageFailureNotice } from "@/components/project/StorageFailureNotice";
 import { useDraftGuard } from "@/components/project/useDraftGuard";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { useLibrary } from "@/stores/libraryStore";
 import { useProjectStore } from "@/stores/projectStore";
 
 export function MyDesignsPage() {
+  const strings = useStrings();
   const navigate = useNavigate();
   const { designs, unreadableCount, failure, refresh } = useLibrary();
   const projectFailure = useProjectStore((state) => state.failure);

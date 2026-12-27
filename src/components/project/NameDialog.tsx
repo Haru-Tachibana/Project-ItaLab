@@ -1,25 +1,27 @@
 import { useId, useState, type FormEvent } from "react";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { buttonStyles } from "../common/buttonStyles";
 import { Modal } from "../common/Modal";
 
 const MAXIMUM_NAME_LENGTH = 40;
 
 interface NameDialogProps {
+  /** Empty for a design without a name. Keeping the suggested label leaves it that way. */
   currentName: string;
   onConfirm: (name: string) => void;
   onClose: () => void;
 }
 
 export function NameDialog({ currentName, onConfirm, onClose }: NameDialogProps) {
+  const strings = useStrings();
   const inputId = useId();
-  const [name, setName] = useState(currentName);
+  const [name, setName] = useState(currentName || strings.designs.untitled);
   const trimmed = name.trim();
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (trimmed) {
-      onConfirm(trimmed);
+      onConfirm(trimmed === strings.designs.untitled ? "" : trimmed);
     }
   };
 

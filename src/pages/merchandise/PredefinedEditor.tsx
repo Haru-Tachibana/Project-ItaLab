@@ -5,13 +5,14 @@ import { StepLinks } from "@/components/common/StepLinks";
 import { WorkArea } from "@/components/common/WorkArea";
 import { PredefinedControls } from "@/components/merchandise/PredefinedControls";
 import { MerchandiseCanvas } from "@/components/merchandise/MerchandiseCanvas";
-import { strings } from "@/i18n";
+import { layoutName, useStrings } from "@/i18n";
 import type { CurrentLayout } from "@/stores/currentLayout";
 import { useDesignStore } from "@/stores/designStore";
 import { CanvasToolbar } from "./CanvasToolbar";
 
 /** Fills the fixed positions of a ready-made layout. */
 export function PredefinedEditor({ layout }: { layout: CurrentLayout }) {
+  const strings = useStrings();
   const clearAllSlots = useDesignStore((state) => state.clearAllSlots);
   const { template, slots, content } = layout;
   if (!template) {
@@ -39,7 +40,7 @@ export function PredefinedEditor({ layout }: { layout: CurrentLayout }) {
         </CanvasToolbar>
       }
     >
-      <PageHeading title={strings.merchandise.title} intro={template.name} />
+      <PageHeading title={strings.merchandise.title} intro={layoutName(template, strings)} />
       <PredefinedControls layout={layout} />
       <StepLinks current="merchandise" />
     </WorkArea>

@@ -8,7 +8,7 @@ import {
 } from "@/domain/crop";
 import type { SizeMm } from "@/domain/geometry";
 import type { ShapePath } from "@/domain/shapes";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { ARROW_KEY_STEPS } from "../common/arrowKeys";
 
 interface ImageCropperProps {
@@ -43,6 +43,7 @@ function toFramePoint(svg: SVGSVGElement, clientX: number, clientY: number): Fra
 
 /** Positions a picture behind an outline by dragging, pinching, scrolling or arrow keys. */
 export function ImageCropper({ image, size, outline, crop, onChange }: ImageCropperProps) {
+  const strings = useStrings();
   const clipId = useId();
   const svgRef = useRef<SVGSVGElement>(null);
   const pointers = useRef(new Map<number, FramePoint>());

@@ -1,5 +1,5 @@
 import { ARTWORK_FIT_MODES } from "@/domain/artwork";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { useAssetStore } from "@/stores/assetStore";
 import type { CurrentLayout } from "@/stores/currentLayout";
 import { useDesignStore } from "@/stores/designStore";
@@ -14,6 +14,7 @@ import { ImageUploadNotes } from "./ImageUploader";
 
 /** Everything for the single picture that fills the display window. */
 export function ArtworkControls({ layout }: { layout: CurrentLayout }) {
+  const strings = useStrings();
   const { artwork } = layout;
   const { panel } = useCurrentSceneModel();
   const showArtwork = useDesignStore((state) => state.showArtwork);
@@ -53,7 +54,7 @@ export function ArtworkControls({ layout }: { layout: CurrentLayout }) {
           </div>
         </ControlSection>
       )}
-      <CropDialog shapesFor={(image) => artworkCropShapes(panel, image)} />
+      <CropDialog shapesFor={(image) => artworkCropShapes(panel, image, strings)} />
     </>
   );
 }

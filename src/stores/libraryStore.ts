@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { create } from "zustand";
 import { duplicateDesign, type Design } from "@/domain/design";
-import { strings } from "@/i18n";
+import { currentStrings, designName } from "@/i18n";
 import { designRepository } from "@/services/storage";
 import { storageFailureReason, type StorageFailureReason } from "@/services/storage/StorageError";
 import { selectDesign, useDesignStore } from "./designStore";
@@ -22,6 +22,11 @@ interface LibraryStore {
 }
 
 const isOpen = (design: Design) => selectDesign(useDesignStore.getState()).id === design.id;
+
+function copyNameOf(design: Design): string {
+  const strings = currentStrings();
+  return strings.designs.copyName(designName(design, strings));
+}
 
 export const useLibraryStore = create<LibraryStore>()((set, get) => {
   const refresh = async () => {
@@ -60,7 +65,7 @@ export const useLibraryStore = create<LibraryStore>()((set, get) => {
         designRepository.saveToLibrary(
           duplicateDesign(design, {
             id: crypto.randomUUID(),
-            name: strings.designs.copyName(design.name),
+            name: copyNameOf(design),
             now: Date.now(),
           }),
         ),

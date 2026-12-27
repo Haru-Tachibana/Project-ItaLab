@@ -8,7 +8,7 @@ import {
   type PictureCrop,
 } from "@/domain/crop";
 import { aspectRatio } from "@/domain/merchandise";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import type { PendingPicture, PreviousCrop } from "@/services/assets/pictureFile";
 import { useAssetStore } from "@/stores/assetStore";
 import { buttonStyles } from "../common/buttonStyles";
@@ -53,6 +53,7 @@ interface CropWindowProps extends CropDialogProps {
 }
 
 function CropWindow({ picture, shapesFor }: CropWindowProps) {
+  const strings = useStrings();
   const { uploadTotal, pending, isBusy, confirmCrop, skipPicture } = useAssetStore();
   const { preview, recropOf } = picture;
   const imageSize = { width: preview.naturalWidth, height: preview.naturalHeight };

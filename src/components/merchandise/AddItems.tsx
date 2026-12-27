@@ -7,7 +7,7 @@ import {
   type MerchandiseDefinition,
 } from "@/domain/merchandise";
 import { usableArea } from "@/domain/panel";
-import { strings } from "@/i18n";
+import { nameFor, useStrings } from "@/i18n";
 import { useDesignStore } from "@/stores/designStore";
 import { useEditorStore } from "@/stores/editorStore";
 import { useCurrentSceneModel } from "@/stores/sceneModel";
@@ -18,6 +18,7 @@ const CATEGORIES = [...new Set(merchandiseRegistry.all.map((definition) => defin
 
 /** Every kind of merchandise that fits the panel. Choosing one puts it on the panel. */
 export function AddItems() {
+  const strings = useStrings();
   const [category, setCategory] = useState<MerchandiseCategory>(CATEGORIES[0] ?? "card");
   const { panel } = useCurrentSceneModel();
   const addItem = useDesignStore((state) => state.addItem);
@@ -54,7 +55,9 @@ interface ItemTileProps {
 }
 
 function ItemTile({ definition, onAdd }: ItemTileProps) {
-  const { name, geometry, orientations } = definition;
+  const strings = useStrings();
+  const { id, geometry, orientations } = definition;
+  const name = nameFor(strings.names.merchandise, id);
   const size = merchandiseFootprint(definition, orientations[0] ?? "portrait");
   return (
     <button

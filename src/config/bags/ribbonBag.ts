@@ -21,7 +21,6 @@ export interface RibbonBagSpec {
   strapDropMm: number;
   /** Height of the fabric beneath the window. */
   windowBottomGapMm: number;
-  description: string;
 }
 
 const FLARE_MM = 12;
@@ -58,8 +57,6 @@ export function createRibbonBag(spec: RibbonBagSpec): BagDefinition {
     id: `ribbon-${spec.size.toLowerCase()}`,
     model: "ribbon",
     size: spec.size,
-    name: `丝带痛 ${spec.size}`,
-    description: spec.description,
     outerSize,
     outerSizeVerified: spec.outerSizeVerified,
     panelId: panel.id,

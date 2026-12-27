@@ -2,9 +2,10 @@ import { Link } from "react-router";
 import { buttonStyles } from "@/components/common/buttonStyles";
 import { ControlSection } from "@/components/common/ControlSection";
 import { PageHeading } from "@/components/common/PageHeading";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 
 export function HelpPage() {
+  const strings = useStrings();
   const { help } = strings;
   return (
     <div className="max-w-2xl space-y-10">

@@ -1,0 +1,76 @@
+import type { GridDescription } from "../types";
+
+const GRID_DIRECTIONS = { portrait: "竖排", landscape: "横排" };
+
+/** Names of everything in `config`, by ID. Terms follow the glossary in `docs/glossary.md`. */
+export const namesText = {
+  bags: {
+    "ribbon-s": { name: "丝带痛 S", description: "两侧丝带交叉系结，适合日常背。" },
+    "ribbon-l": { name: "丝带痛 L", description: "同款丝带设计，痛层更大。" },
+    "large-window-s": {
+      name: "大肠痛 S",
+      description: "两侧挂着缎面大蝴蝶结，包身上宽下窄。",
+    },
+    "large-window-l": { name: "大肠痛 L", description: "同款蝴蝶结设计，痛层更大。" },
+  },
+  materials: { nylon: "尼龙", leather: "皮面", satin: "缎面", "clear-pvc": "透明PVC" },
+  colours: {
+    white: "白色",
+    cream: "奶白",
+    apricot: "米杏",
+    butter: "奶黄",
+    blossom: "樱粉",
+    "dusty-pink": "藕粉",
+    rose: "玫瑰",
+    wine: "酒红",
+    caramel: "焦糖",
+    sage: "豆绿",
+    forest: "墨绿",
+    "misty-blue": "雾蓝",
+    navy: "藏青",
+    lilac: "浅紫",
+    grape: "葡萄紫",
+    silver: "银灰",
+    grey: "灰色",
+    black: "黑色",
+  },
+  backdrops: { hearts: "爱心", white: "白色", butter: "奶黄", mint: "薄荷", transparent: "透明" },
+  themes: { pink: "樱花粉", lavender: "薰衣草", sky: "天空蓝", mint: "薄荷绿" },
+  merchandise: {
+    "small-card": "小卡",
+    "large-card": "ES拍立得",
+    "long-card": "长卡",
+    "instax-wide": "富士拍立得",
+    "photo-l": "L判",
+    "photo-2l": "2L判",
+    postcard: "明信片",
+    "large-postcard": "大明信片",
+    tarot: "常规塔罗",
+    "tarot-es": "ES塔罗",
+    "badge-50": "50mm 吧唧",
+    "badge-56": "56mm 吧唧",
+    "badge-58": "58mm 吧唧",
+    "badge-65": "65mm 吧唧",
+    "badge-75": "75mm 吧唧",
+    "badge-oval": "椭圆吧唧",
+    "badge-rectangle-small": "小方形吧唧",
+    "badge-square": "正方形吧唧",
+    "badge-rectangle": "长方形吧唧",
+    "badge-heart": "爱心吧唧",
+  },
+  /** A layout of identical items. The direction is null when the item has only one. */
+  gridLayout: ({ item, direction, columns, rows }: GridDescription) =>
+    `${item}${direction ? GRID_DIRECTIONS[direction] : ""} ${columns}×${rows}`,
+  mixedLayouts: {
+    "mixed-instax-cards": "拍立得与卡片混排",
+    "mixed-postcard-cards": "明信片与卡片混排",
+    "mixed-large-postcard": "大明信片混排",
+    "postcard-three": "明信片横竖混排",
+    "postcard-five": "明信片横竖混排",
+    "mixed-postcard": "明信片混排",
+    "photo-l-eight": "L判横竖混排",
+    "mixed-photo-l": "L判混排",
+    "mixed-long-card": "长卡混排",
+    "mixed-photo-2l": "2L判错落混排",
+  },
+};

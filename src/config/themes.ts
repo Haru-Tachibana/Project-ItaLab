@@ -10,7 +10,6 @@ export const DEFAULT_THEME_ID = "pink";
 export const themeRegistry = createRegistry<Theme>("theme", [
   {
     id: DEFAULT_THEME_ID,
-    name: "樱花粉",
     // Repeated in index.css, where Tailwind needs them. A test compares the two.
     colours: {
       canvas: "#fff9fa",
@@ -26,7 +25,6 @@ export const themeRegistry = createRegistry<Theme>("theme", [
   },
   {
     id: "lavender",
-    name: "薰衣草",
     colours: {
       canvas: "#fbfafe",
       stage: "#f2edfe",
@@ -41,7 +39,6 @@ export const themeRegistry = createRegistry<Theme>("theme", [
   },
   {
     id: "sky",
-    name: "天空蓝",
     colours: {
       canvas: "#f8fbfe",
       stage: "#e5f3fd",
@@ -56,7 +53,6 @@ export const themeRegistry = createRegistry<Theme>("theme", [
   },
   {
     id: "mint",
-    name: "薄荷绿",
     colours: {
       canvas: "#f8fcfa",
       stage: "#e5f5ee",

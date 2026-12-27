@@ -3,7 +3,7 @@ import { panelRegistry } from "@/config/panels";
 import type { BagDefinition } from "@/domain/bag";
 import type { SizeMm } from "@/domain/geometry";
 import { usableArea } from "@/domain/panel";
-import { strings } from "@/i18n";
+import { nameFor, useStrings } from "@/i18n";
 import { buildDefaultSceneModel } from "@/stores/sceneModel";
 import { BagPreview } from "./BagPreview";
 
@@ -18,6 +18,8 @@ function formatSize({ widthMm, heightMm }: SizeMm): string {
 }
 
 export function BagCard({ bag, isSelected, onSelect }: BagCardProps) {
+  const strings = useStrings();
+  const { name, description } = nameFor(strings.names.bags, bag.id);
   const model = useMemo(() => buildDefaultSceneModel(bag.id), [bag.id]);
   const panel = panelRegistry.get(bag.panelId);
   const usable = usableArea(panel);
@@ -28,18 +30,18 @@ export function BagCard({ bag, isSelected, onSelect }: BagCardProps) {
   return (
     <article className="group relative">
       <div className="bag-backdrop stitched rounded-[2rem] p-5 transition group-hover:-translate-y-1 group-hover:-rotate-1">
-        <BagPreview model={model} label={bag.name} className="h-72" />
+        <BagPreview model={model} label={name} className="h-72" />
       </div>
       <div className="mt-4 flex items-baseline justify-between gap-2">
         <h2 className="text-xl">
           {/* The button covers the whole card, so the picture can be clicked too. */}
           <button
             type="button"
-            aria-label={`${strings.catalogue.select} ${bag.name}`}
+            aria-label={`${strings.catalogue.select} ${name}`}
             className="after:absolute after:inset-0 after:rounded-3xl"
             onClick={onSelect}
           >
-            {bag.name}
+            {name}
           </button>
         </h2>
         {isSelected && (
@@ -48,7 +50,7 @@ export function BagCard({ bag, isSelected, onSelect }: BagCardProps) {
           </span>
         )}
       </div>
-      <p className="mt-0.5 text-sm text-muted">{bag.description}</p>
+      <p className="mt-0.5 text-sm text-muted">{description}</p>
       <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 text-sm tabular-nums">
         <dt className="text-muted">{strings.catalogue.outerSize}</dt>
         <dd>{outerPrefix + formatSize(bag.outerSize)}</dd>

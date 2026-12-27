@@ -10,7 +10,7 @@ import {
 import { LoadingMark } from "@/components/common/LoadingMark";
 import { SaveBar } from "@/components/project/SaveBar";
 import { DESIGN_STEPS } from "@/config/navigation";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { useProjectStore } from "@/stores/projectStore";
 import { useSaveBeforeLeaving } from "@/stores/useSaveBeforeLeaving";
 import { MainNavigation } from "./MainNavigation";
@@ -22,6 +22,7 @@ function scrollKey({ key, pathname }: Location): string {
 }
 
 export function AppShell() {
+  const strings = useStrings();
   const { pathname } = useLocation();
   const isReady = useProjectStore((state) => state.isReady);
   /** True while the next page is still downloading. */
@@ -43,7 +44,7 @@ export function AppShell() {
           <div className="contents xl:flex xl:items-center xl:gap-6">
             <Link
               to="/"
-              className={`group flex items-center gap-2 font-display text-2xl xl:mr-0 ${isDesigning ? "" : "mr-auto"}`}
+              className={`group flex items-center gap-2 font-logo text-2xl xl:mr-0 ${isDesigning ? "" : "mr-auto"}`}
             >
               <img
                 src="/logo.svg"
@@ -78,6 +79,7 @@ export function AppShell() {
 
 /** Sits in the middle of the header on wide screens. Elsewhere it fills a row of its own. */
 function StepNavigation() {
+  const strings = useStrings();
   return (
     <nav aria-label={strings.nav.steps} className="w-full xl:col-start-2 xl:row-start-1 xl:w-auto">
       <ol className="grid grid-cols-7 xl:flex xl:gap-1">

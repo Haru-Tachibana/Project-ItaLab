@@ -1,4 +1,4 @@
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import type { CurrentLayout } from "@/stores/currentLayout";
 import { ControlSection } from "../common/ControlSection";
 import { AddItems } from "./AddItems";
@@ -16,6 +16,7 @@ interface ArrangementControlsProps {
 
 /** Everything for a free arrangement. Pictures come in once there is an item to hold them. */
 export function ArrangementControls({ layout, isItemFirst = false }: ArrangementControlsProps) {
+  const strings = useStrings();
   const hasItems = layout.slots.length > 0;
   const addItems = (
     <ControlSection title={strings.arrangement.addTitle}>
@@ -39,7 +40,7 @@ export function ArrangementControls({ layout, isItemFirst = false }: Arrangement
         </>
       )}
       {isItemFirst && addItems}
-      <CropDialog shapesFor={() => itemCropShapes(layout.slots)} />
+      <CropDialog shapesFor={() => itemCropShapes(layout.slots, strings)} />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { matchesFilters, NO_LAYOUT_FILTERS } from "@/domain/layoutSummary";
-import { strings } from "@/i18n";
+import { layoutName, useStrings } from "@/i18n";
 import { useAvailableLayouts, usePredefinedLayout } from "@/stores/currentLayout";
 import { useDesignStore } from "@/stores/designStore";
 import { useCurrentSceneModel } from "@/stores/sceneModel";
@@ -10,6 +10,7 @@ import { LayoutFilterBar } from "./LayoutFilterBar";
 
 /** The ready-made layouts for the current panel, with filters. */
 export function LayoutGallery() {
+  const strings = useStrings();
   const { appearance } = useCurrentSceneModel();
   const { template: selected } = usePredefinedLayout();
   const selectTemplate = useDesignStore((state) => state.selectTemplate);
@@ -22,7 +23,7 @@ export function LayoutGallery() {
       <LayoutFilterBar layouts={layouts} filters={filters} onChange={setFilters} />
       <p className="text-sm text-muted" aria-live="polite">
         {strings.layout.resultCount(visibleLayouts.length)}
-        {selected && ` · ${strings.layout.selected(selected.name)}`}
+        {selected && ` · ${strings.layout.selected(layoutName(selected, strings))}`}
       </p>
       {visibleLayouts.length > 0 ? (
         <ul className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9 lg:grid-cols-3 xl:grid-cols-4">

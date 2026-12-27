@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { COLOUR_SWATCHES } from "@/config/colours";
 import { parseHexColour } from "@/domain/colour";
-import { strings } from "@/i18n";
+import { nameFor, useStrings } from "@/i18n";
 
 interface ColourPickerProps {
   /** What is being coloured, used to label the controls. */
@@ -22,10 +22,14 @@ export interface SpecialColourChoice {
 
 /** Round preset swatches, the system colour picker and direct HEX entry. */
 export function ColourPicker(props: ColourPickerProps) {
+  const strings = useStrings();
   const { label, value, onChange, specialChoices = [] } = props;
   const special = specialChoices.find((choice) => choice.isSelected);
   const preset = COLOUR_SWATCHES.find((swatch) => swatch.hex === value);
-  const colourName = special?.label ?? preset?.name ?? strings.configure.customColour;
+  const colourName =
+    special?.label ??
+    (preset && nameFor(strings.names.colours, preset.id)) ??
+    strings.configure.customColour;
 
   return (
     <div role="group" aria-label={label}>
@@ -46,10 +50,10 @@ export function ColourPicker(props: ColourPickerProps) {
             {choice.colour === null ? <EmptyMark /> : <MatchingMark />}
           </SwatchButton>
         ))}
-        {COLOUR_SWATCHES.map(({ name, hex }) => (
+        {COLOUR_SWATCHES.map(({ id, hex }) => (
           <SwatchButton
             key={hex}
-            label={`${name} ${hex}`}
+            label={`${nameFor(strings.names.colours, id)} ${hex}`}
             colour={hex}
             isSelected={!special && hex === value}
             onClick={() => onChange(hex)}
@@ -122,6 +126,7 @@ function CustomColourSwatch(props: {
   isSelected: boolean;
   onChange: (hexColour: string) => void;
 }) {
+  const strings = useStrings();
   const { value, isSelected, onChange } = props;
   return (
     <label
@@ -146,6 +151,7 @@ function CustomColourSwatch(props: {
 }
 
 function HexInput({ value, onChange }: Pick<ColourPickerProps, "value" | "onChange">) {
+  const strings = useStrings();
   const [draft, setDraft] = useState(value);
   const [hasError, setHasError] = useState(false);
   const errorId = useId();

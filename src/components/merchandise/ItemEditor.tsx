@@ -2,7 +2,7 @@ import { merchandiseRegistry } from "@/config/merchandise";
 import { ROTATION_LIMITS } from "@/domain/crop";
 import { fitsAtAnyAngle } from "@/domain/customArrangement";
 import { usableArea } from "@/domain/panel";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { useActiveSlot, type CurrentLayout } from "@/stores/currentLayout";
 import { useDesignStore } from "@/stores/designStore";
 import { useEditorStore } from "@/stores/editorStore";
@@ -13,6 +13,7 @@ import { SlotEditor } from "./SlotEditor";
 
 /** Turns, restacks, copies and removes the current item of a free arrangement. */
 export function ItemEditor({ layout }: { layout: CurrentLayout }) {
+  const strings = useStrings();
   const item = useActiveSlot(layout);
   const { panel } = useCurrentSceneModel();
   const pickSlot = useEditorStore((state) => state.pickSlot);

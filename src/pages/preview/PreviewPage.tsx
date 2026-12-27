@@ -10,7 +10,7 @@ import { BackdropChoice } from "@/components/export/BackdropChoice";
 import { CurrentLayoutContents } from "@/components/layout/CurrentLayoutContents";
 import { backdropRegistry, DEFAULT_BACKDROP_ID, TRANSPARENT_BACKDROP_ID } from "@/config/backdrops";
 import type { Backdrop } from "@/domain/backdrop";
-import { strings } from "@/i18n";
+import { designName, useStrings } from "@/i18n";
 import { BackdropRenderer } from "@/rendering/BackdropRenderer";
 import { DesignScene } from "@/rendering/DesignScene";
 import { selectDesign, useDesignStore } from "@/stores/designStore";
@@ -22,7 +22,9 @@ const VISIBLE_BACKDROPS = backdropRegistry.all.filter(({ id }) => id !== TRANSPA
 const HEART_TILE_PX = 64;
 
 export function PreviewPage() {
-  const name = useDesignStore((state) => selectDesign(state).name);
+  const strings = useStrings();
+  const design = useDesignStore(selectDesign);
+  const name = designName(design, strings);
   const backdropId = useEditorStore((state) => state.backdropId);
   const pickBackdrop = useEditorStore((state) => state.pickBackdrop);
   const backdrop =
@@ -45,6 +47,7 @@ export function PreviewPage() {
 
 /** The finished bag without any editing marks. */
 function PreviewStage({ backdrop }: { backdrop: Backdrop }) {
+  const strings = useStrings();
   const model = useCurrentSceneModel();
   const stage = useZoomableStage(model);
   const { viewport, box } = stage.view;

@@ -1,12 +1,13 @@
 import { Heart } from "@/components/common/Decorations";
 import { SOURCE_CODE_URL } from "@/config/navigation";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 
 /** Who made the site, and where its source code is. */
 export function SiteFooter() {
+  const strings = useStrings();
   return (
     <footer className="flex items-center justify-between border-t-2 border-dashed border-line px-1 py-3 text-accent-deep">
-      <p className="flex items-center gap-2 font-display text-lg">
+      <p className="flex items-center gap-2 font-logo text-lg">
         {strings.footer.copyright}
         <Heart className="size-3.5" />
       </p>

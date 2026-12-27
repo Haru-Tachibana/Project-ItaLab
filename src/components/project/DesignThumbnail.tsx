@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import type { Design } from "@/domain/design";
 import { bagDrawingBounds } from "@/domain/scene";
+import { designName, useStrings } from "@/i18n";
 import { DesignScene } from "@/rendering/DesignScene";
 import type { ImagesByAssetId } from "@/rendering/LayoutRenderer";
 import { fitViewport } from "@/rendering/viewport";
@@ -16,9 +17,10 @@ const THUMBNAIL_PADDING_PX = 16;
 
 /** A picture of a stored design. It is drawn once per version and then reused. */
 export function DesignThumbnail({ design, className }: { design: Design; className: string }) {
+  const strings = useStrings();
   const { thumbnail, storeThumbnail } = useDesignThumbnail(design);
   return (
-    <div className={`relative ${className}`} role="img" aria-label={design.name}>
+    <div className={`relative ${className}`} role="img" aria-label={designName(design, strings)}>
       {thumbnail.status === "ready" && (
         <img src={thumbnail.url} alt="" className="size-full object-contain" />
       )}

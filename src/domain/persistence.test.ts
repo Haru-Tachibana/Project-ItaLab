@@ -55,6 +55,12 @@ describe("design migrations", () => {
     });
   });
 
+  it("removes the Chinese label of designs without a name, and keeps every other name", () => {
+    const storedAs = (name: string) => ({ ...createDefaultDesign(), schemaVersion: 2, name });
+    expect(parseStoredDesign(storedAs("未命名痛包")).name).toBe("");
+    expect(parseStoredDesign(storedAs("生日的包")).name).toBe("生日的包");
+  });
+
   it("returns a stored design unchanged", () => {
     const design = createDefaultDesign();
     expect(parseStoredDesign(structuredClone(design))).toEqual(design);

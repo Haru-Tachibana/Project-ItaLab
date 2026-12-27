@@ -1,4 +1,4 @@
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { LayoutRenderer } from "@/rendering/LayoutRenderer";
 import { useAssetImages } from "@/stores/assetStore";
 import type { CurrentLayout } from "@/stores/currentLayout";
@@ -9,6 +9,7 @@ import { useItemGestures } from "./useItemGestures";
 
 /** A close view of the display window in which items are dragged into place. */
 export function ArrangementCanvas({ layout }: { layout: CurrentLayout }) {
+  const strings = useStrings();
   const { panel, appearance } = useCurrentSceneModel();
   const pickSlot = useEditorStore((state) => state.pickSlot);
   const images = useAssetImages();

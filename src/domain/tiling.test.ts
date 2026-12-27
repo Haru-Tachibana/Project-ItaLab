@@ -4,7 +4,6 @@ import { largestTiling } from "./tiling";
 
 const card: MerchandiseDefinition = {
   id: "card",
-  name: "Card",
   category: "card",
   dimensions: { widthMm: 50, heightMm: 100 },
   geometry: { type: "rectangle" },

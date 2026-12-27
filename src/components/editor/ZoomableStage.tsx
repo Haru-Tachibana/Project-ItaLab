@@ -1,6 +1,6 @@
 import type { KeyboardEvent, ReactNode } from "react";
 import { Layer, Stage } from "react-konva";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { WORKSPACE_ZOOM } from "@/rendering/workspaceView";
 import { buttonStyles } from "../common/buttonStyles";
 import { IconButton } from "../common/IconButton";
@@ -20,6 +20,7 @@ interface ZoomableStageProps {
 
 /** A canvas that zooms and moves by touch, mouse, keyboard and buttons. */
 export function ZoomableStage(props: ZoomableStageProps) {
+  const strings = useStrings();
   const { stage, label, className, controls, onKey, children } = props;
   const { refs, view, gestures, panelArea } = stage;
   const { canvasRef, stageRef, containerRef } = refs;

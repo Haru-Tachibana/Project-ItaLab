@@ -6,7 +6,7 @@ import {
   type PictureSize,
 } from "@/config/pictureExport";
 import type { Backdrop } from "@/domain/backdrop";
-import { strings } from "@/i18n";
+import { designName, useStrings } from "@/i18n";
 import { pictureSize } from "@/rendering/pictureFrame";
 import { downloadFile, safeFileName } from "@/services/export/downloadFile";
 import { useAssetImages, useAssetStore } from "@/stores/assetStore";
@@ -33,7 +33,9 @@ const LAYOUT_LONGEST_SIDE_PX = 1024;
 
 /** Chooses format and size, then draws the picture and downloads it. */
 export function PictureExport({ backdrop, format, onFormatChange }: PictureExportProps) {
-  const name = useDesignStore((state) => selectDesign(state).name);
+  const strings = useStrings();
+  const design = useDesignStore(selectDesign);
+  const name = designName(design, strings);
   const model = useCurrentSceneModel();
   const layout = useCurrentLayout();
   const images = useAssetImages();

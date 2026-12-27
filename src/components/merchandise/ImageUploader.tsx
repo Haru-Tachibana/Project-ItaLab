@@ -1,10 +1,11 @@
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { MAXIMUM_IMAGE_MEGABYTES, SUPPORTED_IMAGE_TYPES } from "@/services/assets/pictureFile";
 import { useAssetStore } from "@/stores/assetStore";
 import { Icon } from "../common/Icon";
 
 /** A square that sits among the picture thumbnails and opens the file chooser. */
 export function ImageUploadTile({ isSingle }: { isSingle: boolean }) {
+  const strings = useStrings();
   const isBusy = useAssetStore((state) => state.isBusy);
   const openFiles = useAssetStore((state) => state.openFiles);
   return (
@@ -30,6 +31,7 @@ export function ImageUploadTile({ isSingle }: { isSingle: boolean }) {
 
 /** Says which files work, and explains any that could not be used. */
 export function ImageUploadNotes({ isSingle = false }: { isSingle?: boolean }) {
+  const strings = useStrings();
   const failures = useAssetStore((state) => state.failures);
   const missingCount = useAssetStore((state) => state.missingCount);
   return (

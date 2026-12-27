@@ -5,6 +5,7 @@ import { LandingPage } from "@/pages/landing/LandingPage";
 import { NotFoundPage } from "@/pages/notFound/NotFoundPage";
 import { AppShell } from "./AppShell";
 import { ErrorPage } from "./ErrorPage";
+import { LanguageProvider } from "./LanguageProvider";
 import { ThemeProvider } from "./ThemeProvider";
 
 type LoadPage = () => Promise<ComponentType>;
@@ -52,8 +53,10 @@ export function preloadPages(): void {
 
 export function App() {
   return (
-    <ThemeProvider>
-      <RouterProvider router={router} />
-    </ThemeProvider>
+    <LanguageProvider>
+      <ThemeProvider>
+        <RouterProvider router={router} />
+      </ThemeProvider>
+    </LanguageProvider>
   );
 }

@@ -2,7 +2,7 @@ import { z } from "zod";
 import { COLOUR_ROLES, OPTIONAL_COMPONENTS, PATTERN_TARGETS, type ColourRole } from "./bag";
 import { PATTERN_LIMITS, PATTERN_TYPES } from "./pattern";
 
-export const DESIGN_SCHEMA_VERSION = 2;
+export const DESIGN_SCHEMA_VERSION = 3;
 
 const hexColourSchema = z.string().regex(/^#[0-9A-F]{6}$/);
 
@@ -71,7 +71,8 @@ export const layoutConfigurationSchema = z.object({
 
 export const designSchema = z.object({
   id: z.string(),
-  name: z.string().min(1),
+  /** Empty until the user names it. The interface then shows a label in its own language. */
+  name: z.string(),
   bagId: z.string(),
   /** Every picture added to this design, whether or not a slot shows it. */
   assetIds: z.array(z.string()),

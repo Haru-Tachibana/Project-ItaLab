@@ -4,7 +4,6 @@ import { createRegistry } from "./registry";
 export const materialRegistry = createRegistry<MaterialDefinition>("material", [
   {
     id: "nylon",
-    name: "尼龙",
     opacity: 1,
     sheen: {
       angleDegrees: 35,
@@ -22,7 +21,6 @@ export const materialRegistry = createRegistry<MaterialDefinition>("material", [
   },
   {
     id: "leather",
-    name: "皮面",
     opacity: 1,
     sheen: {
       angleDegrees: 75,
@@ -40,7 +38,6 @@ export const materialRegistry = createRegistry<MaterialDefinition>("material", [
   },
   {
     id: "satin",
-    name: "缎面",
     opacity: 1,
     sheen: {
       angleDegrees: 20,
@@ -60,7 +57,6 @@ export const materialRegistry = createRegistry<MaterialDefinition>("material", [
   },
   {
     id: "clear-pvc",
-    name: "透明PVC",
     opacity: 0.34,
     sheen: {
       angleDegrees: 35,

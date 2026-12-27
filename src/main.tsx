@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App, preloadPages } from "@/app/App";
+import { startLanguage } from "@/stores/chooseLanguage";
 import { useProjectStore } from "@/stores/projectStore";
 import "@chinese-fonts/hcqyt/dist/ChillRoundFRegular/result.css";
 import "@fontsource/zcool-kuaile/index.css";
@@ -15,10 +16,12 @@ if (!rootElement) {
 
 void useProjectStore.getState().start();
 
-createRoot(rootElement).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+void startLanguage().then(() =>
+  createRoot(rootElement).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  ),
 );
 
 setTimeout(preloadPages, PRELOAD_DELAY_MS);

@@ -14,7 +14,7 @@ import {
 } from "@/domain/merchandise";
 import { usableArea } from "@/domain/panel";
 import { largestTiling } from "@/domain/tiling";
-import { strings } from "@/i18n";
+import { nameFor, useStrings } from "@/i18n";
 import { useCurrentSceneModel } from "@/stores/sceneModel";
 
 type CategoryFilter = MerchandiseCategory | "all";
@@ -36,6 +36,7 @@ const COMMON_FRAME: SizeMm = {
 
 /** Every kind of merchandise with its physical size, and how many of it a bag holds. */
 export function LibraryPage() {
+  const strings = useStrings();
   const currentBag = useCurrentSceneModel().bag;
   const [bagId, setBagId] = useState(currentBag.id);
   const [category, setCategory] = useState<CategoryFilter>("all");
@@ -57,7 +58,10 @@ export function LibraryPage() {
         />
         <Dropdown
           label={strings.library.bag}
-          choices={bagRegistry.all.map(({ id, name }) => ({ value: id, label: name }))}
+          choices={bagRegistry.all.map(({ id }) => ({
+            value: id,
+            label: nameFor(strings.names.bags, id).name,
+          }))}
           value={bagId}
           onChange={setBagId}
         />
@@ -74,6 +78,7 @@ export function LibraryPage() {
 }
 
 function LibraryItem({ definition, area }: { definition: MerchandiseDefinition; area: SizeMm }) {
+  const strings = useStrings();
   const size = shownSize(definition);
   const count = largestTiling(area, definition);
   return (
@@ -86,7 +91,9 @@ function LibraryItem({ definition, area }: { definition: MerchandiseDefinition; 
           className="h-40 w-full"
         />
       </div>
-      <h2 className="mt-3 font-sans text-base">{definition.name}</h2>
+      <h2 className="mt-3 font-sans text-base">
+        {nameFor(strings.names.merchandise, definition.id)}
+      </h2>
       <p className="text-sm text-muted tabular-nums">
         {size.widthMm} × {size.heightMm} mm
       </p>

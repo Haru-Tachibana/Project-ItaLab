@@ -17,7 +17,6 @@ import { generatePatternPositions, type PatternSettings } from "./pattern";
 
 const card: MerchandiseDefinition = {
   id: "card",
-  name: "Card",
   category: "card",
   dimensions: { widthMm: 54, heightMm: 86 },
   geometry: { type: "rectangle" },

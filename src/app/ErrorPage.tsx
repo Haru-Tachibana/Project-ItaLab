@@ -2,9 +2,10 @@ import { useEffect } from "react";
 import { useRouteError } from "react-router";
 import { buttonStyles } from "@/components/common/buttonStyles";
 import { PageHeading } from "@/components/common/PageHeading";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 
 export function ErrorPage() {
+  const strings = useStrings();
   const error = useRouteError();
 
   useEffect(() => {

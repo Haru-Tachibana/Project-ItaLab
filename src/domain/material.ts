@@ -8,7 +8,6 @@ export type MaterialTexture = "none" | "twill" | "mesh";
 
 export interface MaterialDefinition {
   id: string;
-  name: string;
   opacity: number;
   sheen: { angleDegrees: number; stops: readonly SheenStop[] };
   texture: MaterialTexture;

@@ -15,7 +15,6 @@ export const bagRegistry = createRegistry<BagDefinition>("bag", [
     outerSizeVerified: true,
     strapDropMm: 240,
     windowBottomGapMm: 25,
-    description: "两侧丝带交叉系结，适合日常背。",
   }),
   createRibbonBag({
     size: "L",
@@ -23,7 +22,6 @@ export const bagRegistry = createRegistry<BagDefinition>("bag", [
     outerSizeVerified: false,
     strapDropMm: 265,
     windowBottomGapMm: 32,
-    description: "同款丝带设计，痛层更大。",
   }),
   createLargeWindowBag({
     size: "S",
@@ -31,7 +29,6 @@ export const bagRegistry = createRegistry<BagDefinition>("bag", [
     outerSizeVerified: false,
     strapDropMm: 310,
     windowBottomGapMm: 14,
-    description: "两侧挂着缎面大蝴蝶结，包身上宽下窄。",
   }),
   createLargeWindowBag({
     size: "L",
@@ -39,7 +36,6 @@ export const bagRegistry = createRegistry<BagDefinition>("bag", [
     outerSizeVerified: false,
     strapDropMm: 310,
     windowBottomGapMm: 17,
-    description: "同款蝴蝶结设计，痛层更大。",
   }),
 ]);
 

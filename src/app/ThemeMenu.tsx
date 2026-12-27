@@ -2,18 +2,19 @@ import { buttonStyles } from "@/components/common/buttonStyles";
 import { SwatchChoiceGroup } from "@/components/common/SwatchChoiceGroup";
 import { usePopover } from "@/components/common/usePopover";
 import { themeRegistry } from "@/config/themes";
-import { strings } from "@/i18n";
+import { nameFor, useStrings } from "@/i18n";
 import { useThemeStore } from "@/stores/themeStore";
 
 /** One sample for each theme. Choosing one recolours the whole interface at once. */
 export function ThemeChoice() {
+  const strings = useStrings();
   const { theme, pickTheme } = useThemeStore();
   return (
     <SwatchChoiceGroup
       legend={strings.nav.theme}
-      choices={themeRegistry.all.map(({ id, name, colours }) => ({
+      choices={themeRegistry.all.map(({ id, colours }) => ({
         value: id,
-        label: name,
+        label: nameFor(strings.names.themes, id),
         sample: (
           <span
             className="block size-full"
@@ -31,6 +32,7 @@ export function ThemeChoice() {
 
 /** The button in the header that opens the choice of themes. */
 export function ThemeMenu() {
+  const strings = useStrings();
   const { isOpen, setIsOpen, containerRef, panelId } = usePopover<HTMLDivElement>();
   return (
     <div ref={containerRef} className="relative">

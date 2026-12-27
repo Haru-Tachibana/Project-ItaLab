@@ -3,12 +3,13 @@ import { BagStage } from "@/components/bag/BagStage";
 import { buttonStyles } from "@/components/common/buttonStyles";
 import { Bow, Kaomoji } from "@/components/common/Decorations";
 import { ColourPicker } from "@/components/common/ColourPicker";
-import { strings } from "@/i18n";
+import { nameFor, useStrings } from "@/i18n";
 import { useDesignStore } from "@/stores/designStore";
 import { useCurrentSceneModel } from "@/stores/sceneModel";
 
 /** Visitors can recolour the bag straight away. It is their real design, not a sample. */
 export function LandingPage() {
+  const strings = useStrings();
   const model = useCurrentSceneModel();
   const setColour = useDesignStore((state) => state.setColour);
 
@@ -18,7 +19,7 @@ export function LandingPage() {
       <section className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-14">
         <BagStage
           model={model}
-          label={model.bag.name}
+          label={nameFor(strings.names.bags, model.bag.id).name}
           className="h-[52dvh] lg:h-[calc(100dvh-13.75rem)] lg:min-h-120"
         />
         <div>

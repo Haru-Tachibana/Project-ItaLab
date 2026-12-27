@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import type { ColourRole } from "@/domain/bag";
 import type { PointMm } from "@/domain/geometry";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { ArtworkRenderer } from "@/rendering/ArtworkRenderer";
 import { DesignScene } from "@/rendering/DesignScene";
 import { LayoutRenderer } from "@/rendering/LayoutRenderer";
@@ -30,6 +30,7 @@ const HANDLE_MARGIN_PX = 14;
 
 /** The whole bag on a stage that zooms and moves. Everything on it can be picked for editing. */
 export function Workspace(props: WorkspaceProps) {
+  const strings = useStrings();
   const { layout, isEditingContents, className } = props;
   const { onSelectPart, onSelectItem, onSelectArtwork } = props;
   const model = useCurrentSceneModel();

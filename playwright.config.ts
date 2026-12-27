@@ -9,6 +9,8 @@ export default defineConfig({
   forbidOnly: isCheckServer,
   reporter: "list",
   use: {
+    // Most tests read the Chinese interface. Those for other languages choose their own.
+    locale: "zh-CN",
     baseURL: `http://localhost:${PORT}`,
     // GitHub keeps these recordings, so a failure there can be examined.
     trace: isCheckServer ? "retain-on-failure" : "off",

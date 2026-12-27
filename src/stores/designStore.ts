@@ -3,7 +3,6 @@ import { appearanceRegistry } from "@/config/appearances";
 import { bagRegistry, DEFAULT_BAG_ID } from "@/config/bags";
 import { createDesign, type Design } from "@/domain/design";
 import { createHistory, mapHistory, recordEdit, redo, undo, type History } from "@/domain/history";
-import { strings } from "@/i18n";
 import { createAppearanceSlice, type AppearanceSlice } from "./slices/appearanceSlice";
 import { createArrangementSlice, type ArrangementSlice } from "./slices/arrangementSlice";
 import { createArtworkSlice, type ArtworkSlice } from "./slices/artworkSlice";
@@ -39,7 +38,7 @@ export function createDefaultDesign(bagId = DEFAULT_BAG_ID): Design {
   const bag = bagRegistry.get(bagId);
   return createDesign({
     id: crypto.randomUUID(),
-    name: strings.designs.untitled,
+    name: "",
     bagId,
     appearance: appearanceRegistry.get(bag.defaultAppearanceId).appearance,
     now: Date.now(),

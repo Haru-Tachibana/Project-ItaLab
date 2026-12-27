@@ -1,11 +1,10 @@
-import { merchandiseRegistry } from "@/config/merchandise";
 import { containedRect } from "@/domain/artwork";
 import type { ImageSize } from "@/domain/crop";
 import type { SizeMm } from "@/domain/geometry";
 import type { MerchandiseSlot } from "@/domain/layout";
 import type { DisplayPanelDefinition } from "@/domain/panel";
 import { merchandisePath, panelPath, type ShapePath } from "@/domain/shapes";
-import { strings } from "@/i18n";
+import { nameFor, type Strings } from "@/i18n";
 
 /** An outline a picture can be cropped to. */
 export interface CropShape {
@@ -19,14 +18,14 @@ export interface CropShape {
 export type CropShapesFor = (image: ImageSize) => readonly CropShape[];
 
 /** One shape for each different kind of item in the layout. */
-export function itemCropShapes(slots: readonly MerchandiseSlot[]): CropShape[] {
+export function itemCropShapes(slots: readonly MerchandiseSlot[], strings: Strings): CropShape[] {
   const shapes = new Map<string, CropShape>();
   for (const { definitionId, orientation, widthMm, heightMm, geometry } of slots) {
     const id = `${definitionId}-${orientation}`;
     const size = { widthMm, heightMm };
     shapes.set(id, {
       id,
-      label: `${merchandiseRegistry.get(definitionId).name} ${widthMm}×${heightMm}`,
+      label: `${nameFor(strings.names.merchandise, definitionId)} ${widthMm}×${heightMm}`,
       size,
       outline: merchandisePath(geometry, size),
     });
@@ -35,7 +34,11 @@ export function itemCropShapes(slots: readonly MerchandiseSlot[]): CropShape[] {
 }
 
 /** The shape of the window, or the whole picture for showing it uncut. */
-export function artworkCropShapes(panel: DisplayPanelDefinition, image: ImageSize): CropShape[] {
+export function artworkCropShapes(
+  panel: DisplayPanelDefinition,
+  image: ImageSize,
+  strings: Strings,
+): CropShape[] {
   const { widthMm, heightMm } = containedRect(image, panel.size);
   const wholePicture = { widthMm, heightMm };
   return [

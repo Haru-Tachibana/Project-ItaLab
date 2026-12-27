@@ -99,15 +99,16 @@ test("the view zooms, moves and returns to the whole bag", async ({ page }) => {
   await expect(page.getByRole("button", { name: "缩小" })).toBeDisabled();
   await page.getByRole("button", { name: "看痛层" }).click();
   await expect(page.getByRole("button", { name: "看整包" })).toBeVisible();
+  // The canvas is painted a moment after the buttons.
+  await expect.poll(() => pixels(page)).not.toBe(whole);
   const close = await pixels(page);
-  expect(close).not.toBe(whole);
 
   // Dragging moves the view, and does not count as picking a part.
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width / 2 + 40, box.y + box.height / 2 + 80, { steps: 4 });
   await page.mouse.up();
-  expect(await pixels(page)).not.toBe(close);
+  await expect.poll(() => pixels(page)).not.toBe(close);
   await expect(page.getByRole("radio", { name: "痛层里面" })).toBeChecked();
 
   await page.getByRole("button", { name: "看整包" }).click();
