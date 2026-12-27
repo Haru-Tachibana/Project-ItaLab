@@ -4,7 +4,7 @@ import { App, preloadPages } from "@/app/App";
 import { startLanguage } from "@/stores/chooseLanguage";
 import { useProjectStore } from "@/stores/projectStore";
 import "@chinese-fonts/hcqyt/dist/ChillRoundFRegular/result.css";
-import "@fontsource/zcool-kuaile/index.css";
+import "@fontsource/sour-gummy/600.css";
 import "./index.css";
 
 const PRELOAD_DELAY_MS = 2000;

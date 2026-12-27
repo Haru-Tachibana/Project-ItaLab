@@ -3,9 +3,9 @@
 /* The colours below are the default theme. Others replace them while running: config/themes. */
 @theme {
   --font-sans: "寒蝉全圆体", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --font-display: "ZCOOL KuaiLe", var(--font-sans);
-  /* The logo and the maker's name, which are Latin letters in every language. */
-  --font-logo: "ZCOOL KuaiLe", sans-serif;
+  /* Latin letters look the same in every language. The others add a font for their own. */
+  --font-display: "Sour Gummy", var(--font-sans);
+  --font-logo: "Sour Gummy", sans-serif;
 
   --color-canvas: #fff9fa;
   --color-stage: #ffeaf0;

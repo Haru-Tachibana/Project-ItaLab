@@ -21,9 +21,9 @@
   },
   "dependencies": {
     "@chinese-fonts/hcqyt": "^2.0.0",
-    "@fontsource/mochiy-pop-one": "^6.0.0",
+    "@chinese-fonts/xiaolai": "^3.0.0",
+    "@fontsource/kiwi-maru": "^6.0.0",
     "@fontsource/sour-gummy": "^6.0.0",
-    "@fontsource/zcool-kuaile": "^5.3.1",
     "@fontsource/zen-maru-gothic": "^6.0.0",
     "dexie": "^4.4.7",
     "fflate": "^0.8.4",

@@ -8,7 +8,7 @@ export interface Language {
   /** Fetches the texts, and fonts if the shared ones lack the characters. */
   load: () => Promise<Strings>;
   /** Only for languages that need fonts of their own. Those left out are the shared ones. */
-  fonts?: { body?: string; display?: string; logo?: string };
+  fonts?: { body?: string; display?: string };
 }
 
 /**
@@ -19,20 +19,16 @@ export const LANGUAGES = [
   {
     id: "zh-CN",
     name: "简体中文",
-    load: async () => (await import("./zh-CN")).strings,
+    load: async () => {
+      const [{ strings }] = await Promise.all([import("./zh-CN"), import("./zh-CN/fonts")]);
+      return strings;
+    },
+    fonts: { display: '"Sour Gummy", "Xiaolai SC", var(--font-sans)' },
   },
   {
     id: "en-GB",
     name: "English",
-    load: async () => {
-      const [{ strings }] = await Promise.all([import("./en-GB"), import("./en-GB/fonts")]);
-      return strings;
-    },
-    // The letters of the shared display font are angular. Designs may still have Chinese names.
-    fonts: {
-      display: '"Sour Gummy", "ZCOOL KuaiLe", var(--font-sans)',
-      logo: '"Sour Gummy", sans-serif',
-    },
+    load: async () => (await import("./en-GB")).strings,
   },
   {
     id: "ja",
@@ -43,7 +39,7 @@ export const LANGUAGES = [
     },
     fonts: {
       body: '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif',
-      display: '"Mochiy Pop One", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif',
+      display: '"Sour Gummy", "Kiwi Maru", "Hiragino Maru Gothic ProN", sans-serif',
     },
   },
 ] as const satisfies readonly Language[];

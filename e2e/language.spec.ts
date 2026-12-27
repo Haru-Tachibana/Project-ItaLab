@@ -13,13 +13,6 @@ test("a design keeps going when the language changes, and the choice is remember
   const navy = page.getByRole("button", { name: "Navy #2E3F63" });
   await expect(navy).toHaveAttribute("aria-pressed", "true");
 
-  const fontOf = (name: string) =>
-    page
-      .getByText(name, { exact: true })
-      .evaluate((element) => getComputedStyle(element).fontFamily);
-  expect(await fontOf("Italab")).toContain("Sour Gummy");
-  expect(await fontOf("Style your bag")).toContain("Sour Gummy");
-
   await page.getByText("日本語", { exact: true }).filter({ visible: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await page.reload();
@@ -50,6 +43,30 @@ for (const [locale, expected] of [
     test(`starts in ${expected}`, async ({ page }) => {
       await page.goto("/");
       await expect(page.locator("html")).toHaveAttribute("lang", expected);
+    });
+  });
+}
+
+for (const [locale, title, font] of [
+  ["zh-CN", "选择包型", "Xiaolai SC"],
+  ["en-GB", "Choose a bag", "Sour Gummy"],
+  ["ja", "バッグを選ぶ", "Kiwi Maru"],
+] as const) {
+  test.describe(`headings in ${locale}`, () => {
+    test.use({ locale });
+
+    test(`load ${font}`, async ({ page }) => {
+      await page.goto("/design");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+      const isLoaded = () =>
+        page.evaluate(
+          (family) =>
+            [...document.fonts].some(
+              (face) => face.family.replaceAll('"', "") === family && face.status === "loaded",
+            ),
+          font,
+        );
+      await expect.poll(isLoaded).toBe(true);
     });
   });
 }

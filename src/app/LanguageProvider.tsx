@@ -12,7 +12,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     for (const [property, font] of [
       ["--font-sans", fonts?.body],
       ["--font-display", fonts?.display],
-      ["--font-logo", fonts?.logo],
     ] as const) {
       if (font) {
         documentElement.style.setProperty(property, font);
