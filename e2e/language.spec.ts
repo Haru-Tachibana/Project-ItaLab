@@ -46,3 +46,27 @@ for (const [locale, expected] of [
     });
   });
 }
+
+for (const [locale, title, font] of [
+  ["zh-CN", "选择包型", "Xiaolai SC"],
+  ["en-GB", "Choose a bag", "Sour Gummy"],
+  ["ja", "バッグを選ぶ", "Kiwi Maru"],
+] as const) {
+  test.describe(`headings in ${locale}`, () => {
+    test.use({ locale });
+
+    test(`load ${font}`, async ({ page }) => {
+      await page.goto("/design");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+      const isLoaded = () =>
+        page.evaluate(
+          (family) =>
+            [...document.fonts].some(
+              (face) => face.family.replaceAll('"', "") === family && face.status === "loaded",
+            ),
+          font,
+        );
+      await expect.poll(isLoaded).toBe(true);
+    });
+  });
+}
