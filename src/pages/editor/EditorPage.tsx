@@ -89,6 +89,7 @@ function ContentsControls({ layout }: { layout: CurrentLayout }) {
     case "predefined":
       return (
         <>
+          {layout.template && <PredefinedControls layout={layout} />}
           <div className="space-y-3">
             <p className="text-sm text-muted">
               {layout.template
@@ -99,7 +100,6 @@ function ContentsControls({ layout }: { layout: CurrentLayout }) {
               {layout.template ? strings.editor.changeLayout : strings.merchandise.chooseLayout}
             </Link>
           </div>
-          {layout.template && <PredefinedControls layout={layout} />}
         </>
       );
   }

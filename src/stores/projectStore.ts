@@ -242,3 +242,8 @@ export const useProjectStore = create<ProjectStore>()((set, get) => {
       }),
   };
 });
+
+/** Whether the draft holds work that the user has not added to the library. */
+export function isDraftWaiting({ hasStarted, isInLibrary }: ProjectStore): boolean {
+  return hasStarted && !isInLibrary;
+}

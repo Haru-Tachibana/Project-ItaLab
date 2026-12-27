@@ -24,13 +24,10 @@ export function AppearanceControls() {
 
 export function MaterialControls() {
   const strings = useStrings();
-  const { appearance, material } = useCurrentSceneModel();
+  const { appearance } = useCurrentSceneModel();
   const setMaterial = useDesignStore((state) => state.setMaterial);
   return (
-    <ControlSection
-      title={strings.configure.material}
-      detail={nameFor(strings.names.materials, material.id)}
-    >
+    <ControlSection title={strings.configure.material}>
       <SwatchChoiceGroup
         legend={strings.configure.material}
         choices={materialRegistry.all.map((option) => ({

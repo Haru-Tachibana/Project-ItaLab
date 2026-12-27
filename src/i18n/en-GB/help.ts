@@ -1,7 +1,6 @@
 import type { Strings } from "../types";
 
 export const helpText: Strings["help"] = {
-  intro: "Click a question to see the answer.",
   sections: [
     {
       title: "Getting started",

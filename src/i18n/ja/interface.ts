@@ -46,9 +46,9 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     outerSize: "本体",
     panelSize: "窓",
     usableSize: "使える範囲",
-    estimatedNote: "「約」のついた本体サイズは写真からの推定です。実物でご確認ください。",
+    estimatedNote:
+      "「約」のついた本体サイズは写真から見積もったものです。買う前にお店に確認すると安心です。",
     select: "選ぶ",
-    selected: "選択中",
   },
   configure: {
     title: "見た目を決める",
@@ -78,7 +78,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
   patternTypes: { solid: "無地", dots: "ドット", hearts: "ハート" },
   designs: {
     untitled: "名前のない痛バ",
-    intro: "保存した痛バはここに並びます。いつでも続きから作れます。",
     empty: "まだ何もありません。さっそく作ってみよう！",
     emptyKaomoji: "(・ω・)ノ",
     startNew: "新しく作る",
@@ -101,7 +100,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
   saving: {
     label: "保存の状態",
     states: {
-      unsaved: "未保存の変更あり",
       saving: "保存中",
       savedDraft: "下書き保存済み",
       savedDesign: "保存済み",
@@ -124,6 +122,8 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     nameTitle: "名前をつけよう",
     nameLabel: "名前",
     nameConfirm: "保存",
+    renameTitle: "名前を変える",
+    renameConfirm: "変更",
     removeTitle: (name) => `「${name}」を削除しますか？`,
     removeBody: "削除すると元に戻せません。",
     removeConfirm: "削除",
@@ -169,7 +169,7 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     itemSeparator: "、",
     resultCount: (count) => `${count}種類の配置`,
     selected: (name) => `選択中：${name}`,
-    noResults: "条件に合う配置がありません。",
+    noResults: "合う配置がありません。条件を変えてみてください。",
     clearFilters: "絞り込みを解除",
   },
   merchandise: {
@@ -219,7 +219,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     title: "仕上がりを見る",
     canvas: "完成イメージ。2本指またはCtrlかCommandを押しながらのスクロールで拡大縮小できます",
     backdrop: "背景",
-    edit: "編集に戻る",
   },
   exporting: {
     title: "持って帰ろう",
@@ -259,7 +258,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     },
   },
   artwork: {
-    intro: "窓いっぱいに飾る画像を1枚選んでください。",
     canvas: "一枚絵のプレビュー",
     empty: "画像をアップロードするとここに表示されます",
     remove: "画像を外す",
@@ -317,8 +315,7 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     zoom: "拡大",
     rotation: "回転",
     quarterTurn: "90°回す",
-    cancel: "キャンセル",
-    cancelHint: "切り抜く前の状態に戻す",
+    startOver: "やり直す",
     confirm: "決定",
     saving: "保存中",
     skip: "この画像を追加しない",
@@ -331,8 +328,7 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     tooLarge: "入りません",
   },
   settings: {
-    intro: "このブラウザに保存したデータを管理します。",
-    storageTitle: "保存場所",
+    storageTitle: "デザインの保存場所",
     storageBody:
       "デザインと画像はこのブラウザの中だけに保存されます。アップロードも、ほかの端末との同期もしません。閲覧データを消去すると一緒に消えます。",
     used: (megabytes) => `現在、約${megabytes} MB使っています。`,
@@ -340,10 +336,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     notPersistent: "容量が足りなくなると、ブラウザが自動で消すことがあります。",
     declined: "ブラウザに許可されませんでした。大切なデザインはバックアップしてください。",
     requestPersistence: "消さないようブラウザに頼む",
-    moveTitle: "引っ越しとバックアップ",
-    moveBody:
-      "デザインはそれぞれバックアップファイルに保存でき、別のパソコンやブラウザで開けます。",
-    toDesigns: "マイデザインへ",
     removeTitle: "すべて削除",
     removeBody:
       "このブラウザにあるデザイン、下書き、画像をすべて消します。共用のパソコンを使ったあとにどうぞ。",
@@ -353,9 +345,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     confirmBody:
       "デザイン、下書き、画像がすべて消え、元に戻せません。残したいものは先にバックアップしてください。",
     confirm: "すべて削除",
-    aboutTitle: "Italabについて",
-    aboutBody: "無料のオープンソースです。",
-    sourceCode: "GitHubでソースコードを見る",
   },
   notFound: {
     title: "ページが見つかりません",

@@ -71,6 +71,7 @@ export function DesignActions({ design }: { design: Design }) {
       {dialog}
       {openDialog === "rename" && (
         <NameDialog
+          isRenaming
           currentName={design.name}
           onClose={closeDialog}
           onConfirm={(name) => {

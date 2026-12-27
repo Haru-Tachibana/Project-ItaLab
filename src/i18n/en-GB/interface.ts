@@ -51,9 +51,8 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     panelSize: "Window",
     usableSize: "Usable area",
     estimatedNote:
-      "Bag sizes marked “approx.” are estimated from photos. Please check the real thing.",
+      "Bag sizes marked “approx.” are our best guess from photos. Check with the shop before you buy.",
     select: "Choose",
-    selected: "Selected",
   },
   configure: {
     title: "Style your bag",
@@ -83,7 +82,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
   patternTypes: { solid: "Plain", dots: "Polka dots", hearts: "Hearts" },
   designs: {
     untitled: "Untitled ita bag",
-    intro: "All the bags you have saved. Pick up where you left off whenever you like.",
     empty: "Nothing here yet. Go and make your first one!",
     emptyKaomoji: "(・ω・)ノ",
     startNew: "Start a new bag",
@@ -113,7 +111,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
   saving: {
     label: "Save status",
     states: {
-      unsaved: "Unsaved changes",
       saving: "Saving",
       savedDraft: "Draft saved",
       savedDesign: "Saved",
@@ -137,6 +134,8 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     nameTitle: "Give it a name",
     nameLabel: "Name",
     nameConfirm: "Save",
+    renameTitle: "Change the name",
+    renameConfirm: "Done",
     removeTitle: (name) => `Delete “${name}”?`,
     removeBody: "You will not be able to get it back.",
     removeConfirm: "Delete",
@@ -182,7 +181,7 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     itemSeparator: ", ",
     resultCount: (count) => counted(count, "layout", "layouts"),
     selected: (name) => `Selected: ${name}`,
-    noResults: "No layouts match these filters.",
+    noResults: "No layouts like that. Try other filters.",
     clearFilters: "Clear filters",
   },
   merchandise: {
@@ -232,7 +231,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     title: "Take a look",
     canvas: "Finished bag. Zoom with two fingers, or scroll while holding Ctrl or Command",
     backdrop: "Background",
-    edit: "Keep editing",
   },
   exporting: {
     title: "Take it with you",
@@ -257,7 +255,7 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
       "Puts your design and its original pictures into one file. Open it from My designs on another computer or browser and carry on.",
     save: "Save backup",
     open: "Open backup",
-    working: "Working",
+    working: "One moment",
     saved: "Backup saved. Keep it somewhere you will find it again.",
     savedIncomplete: (count) =>
       `Backup saved, but ${counted(count, "picture was", "pictures were")} missing and could not be included.`,
@@ -273,7 +271,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     },
   },
   artwork: {
-    intro: "Choose one big picture to fill the whole window.",
     canvas: "Preview of the picture in the window",
     empty: "Upload a picture to see it here",
     remove: "Remove picture",
@@ -291,7 +288,7 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
   images: {
     title: "Pictures",
     upload: "Upload",
-    importing: "Working",
+    importing: "One moment",
     dropSeveral: "Choose several at once, or drag them in.",
     dropOne: "You can also drag a picture in.",
     formats: (megabytes) => `JPG, PNG or WebP, up to ${megabytes} MB each.`,
@@ -299,7 +296,7 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     remove: (fileName) => `Remove ${fileName} from this design`,
     removeShort: "Remove picture",
     failures: {
-      "unsupported-type": "This type of file is not supported. Please use JPG, PNG or WebP.",
+      "unsupported-type": "This type of file does not work here. Try a JPG, PNG or WebP.",
       "too-large": "This file is too big. Please make it smaller and try again.",
       "cannot-decode": "This picture could not be opened. The file may be damaged.",
       "cannot-store": "This picture could not be saved. Free up some space and try again.",
@@ -331,8 +328,7 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     zoom: "Zoom",
     rotation: "Rotate",
     quarterTurn: "Turn 90°",
-    cancel: "Cancel",
-    cancelHint: "Go back to the picture before cropping",
+    startOver: "Start over",
     confirm: "Done",
     saving: "Saving",
     skip: "Do not add this picture",
@@ -345,8 +341,7 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     tooLarge: "Does not fit",
   },
   settings: {
-    intro: "Look after everything stored in this browser.",
-    storageTitle: "Where things are kept",
+    storageTitle: "Where your designs live",
     storageBody:
       "Your designs and pictures stay in this browser. They are never uploaded and do not sync to other devices. Clearing your browser data deletes them too.",
     used: (megabytes) => `Using about ${megabytes} MB at the moment.`,
@@ -354,10 +349,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     notPersistent: "Your browser may clear them when space runs low.",
     declined: "Your browser said no this time. Keep a backup of any design you care about.",
     requestPersistence: "Ask the browser to keep them",
-    moveTitle: "Backups and moving",
-    moveBody:
-      "Every design can be saved as a backup file and opened on another computer or browser.",
-    toDesigns: "Go to my designs",
     removeTitle: "Delete everything",
     removeBody:
       "Deletes every design, draft and picture in this browser. Handy before you leave a shared computer.",
@@ -367,9 +358,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     confirmBody:
       "All designs, drafts and pictures will be gone for good. Save a backup of anything you want to keep.",
     confirm: "Delete everything",
-    aboutTitle: "About Italab",
-    aboutBody: "Free and open source.",
-    sourceCode: "View the source code on GitHub",
   },
   notFound: {
     title: "Page not found",

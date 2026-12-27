@@ -78,7 +78,8 @@ function ImageThumbnail({ assetId, order, isSelected, onChoose }: ImageThumbnail
   const asset = useAssetStore((state) => state.assets[assetId]);
   const removeAsset = useDesignStore((state) => state.removeAsset);
   if (!asset) {
-    return null;
+    // Holds the place while the picture loads, so that nothing below it moves.
+    return <div className="aspect-square rounded-2xl bg-stage" />;
   }
   const { fileName } = asset.metadata;
   return (

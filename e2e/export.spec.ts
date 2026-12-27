@@ -38,6 +38,8 @@ async function inspect(page: Page, file: Download, type: string) {
         ...(context?.getImageData(canvas.width * x, canvas.height * y, 1, 1).data ?? []),
       ];
       return {
+        width: canvas.width,
+        height: canvas.height,
         longestSide: Math.max(canvas.width, canvas.height),
         corner: pixel(0.01, 0.01),
         left: pixel(0.35, 0.75),
@@ -120,9 +122,24 @@ test("a backup opens in another browser with its pictures", async ({ page, brows
   });
   await expect(other.getByText("“未命名痛包”已经收进我的设计。")).toBeVisible();
   await other.getByRole("button", { name: "接着做 未命名痛包" }).click();
-  await expect(other.getByRole("heading", { name: "定制外观" })).toBeVisible();
+  await expect(other.getByRole("heading", { name: "打扮包包" })).toBeVisible();
   await other.goto("/design/export");
   const picture = await download(other, "保存图片");
   expectArtwork(await inspect(other, picture, "image/png"));
   await context.close();
+});
+
+test("the export page fits a tall phone", async ({ page }) => {
+  // The picture takes its width from the height of the screen, so a short one would hide a fault.
+  await page.setViewportSize({ width: 375, height: 1100 });
+  await page.goto("/design/export");
+  const canvas = page.getByRole("img", { name: "图片预览" }).locator("canvas");
+  await expect(canvas).toBeVisible();
+  const box = await canvas.boundingBox();
+  const file = await inspect(page, await download(page, "保存图片"), "image/png");
+  expect((box?.width ?? 0) / (box?.height ?? 1)).toBeCloseTo(file.width / file.height, 1);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
 });

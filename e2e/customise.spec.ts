@@ -32,7 +32,10 @@ test("a visitor chooses a bag and customises it", async ({ page }) => {
   await expect.poll(() => previewPixels(page)).toBe(original);
 
   await page.getByRole("link", { name: "上一步" }).click();
-  await expect(page.getByText("当前选择")).toBeVisible();
+  await expect(page.getByRole("button", { name: "选择 丝带痛 L" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
   expect(errors).toEqual([]);
 });
 

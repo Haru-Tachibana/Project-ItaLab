@@ -7,8 +7,12 @@ import { NameDialog } from "./NameDialog";
 
 function describeState(saveState: SaveState, isInLibrary: boolean, strings: Strings): string {
   const { states } = strings.saving;
+  if (saveState === "failed") {
+    return states.failed;
+  }
+  // Changes are stored within a second, so waiting for that already counts as saving.
   if (saveState !== "saved") {
-    return states[saveState];
+    return states.saving;
   }
   return isInLibrary ? states.savedDesign : states.savedDraft;
 }
@@ -28,7 +32,7 @@ export function SaveBar() {
       <p
         role="status"
         aria-label={strings.saving.label}
-        className="mr-auto whitespace-nowrap text-muted xl:mr-0"
+        className={`mr-auto whitespace-nowrap xl:order-1 xl:mr-0 ${saveState === "failed" ? "text-berry" : "text-muted"}`}
       >
         {showsState && describeState(saveState, isInLibrary, strings)}
       </p>
@@ -38,7 +42,7 @@ export function SaveBar() {
         </button>
       )}
       {wasDraftUnreadable && !hasStarted && (
-        <p role="status" className="order-last w-full py-1 text-muted xl:order-none xl:w-56">
+        <p role="status" className="order-last w-full py-1 text-muted xl:w-56">
           {strings.saving.unreadableDraft}
         </p>
       )}

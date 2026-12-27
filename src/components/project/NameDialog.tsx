@@ -8,11 +8,17 @@ const MAXIMUM_NAME_LENGTH = 40;
 interface NameDialogProps {
   /** Empty for a design without a name. Keeping the suggested label leaves it that way. */
   currentName: string;
+  isRenaming?: boolean;
   onConfirm: (name: string) => void;
   onClose: () => void;
 }
 
-export function NameDialog({ currentName, onConfirm, onClose }: NameDialogProps) {
+export function NameDialog({
+  currentName,
+  isRenaming = false,
+  onConfirm,
+  onClose,
+}: NameDialogProps) {
   const strings = useStrings();
   const inputId = useId();
   const [name, setName] = useState(currentName || strings.designs.untitled);
@@ -26,7 +32,11 @@ export function NameDialog({ currentName, onConfirm, onClose }: NameDialogProps)
   };
 
   return (
-    <Modal title={strings.dialogs.nameTitle} closeLabel={strings.dialogs.close} onClose={onClose}>
+    <Modal
+      title={isRenaming ? strings.dialogs.renameTitle : strings.dialogs.nameTitle}
+      closeLabel={strings.dialogs.close}
+      onClose={onClose}
+    >
       <form onSubmit={submit}>
         <label htmlFor={inputId} className="sr-only">
           {strings.dialogs.nameLabel}
@@ -46,7 +56,7 @@ export function NameDialog({ currentName, onConfirm, onClose }: NameDialogProps)
             {strings.dialogs.cancel}
           </button>
           <button type="submit" className={buttonStyles.primary} disabled={!trimmed}>
-            {strings.dialogs.nameConfirm}
+            {isRenaming ? strings.dialogs.renameConfirm : strings.dialogs.nameConfirm}
           </button>
         </div>
       </form>

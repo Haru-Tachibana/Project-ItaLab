@@ -52,7 +52,7 @@ test("a visitor picks a layout, crops pictures and places them", async ({ page }
   await dialog.getByLabel("缩放").fill("3");
   await dialog.getByLabel("旋转").fill("37");
   expect(await cropPicture(page)).not.toBe(original);
-  await dialog.getByRole("button", { name: "取消" }).click();
+  await dialog.getByRole("button", { name: "重新裁剪" }).click();
   expect(await cropPicture(page)).toBe(original);
   await expect(dialog).toBeVisible();
 

@@ -50,6 +50,11 @@ export function ImageAssignment({ layout }: { layout: CurrentLayout }) {
     }
   };
 
+  // How to place pictures is of no interest before there are any.
+  if (designAssetIds.length === 0) {
+    return <ImageLibrary onChoose={choose} />;
+  }
+
   return (
     <div className="space-y-4">
       <ChoiceGroup

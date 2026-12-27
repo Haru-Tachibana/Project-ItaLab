@@ -60,7 +60,7 @@ test("designs can be renamed, copied, opened and deleted", async ({ page }) => {
   const copy = page.getByRole("article").filter({ hasText: "一号 副本" });
   await copy.getByRole("button", { name: "改名" }).click();
   await page.getByRole("textbox", { name: "名字" }).fill("二号");
-  await page.getByRole("button", { name: "收好", exact: true }).click();
+  await page.getByRole("button", { name: "改好了" }).click();
   await expect(page.getByRole("heading", { name: "二号" })).toBeVisible();
 
   await page.getByRole("button", { name: "接着做 二号" }).click();
@@ -91,6 +91,7 @@ test("an unsaved draft is offered a place before it is replaced", async ({ page 
   await page.getByRole("button", { name: "#2E3F63" }).click();
   await page.getByRole("link", { name: "我的设计" }).click();
   await expect(page.getByText("手上这只还没收进来")).toBeVisible();
+  await expect(page.getByText("这里还空空的")).toHaveCount(0);
   await page.getByRole("button", { name: "做一只新的" }).click();
   await page.getByRole("button", { name: "收好再换" }).click();
   await expect(page).toHaveURL("/design");

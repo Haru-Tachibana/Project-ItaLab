@@ -1,5 +1,4 @@
 export const helpText = {
-  intro: "点开问题看答案。",
   sections: [
     {
       title: "开始做包",
