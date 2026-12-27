@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { selectDesign, useDesignStore } from "@/stores/designStore";
 import { useProjectStore } from "@/stores/projectStore";
 import { buttonStyles } from "../common/buttonStyles";
@@ -9,6 +9,7 @@ import { NameDialog } from "./NameDialog";
 
 /** Reminds the user of a draft that is not in the library yet. */
 export function DraftNotice({ onAdded }: { onAdded: () => void }) {
+  const strings = useStrings();
   const isWaiting = useProjectStore((state) => state.hasStarted && !state.isInLibrary);
   const addToLibrary = useProjectStore((state) => state.addToLibrary);
   const name = useDesignStore((state) => selectDesign(state).name);

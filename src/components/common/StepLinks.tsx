@@ -1,10 +1,11 @@
 import { Link } from "react-router";
 import { DESIGN_STEPS, type DesignStepId } from "@/config/navigation";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { buttonStyles } from "./buttonStyles";
 
 /** Previous and next links for one step of the design journey. */
 export function StepLinks({ current }: { current: DesignStepId }) {
+  const strings = useStrings();
   const index = DESIGN_STEPS.findIndex((step) => step.id === current);
   const previous = DESIGN_STEPS[index - 1];
   const next = DESIGN_STEPS[index + 1];

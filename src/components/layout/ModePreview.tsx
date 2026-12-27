@@ -1,13 +1,14 @@
 import { useCurrentLayout, usePredefinedLayout } from "@/stores/currentLayout";
 import { useDesignStore } from "@/stores/designStore";
 import { useCurrentSceneModel } from "@/stores/sceneModel";
-import { strings } from "@/i18n";
+import { layoutName, useStrings } from "@/i18n";
 import { buttonStyles } from "../common/buttonStyles";
 import { PanelStage } from "../panel/PanelStage";
 import { CurrentLayoutContents } from "./CurrentLayoutContents";
 
 /** What a mode without templates currently holds, and what to do with it next. */
 export function ModePreview({ mode }: { mode: "custom" | "full-panel" }) {
+  const strings = useStrings();
   const { panel, appearance } = useCurrentSceneModel();
   const { slots } = useCurrentLayout();
   const predefined = usePredefinedLayout();
@@ -26,7 +27,7 @@ export function ModePreview({ mode }: { mode: "custom" | "full-panel" }) {
         {canCopyLayout && predefined.template && (
           <div className="space-y-3">
             <p className="text-sm text-muted">
-              {strings.arrangement.copyLayoutHint(predefined.template.name)}
+              {strings.arrangement.copyLayoutHint(layoutName(predefined.template, strings))}
             </p>
             <button
               type="button"

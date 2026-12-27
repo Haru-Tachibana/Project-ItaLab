@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import type { Design } from "@/domain/design";
-import { strings } from "@/i18n";
+import { designName, useStrings } from "@/i18n";
 import { selectDesign, useDesignStore } from "@/stores/designStore";
 import { useBackupStore } from "@/stores/backupStore";
 import { useLibraryStore } from "@/stores/libraryStore";
@@ -14,6 +14,8 @@ import { useDraftGuard } from "./useDraftGuard";
 
 /** Everything that can be done with one stored design. */
 export function DesignActions({ design }: { design: Design }) {
+  const strings = useStrings();
+  const name = designName(design, strings);
   const navigate = useNavigate();
   const open = useProjectStore((state) => state.open);
   const { rename, duplicate, remove } = useLibraryStore();
@@ -41,7 +43,7 @@ export function DesignActions({ design }: { design: Design }) {
       <button
         type="button"
         className={`${buttonStyles.secondary} mr-auto`}
-        aria-label={strings.designs.editDesign(design.name)}
+        aria-label={strings.designs.editDesign(name)}
         onClick={startEditing}
       >
         {strings.designs.edit}
@@ -79,7 +81,7 @@ export function DesignActions({ design }: { design: Design }) {
       )}
       {openDialog === "remove" && (
         <ConfirmDialog
-          title={strings.dialogs.removeTitle(design.name)}
+          title={strings.dialogs.removeTitle(name)}
           body={strings.dialogs.removeBody}
           confirmLabel={strings.dialogs.removeConfirm}
           onClose={closeDialog}

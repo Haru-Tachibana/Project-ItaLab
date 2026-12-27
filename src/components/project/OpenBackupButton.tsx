@@ -1,9 +1,10 @@
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { useBackupStore } from "@/stores/backupStore";
 import { buttonStyles } from "../common/buttonStyles";
 
 /** Chooses a backup file and adds its design to the library. */
 export function OpenBackupButton() {
+  const strings = useStrings();
   const { isBusy, open } = useBackupStore();
   return (
     <label

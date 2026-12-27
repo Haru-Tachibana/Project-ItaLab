@@ -1,5 +1,5 @@
 import type { LayoutFilters, LayoutSummary } from "@/domain/layoutSummary";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { ChoiceGroup, type Choice } from "../common/ChoiceGroup";
 import { Dropdown } from "../common/Dropdown";
 
@@ -13,11 +13,8 @@ function toChoices<T extends string>(labels: Record<T, string>): Choice<T>[] {
   return (Object.keys(labels) as T[]).map((value) => ({ value, label: labels[value] }));
 }
 
-const SLOT_COUNT_CHOICES = toChoices(strings.layout.slotCounts);
-const STYLE_CHOICES = toChoices(strings.layout.styles);
-const ORIENTATION_CHOICES = toChoices(strings.layout.orientations);
-
 export function LayoutFilterBar({ layouts, filters, onChange }: LayoutFilterBarProps) {
+  const strings = useStrings();
   // Only categories that this bag has layouts for are worth offering.
   const categoryChoices = toChoices(strings.layout.categories).filter(
     ({ value }) => value === "all" || layouts.some((summary) => summary.categories.includes(value)),
@@ -34,19 +31,19 @@ export function LayoutFilterBar({ layouts, filters, onChange }: LayoutFilterBarP
       <div className="flex flex-wrap gap-x-6 gap-y-3">
         <Dropdown
           label={strings.layout.slotCount}
-          choices={SLOT_COUNT_CHOICES}
+          choices={toChoices(strings.layout.slotCounts)}
           value={filters.slotCount}
           onChange={(slotCount) => onChange({ ...filters, slotCount })}
         />
         <Dropdown
           label={strings.layout.style}
-          choices={STYLE_CHOICES}
+          choices={toChoices(strings.layout.styles)}
           value={filters.style}
           onChange={(style) => onChange({ ...filters, style })}
         />
         <Dropdown
           label={strings.layout.orientation}
-          choices={ORIENTATION_CHOICES}
+          choices={toChoices(strings.layout.orientations)}
           value={filters.orientation}
           onChange={(orientation) => onChange({ ...filters, orientation })}
         />

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { create } from "zustand";
 import type { Design } from "@/domain/design";
+import { currentStrings, designName } from "@/i18n";
 import {
   ARCHIVE_EXTENSION,
   ArchiveError,
@@ -59,7 +60,7 @@ async function openBackup(file: File): Promise<BackupOutcome> {
 async function saveBackup(design: Design): Promise<BackupOutcome> {
   try {
     const { file, missingCount } = await writeArchive(design, assetRepository);
-    downloadFile(file, safeFileName(design.name, ARCHIVE_EXTENSION));
+    downloadFile(file, safeFileName(designName(design, currentStrings()), ARCHIVE_EXTENSION));
     return { type: "saved", missingCount };
   } catch (error) {
     console.error("Could not save a backup", error);

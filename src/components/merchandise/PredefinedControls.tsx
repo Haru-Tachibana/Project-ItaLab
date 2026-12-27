@@ -1,4 +1,4 @@
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import type { CurrentLayout } from "@/stores/currentLayout";
 import { ControlSection } from "../common/ControlSection";
 import { CropDialog } from "./CropDialog";
@@ -9,6 +9,7 @@ import { SlotEditor } from "./SlotEditor";
 
 /** Everything for filling the positions of a ready-made layout. */
 export function PredefinedControls({ layout }: { layout: CurrentLayout }) {
+  const strings = useStrings();
   return (
     <>
       <ControlSection title={strings.images.title}>
@@ -20,7 +21,7 @@ export function PredefinedControls({ layout }: { layout: CurrentLayout }) {
       <ControlSection title={strings.slot.title}>
         <SlotEditor layout={layout} />
       </ControlSection>
-      <CropDialog shapesFor={() => itemCropShapes(layout.slots)} />
+      <CropDialog shapesFor={() => itemCropShapes(layout.slots, strings)} />
     </>
   );
 }

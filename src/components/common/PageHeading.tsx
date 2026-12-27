@@ -1,4 +1,4 @@
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { Bow } from "./Decorations";
 
 interface PageHeadingProps {
@@ -7,6 +7,7 @@ interface PageHeadingProps {
 }
 
 export function PageHeading({ title, intro }: PageHeadingProps) {
+  const strings = useStrings();
   return (
     <header>
       <title>{`${title} - ${strings.common.brand}`}</title>

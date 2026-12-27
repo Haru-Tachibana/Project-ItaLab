@@ -7,14 +7,14 @@ import { BackupNotice } from "@/components/project/BackupNotice";
 import { DesignActions } from "@/components/project/DesignActions";
 import { DesignThumbnail } from "@/components/project/DesignThumbnail";
 import { StorageFailureNotice } from "@/components/project/StorageFailureNotice";
-import { bagRegistry } from "@/config/bags";
 import type { Design } from "@/domain/design";
-import { strings } from "@/i18n";
+import { designName, layoutName, nameFor, type Strings, useLanguage, useStrings } from "@/i18n";
 import { formatDate } from "@/i18n/formatDate";
 import { layoutOf } from "@/stores/currentLayout";
 import { useLibrary } from "@/stores/libraryStore";
 
 export function DesignDetailsPage() {
+  const strings = useStrings();
   const { id } = useParams();
   const { designs, failure } = useLibrary();
   if (designs === null) {
@@ -39,7 +39,7 @@ export function DesignDetailsPage() {
         </div>
       }
     >
-      <PageHeading title={design.name} />
+      <PageHeading title={designName(design, strings)} />
       <DesignFacts design={design} />
       <StorageFailureNotice reason={failure} />
       <DesignActions design={design} />
@@ -50,6 +50,7 @@ export function DesignDetailsPage() {
 }
 
 function BackLink() {
+  const strings = useStrings();
   return (
     <Link to="/designs" className={buttonStyles.text}>
       {strings.designs.back}
@@ -57,21 +58,25 @@ function BackLink() {
   );
 }
 
-function layoutName(design: Design): string {
+function describeLayout(design: Design, strings: Strings): string {
   const { mode, template } = layoutOf(design);
   return mode === "predefined"
-    ? (template?.name ?? strings.designs.noLayout)
+    ? template
+      ? layoutName(template, strings)
+      : strings.designs.noLayout
     : strings.layout.modes[mode];
 }
 
 function DesignFacts({ design }: { design: Design }) {
+  const strings = useStrings();
+  const language = useLanguage();
   const { fields, pictureCount } = strings.designs;
   const facts = [
-    [fields.bag, bagRegistry.get(design.bagId).name],
-    [fields.layout, layoutName(design)],
+    [fields.bag, nameFor(strings.names.bags, design.bagId).name],
+    [fields.layout, describeLayout(design, strings)],
     [fields.pictures, pictureCount(design.assetIds.length)],
-    [fields.created, formatDate(design.createdAt)],
-    [fields.updated, formatDate(design.updatedAt)],
+    [fields.created, formatDate(design.createdAt, language.id)],
+    [fields.updated, formatDate(design.updatedAt, language.id)],
   ];
   return (
     <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 text-sm">

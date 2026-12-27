@@ -4,7 +4,7 @@ import { WorkArea } from "@/components/common/WorkArea";
 import { ArtworkControls } from "@/components/merchandise/ArtworkControls";
 import { CurrentLayoutContents } from "@/components/layout/CurrentLayoutContents";
 import { PanelStage } from "@/components/panel/PanelStage";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import type { CurrentLayout } from "@/stores/currentLayout";
 import { useDesignStore } from "@/stores/designStore";
 import { useCurrentSceneModel } from "@/stores/sceneModel";
@@ -12,6 +12,7 @@ import { CanvasToolbar } from "./CanvasToolbar";
 
 /** Shows one picture across the whole display window. */
 export function ArtworkEditor({ layout }: { layout: CurrentLayout }) {
+  const strings = useStrings();
   const { artwork } = layout;
   const { panel, appearance } = useCurrentSceneModel();
   const removeArtwork = useDesignStore((state) => state.removeArtwork);

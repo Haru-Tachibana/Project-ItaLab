@@ -13,7 +13,7 @@ import { BackupNotice } from "@/components/project/BackupNotice";
 import { backdropRegistry, PLAIN_BACKDROP_ID } from "@/config/backdrops";
 import { PICTURE_FORMATS, type PictureFormat } from "@/config/pictureExport";
 import type { Backdrop } from "@/domain/backdrop";
-import { strings } from "@/i18n";
+import { designName, useStrings } from "@/i18n";
 import { pictureArea } from "@/rendering/pictureFrame";
 import { useAssetImages } from "@/stores/assetStore";
 import { useBackupStore } from "@/stores/backupStore";
@@ -23,7 +23,8 @@ import { useEditorStore } from "@/stores/editorStore";
 import { useCurrentSceneModel } from "@/stores/sceneModel";
 
 export function ExportPage() {
-  const name = useDesignStore((state) => selectDesign(state).name);
+  const strings = useStrings();
+  const name = designName(useDesignStore(selectDesign), strings);
   const pickedBackdropId = useEditorStore((state) => state.backdropId);
   const pickBackdrop = useEditorStore((state) => state.pickBackdrop);
   const [format, setFormat] = useState<PictureFormat>("png");
@@ -54,6 +55,7 @@ export function ExportPage() {
 
 /** Shows the picture with the same edges and background as the saved file. */
 function PicturePreview({ backdrop }: { backdrop: Backdrop }) {
+  const strings = useStrings();
   const [containerRef, size] = useElementSize<HTMLDivElement>();
   const model = useCurrentSceneModel();
   const layout = useCurrentLayout();
@@ -90,6 +92,7 @@ function PicturePreview({ backdrop }: { backdrop: Backdrop }) {
 }
 
 function BackupExport() {
+  const strings = useStrings();
   const design = useDesignStore(selectDesign);
   const { isBusy, save } = useBackupStore();
   return (

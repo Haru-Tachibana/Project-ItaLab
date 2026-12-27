@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { strings } from "@/i18n";
+import { type Strings, useStrings } from "@/i18n";
 import { selectDesign, useDesignStore } from "@/stores/designStore";
 import { useProjectStore, type SaveState } from "@/stores/projectStore";
 import { buttonStyles } from "../common/buttonStyles";
 import { NameDialog } from "./NameDialog";
 
-function describeState(saveState: SaveState, isInLibrary: boolean): string {
+function describeState(saveState: SaveState, isInLibrary: boolean, strings: Strings): string {
   const { states } = strings.saving;
   if (saveState !== "saved") {
     return states[saveState];
@@ -15,6 +15,7 @@ function describeState(saveState: SaveState, isInLibrary: boolean): string {
 
 /** Shows whether the current design is stored, and adds it to the library. */
 export function SaveBar() {
+  const strings = useStrings();
   const { hasStarted, isInLibrary, saveState, failure, wasDraftUnreadable } = useProjectStore();
   const saveNow = useProjectStore((state) => state.saveNow);
   const addToLibrary = useProjectStore((state) => state.addToLibrary);
@@ -29,7 +30,7 @@ export function SaveBar() {
         aria-label={strings.saving.label}
         className="mr-auto whitespace-nowrap text-muted xl:mr-0"
       >
-        {showsState && describeState(saveState, isInLibrary)}
+        {showsState && describeState(saveState, isInLibrary, strings)}
       </p>
       {!isInLibrary && (
         <button type="button" className={buttonStyles.compact} onClick={() => setIsNaming(true)}>

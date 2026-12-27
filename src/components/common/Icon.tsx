@@ -15,6 +15,8 @@ const ICON_PATHS = {
   orientation: "M3.5 4 h6 v9 h-6 Z M12 9.5 h4.5 v7 h-9 V15.5",
   toFront: "M4 16.5 H16 M10 13 V3.5 M6 7.5 L10 3.5 L14 7.5",
   toBack: "M4 3.5 H16 M10 7 V16.5 M6 12.5 L10 16.5 L14 12.5",
+  globe:
+    "M10 2.8 a7.2 7.2 0 1 0 0 14.4 a7.2 7.2 0 1 0 0 -14.4 M2.8 10 H17.2 M10 2.8 C5.8 7 5.8 13 10 17.2 C14.2 13 14.2 7 10 2.8",
 } as const;
 
 export type IconName = keyof typeof ICON_PATHS;

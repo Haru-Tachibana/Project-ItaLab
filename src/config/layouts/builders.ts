@@ -1,5 +1,4 @@
 import type { LayoutItem, LayoutTemplate, PositionedLayoutItem } from "@/domain/layout";
-import type { Orientation } from "@/domain/merchandise";
 
 export function portrait(definitionId: string): LayoutItem {
   return { definitionId, orientation: "portrait" };
@@ -17,34 +16,26 @@ export function at(item: LayoutItem, xMm: number, yMm: number): PositionedLayout
   return { ...item, xMm, yMm };
 }
 
-const ORIENTATION_LABEL: Record<Orientation, string> = { portrait: "竖排", landscape: "横排" };
-
 /** Builds the templates for one panel, so entries do not repeat the panel ID. */
 export function layoutsFor(panelId: string) {
-  const template = (
-    key: string,
-    name: string,
-    arrangement: LayoutTemplate["arrangement"],
-  ): LayoutTemplate => ({ id: `${panelId}/${key}`, name, panelId, arrangement, isCustom: false });
+  const template = (key: string, arrangement: LayoutTemplate["arrangement"]): LayoutTemplate => ({
+    id: `${panelId}/${key}`,
+    panelId,
+    arrangement,
+    isCustom: false,
+  });
 
   return {
-    grid: (item: LayoutItem, itemName: string, columns: number, rows: number) =>
-      template(
-        `${item.definitionId}-${item.orientation}-${columns}x${rows}`,
-        `${itemName}${ORIENTATION_LABEL[item.orientation]} ${columns}×${rows}`,
-        { type: "grid", item, columns, rows },
-      ),
-    badgeGrid: (item: LayoutItem, itemName: string, columns: number, rows: number) =>
-      template(
-        `${item.definitionId}-${item.orientation}-${columns}x${rows}`,
-        `${itemName} ${columns}×${rows}`,
-        { type: "grid", item, columns, rows },
-      ),
-    rows: (key: string, name: string, groups: LayoutItem[][]) =>
-      template(key, name, { type: "rows", groups }),
-    columns: (key: string, name: string, groups: LayoutItem[][]) =>
-      template(key, name, { type: "columns", groups }),
-    explicit: (key: string, name: string, items: PositionedLayoutItem[]) =>
-      template(key, name, { type: "explicit", items }),
+    grid: (item: LayoutItem, columns: number, rows: number) =>
+      template(`${item.definitionId}-${item.orientation}-${columns}x${rows}`, {
+        type: "grid",
+        item,
+        columns,
+        rows,
+      }),
+    rows: (key: string, groups: LayoutItem[][]) => template(key, { type: "rows", groups }),
+    columns: (key: string, groups: LayoutItem[][]) => template(key, { type: "columns", groups }),
+    explicit: (key: string, items: PositionedLayoutItem[]) =>
+      template(key, { type: "explicit", items }),
   };
 }

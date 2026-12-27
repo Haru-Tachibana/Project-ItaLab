@@ -1,5 +1,5 @@
 import type { Backdrop } from "@/domain/backdrop";
-import { strings } from "@/i18n";
+import { nameFor, useStrings } from "@/i18n";
 import { SwatchChoiceGroup } from "../common/SwatchChoiceGroup";
 
 interface BackdropChoiceProps {
@@ -9,12 +9,13 @@ interface BackdropChoiceProps {
 }
 
 export function BackdropChoice({ backdrops, value, onChange }: BackdropChoiceProps) {
+  const strings = useStrings();
   return (
     <SwatchChoiceGroup
       legend={strings.preview.backdrop}
       choices={backdrops.map((backdrop) => ({
         value: backdrop.id,
-        label: backdrop.name,
+        label: nameFor(strings.names.backdrops, backdrop.id),
         sample: <BackdropSample backdrop={backdrop} />,
       }))}
       value={value}

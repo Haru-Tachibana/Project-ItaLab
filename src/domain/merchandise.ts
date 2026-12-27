@@ -19,7 +19,6 @@ export type Orientation = "portrait" | "landscape";
 
 export interface MerchandiseDefinition {
   id: string;
-  name: string;
   category: MerchandiseCategory;
   dimensions: SizeMm;
   geometry: MerchandiseGeometry;

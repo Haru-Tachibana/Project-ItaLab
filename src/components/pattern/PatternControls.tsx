@@ -5,7 +5,7 @@ import {
   type PatternSettings,
   type PatternType,
 } from "@/domain/pattern";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { SampleCanvas } from "@/rendering/SampleCanvas";
 import { selectDesign, useDesignStore } from "@/stores/designStore";
 import { Checkbox } from "../common/Checkbox";
@@ -22,6 +22,7 @@ const SAMPLE_MOTIF: Record<PatternType, Pick<PatternSettings, "sizeMm" | "densit
 };
 
 export function PatternControls() {
+  const strings = useStrings();
   const { pattern, patternTargets, colours } = useDesignStore(
     (state) => selectDesign(state).appearance,
   );

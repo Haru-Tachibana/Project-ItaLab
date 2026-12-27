@@ -1,5 +1,5 @@
 import { newSlotContent, nextEmptySlotId } from "@/domain/assignment";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { useActiveSlot, type CurrentLayout } from "@/stores/currentLayout";
 import { selectDesign, useDesignStore } from "@/stores/designStore";
 import { ASSIGNMENT_MODES, useEditorStore } from "@/stores/editorStore";
@@ -9,6 +9,7 @@ import { ImageLibrary } from "./ImageLibrary";
 
 /** Chooses how pictures are placed, and places them. */
 export function ImageAssignment({ layout }: { layout: CurrentLayout }) {
+  const strings = useStrings();
   const { slots, content } = layout;
   const activeSlot = useActiveSlot(layout);
   const assignAsset = useDesignStore((state) => state.assignAsset);

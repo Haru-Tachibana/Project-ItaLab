@@ -1,7 +1,7 @@
 import { materialRegistry } from "@/config/materials";
 import { isOptionalComponent, type ColourRole } from "@/domain/bag";
 import { colourOf } from "@/domain/design";
-import { strings } from "@/i18n";
+import { nameFor, useStrings } from "@/i18n";
 import { SampleCanvas } from "@/rendering/SampleCanvas";
 import { useDesignStore } from "@/stores/designStore";
 import { useEditorStore } from "@/stores/editorStore";
@@ -23,15 +23,19 @@ export function AppearanceControls() {
 }
 
 export function MaterialControls() {
+  const strings = useStrings();
   const { appearance, material } = useCurrentSceneModel();
   const setMaterial = useDesignStore((state) => state.setMaterial);
   return (
-    <ControlSection title={strings.configure.material} detail={material.name}>
+    <ControlSection
+      title={strings.configure.material}
+      detail={nameFor(strings.names.materials, material.id)}
+    >
       <SwatchChoiceGroup
         legend={strings.configure.material}
         choices={materialRegistry.all.map((option) => ({
           value: option.id,
-          label: option.name,
+          label: nameFor(strings.names.materials, option.id),
           sample: <SampleCanvas colour={appearance.colours.body} material={option} />,
         }))}
         value={appearance.materialId}
@@ -42,6 +46,7 @@ export function MaterialControls() {
 }
 
 export function ColourControls() {
+  const strings = useStrings();
   const { bag, appearance } = useCurrentSceneModel();
   const setColour = useDesignStore((state) => state.setColour);
   const matchBodyColour = useDesignStore((state) => state.matchBodyColour);

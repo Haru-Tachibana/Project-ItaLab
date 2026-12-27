@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { buttonStyles } from "./buttonStyles";
 import { Modal } from "./Modal";
 
@@ -14,6 +14,7 @@ interface ConfirmDialogProps {
 }
 
 export function ConfirmDialog(props: ConfirmDialogProps) {
+  const strings = useStrings();
   const { title, body, confirmLabel, onConfirm, onClose, children } = props;
   return (
     <Modal title={title} closeLabel={strings.dialogs.close} onClose={onClose}>

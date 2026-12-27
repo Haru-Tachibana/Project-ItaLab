@@ -4,12 +4,14 @@ export interface Choice<T extends string> {
   value: T;
   label: string;
   icon?: ReactNode;
+  /** When the label is in another language than the page. */
+  languageTag?: string;
 }
 
 interface ChoiceGroupProps<T extends string> {
   legend: string;
-  /** Pills suit a list of names. Segments suit two or three short, equal choices. */
-  look: "pills" | "segments";
+  /** Pills suit several names, segments two or three short ones, a list a narrow menu. */
+  look: "pills" | "segments" | "list";
   choices: readonly Choice<T>[];
   value: T;
   onChange: (value: T) => void;
@@ -29,6 +31,12 @@ const LOOKS = {
       "hover:text-ink has-checked:bg-accent has-checked:text-ink " +
       "pointer-coarse:h-10",
   },
+  list: {
+    group: "grid gap-1",
+    choice:
+      "flex h-9 items-center rounded-full px-4 text-muted hover:bg-stage hover:text-ink " +
+      "has-checked:bg-accent has-checked:text-ink pointer-coarse:h-11",
+  },
 };
 
 /** One choice out of several, built on native radio buttons for keyboard support. */
@@ -43,6 +51,7 @@ export function ChoiceGroup<T extends string>(props: ChoiceGroupProps<T>) {
         {choices.map((choice) => (
           <label
             key={choice.value}
+            lang={choice.languageTag}
             className={`cursor-pointer text-sm transition-colors has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent ${styles.choice}`}
           >
             <input

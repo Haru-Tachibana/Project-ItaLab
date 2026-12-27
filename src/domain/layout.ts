@@ -33,7 +33,6 @@ export type LayoutArrangement =
 
 export interface LayoutTemplate {
   id: string;
-  name: string;
   panelId: string;
   arrangement: LayoutArrangement;
   isCustom: boolean;

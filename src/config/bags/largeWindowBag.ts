@@ -19,7 +19,6 @@ export interface LargeWindowBagSpec {
   outerSizeVerified: boolean;
   strapDropMm: number;
   windowBottomGapMm: number;
-  description: string;
 }
 
 const FLARE_MM = 26;
@@ -50,8 +49,6 @@ export function createLargeWindowBag(spec: LargeWindowBagSpec): BagDefinition {
     id: `large-window-${spec.size.toLowerCase()}`,
     model: "large-window",
     size: spec.size,
-    name: `大肠痛 ${spec.size}`,
-    description: spec.description,
     outerSize,
     outerSizeVerified: spec.outerSizeVerified,
     panelId: panel.id,

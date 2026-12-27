@@ -3,7 +3,7 @@ import { merchandiseRegistry } from "@/config/merchandise";
 import { panelRegistry } from "@/config/panels";
 import type { BagAppearance } from "@/domain/design";
 import type { LayoutSummary } from "@/domain/layoutSummary";
-import { strings } from "@/i18n";
+import { layoutName, nameFor, type Strings, useStrings } from "@/i18n";
 import { LayoutRenderer } from "@/rendering/LayoutRenderer";
 import { PanelStage } from "../panel/PanelStage";
 
@@ -18,18 +18,19 @@ const NO_CONTENT = {};
 const NO_IMAGES = {};
 
 /** Lists each kind of merchandise in the layout with its physical size. */
-function describeItems({ slots }: LayoutSummary): string {
+function describeItems({ slots }: LayoutSummary, strings: Strings): string {
   const definitionIds = [...new Set(slots.map((slot) => slot.definitionId))];
   return definitionIds
     .map((id) => {
-      const { name, dimensions } = merchandiseRegistry.get(id);
-      return `${name} ${dimensions.widthMm}×${dimensions.heightMm}`;
+      const { dimensions } = merchandiseRegistry.get(id);
+      return `${nameFor(strings.names.merchandise, id)} ${dimensions.widthMm}×${dimensions.heightMm}`;
     })
     .join(strings.layout.itemSeparator);
 }
 
 export const LayoutCard = memo(function LayoutCard(props: LayoutCardProps) {
   const { summary, appearance, isSelected, onSelect } = props;
+  const strings = useStrings();
   const { template, slots } = summary;
   return (
     <button
@@ -43,8 +44,8 @@ export const LayoutCard = memo(function LayoutCard(props: LayoutCardProps) {
           <LayoutRenderer slots={slots} content={NO_CONTENT} images={NO_IMAGES} showEmptySlots />
         </PanelStage>
       </span>
-      <span className="mt-3">{template.name}</span>
-      <span className="mt-0.5 text-sm text-muted">{describeItems(summary)}</span>
+      <span className="mt-3">{layoutName(template, strings)}</span>
+      <span className="mt-0.5 text-sm text-muted">{describeItems(summary, strings)}</span>
       <span className="mt-0.5 text-sm text-muted">
         {strings.layout.slotTotal(slots.length)}
         {summary.compatibility === "fits-with-overlap" && ` · ${strings.layout.overlap}`}

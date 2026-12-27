@@ -12,7 +12,7 @@ import { ArtworkControls } from "@/components/merchandise/ArtworkControls";
 import { PredefinedControls } from "@/components/merchandise/PredefinedControls";
 import { PatternControls } from "@/components/pattern/PatternControls";
 import type { ColourRole } from "@/domain/bag";
-import { strings } from "@/i18n";
+import { layoutName, useStrings } from "@/i18n";
 import { useCurrentLayout, type CurrentLayout } from "@/stores/currentLayout";
 import { useEditorStore } from "@/stores/editorStore";
 import { useCurrentSceneModel } from "@/stores/sceneModel";
@@ -21,6 +21,7 @@ import { useCurrentSceneModel } from "@/stores/sceneModel";
 type EditorFocus = "bag" | "contents";
 
 export function EditorPage() {
+  const strings = useStrings();
   const layout = useCurrentLayout();
   const { bag } = useCurrentSceneModel();
   const pickRole = useEditorStore((state) => state.pickRole);
@@ -79,6 +80,7 @@ export function EditorPage() {
 }
 
 function ContentsControls({ layout }: { layout: CurrentLayout }) {
+  const strings = useStrings();
   switch (layout.mode) {
     case "custom":
       return <ArrangementControls layout={layout} isItemFirst />;
@@ -90,7 +92,7 @@ function ContentsControls({ layout }: { layout: CurrentLayout }) {
           <div className="space-y-3">
             <p className="text-sm text-muted">
               {layout.template
-                ? strings.editor.fixedPositions(layout.template.name)
+                ? strings.editor.fixedPositions(layoutName(layout.template, strings))
                 : strings.merchandise.needsLayout}
             </p>
             <Link to="/design/layout" className={buttonStyles.secondary}>

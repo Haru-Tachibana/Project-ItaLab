@@ -6,7 +6,10 @@ type StoredDesign = Record<string, unknown>;
 export type DesignMigrations = Readonly<Record<number, (design: StoredDesign) => StoredDesign>>;
 
 /** Add an entry here whenever DESIGN_SCHEMA_VERSION increases. Never edit a released one. */
-export const DESIGN_MIGRATIONS: DesignMigrations = { 1: matchUntouchedColours };
+export const DESIGN_MIGRATIONS: DesignMigrations = {
+  1: matchUntouchedColours,
+  2: forgetDefaultName,
+};
 
 function isRecord(value: unknown): value is StoredDesign {
   return typeof value === "object" && value !== null;
@@ -67,4 +70,12 @@ function matchUntouchedColours(design: StoredDesign): StoredDesign {
   }
   const matching = { ribbon: null, bow: null, windowBorder: null, lining: null };
   return { ...design, appearance: { ...appearance, colours: { ...colours, ...matching } } };
+}
+
+/** Version 2 stored this label as the name of every new design. */
+const VERSION_2_DEFAULT_NAME = "未命名痛包";
+
+/** Version 3 leaves designs without a name, so that each language can show its own label. */
+function forgetDefaultName(design: StoredDesign): StoredDesign {
+  return design.name === VERSION_2_DEFAULT_NAME ? { ...design, name: "" } : design;
 }

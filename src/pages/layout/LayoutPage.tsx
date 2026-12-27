@@ -4,11 +4,12 @@ import { StepLinks } from "@/components/common/StepLinks";
 import { LayoutGallery } from "@/components/layout/LayoutGallery";
 import { ModePreview } from "@/components/layout/ModePreview";
 import { LAYOUT_MODES } from "@/domain/design";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { useCurrentLayout } from "@/stores/currentLayout";
 import { useDesignStore } from "@/stores/designStore";
 
 export function LayoutPage() {
+  const strings = useStrings();
   const { mode } = useCurrentLayout();
   const setLayoutMode = useDesignStore((state) => state.setLayoutMode);
   return (

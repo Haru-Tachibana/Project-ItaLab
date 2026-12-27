@@ -5,11 +5,12 @@ import { PageHeading } from "@/components/common/PageHeading";
 import { StepLinks } from "@/components/common/StepLinks";
 import { WorkArea } from "@/components/common/WorkArea";
 import { HistoryButtons } from "@/components/editor/HistoryButtons";
-import { strings } from "@/i18n";
+import { nameFor, useStrings } from "@/i18n";
 import { useDesignStore } from "@/stores/designStore";
 import { useCurrentSceneModel } from "@/stores/sceneModel";
 
 export function ConfigurePage() {
+  const strings = useStrings();
   const model = useCurrentSceneModel();
   const resetAppearance = useDesignStore((state) => state.resetAppearance);
 
@@ -18,7 +19,7 @@ export function ConfigurePage() {
       stage={
         <BagStage
           model={model}
-          label={`${strings.configure.preview}: ${model.bag.name}`}
+          label={`${strings.configure.preview}: ${nameFor(strings.names.bags, model.bag.id).name}`}
           className="h-[40dvh] lg:h-[calc(100dvh-8rem)]"
         >
           <HistoryButtons />
@@ -28,7 +29,10 @@ export function ConfigurePage() {
         </BagStage>
       }
     >
-      <PageHeading title={strings.configure.title} intro={model.bag.name} />
+      <PageHeading
+        title={strings.configure.title}
+        intro={nameFor(strings.names.bags, model.bag.id).name}
+      />
       <AppearanceControls />
       <StepLinks current="configure" />
     </WorkArea>

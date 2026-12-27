@@ -75,8 +75,6 @@ export interface BagDefinition {
   id: string;
   model: string;
   size: "S" | "L";
-  name: string;
-  description: string;
   outerSize: SizeMm;
   /** False when the outer size was estimated from a photograph. */
   outerSizeVerified: boolean;

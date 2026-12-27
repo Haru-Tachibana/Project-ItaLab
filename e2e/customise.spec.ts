@@ -65,18 +65,26 @@ test("ribbons follow the bag, and their bows have no colour of their own", async
   await expect(page.getByRole("textbox", { name: "色值" })).toHaveValue("#8E8B94");
 });
 
-for (const width of [320, 375, 768, 1024]) {
-  test(`every route fits a screen ${width} pixels wide`, async ({ page }) => {
-    const errors = collectErrors(page);
-    await page.setViewportSize({ width, height: 740 });
-    for (const route of ROUTES) {
-      await page.goto(route);
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-      expect(overflow, route).toBeLessThanOrEqual(0);
+const WIDTHS = { "zh-CN": [320, 375, 768, 1024], "en-GB": [320, 768], ja: [320, 768] };
+
+for (const [locale, widths] of Object.entries(WIDTHS)) {
+  test.describe(`in ${locale}`, () => {
+    test.use({ locale });
+
+    for (const width of widths) {
+      test(`every route fits a screen ${width} pixels wide`, async ({ page }) => {
+        const errors = collectErrors(page);
+        await page.setViewportSize({ width, height: 740 });
+        for (const route of ROUTES) {
+          await page.goto(route);
+          await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+          const overflow = await page.evaluate(
+            () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          );
+          expect(overflow, route).toBeLessThanOrEqual(0);
+        }
+        expect(errors).toEqual([]);
+      });
     }
-    expect(errors).toEqual([]);
   });
 }

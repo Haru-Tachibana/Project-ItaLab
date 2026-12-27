@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { selectDesign, useDesignStore } from "@/stores/designStore";
 import { useProjectStore } from "@/stores/projectStore";
 import { buttonStyles } from "../common/buttonStyles";
@@ -10,6 +10,7 @@ import { ConfirmDialog } from "../common/ConfirmDialog";
  * `guard`, which asks first when work would be lost. Render `dialog` anywhere in the component.
  */
 export function useDraftGuard(): { guard: (action: () => void) => void; dialog: ReactNode } {
+  const strings = useStrings();
   const [waiting, setWaiting] = useState<{ action: () => void } | null>(null);
   const addToLibrary = useProjectStore((state) => state.addToLibrary);
 

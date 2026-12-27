@@ -1,5 +1,5 @@
 import { useState, type DragEvent } from "react";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { useAssetStore } from "@/stores/assetStore";
 import { selectDesign, useDesignStore } from "@/stores/designStore";
 import { Icon } from "../common/Icon";
@@ -74,6 +74,7 @@ interface ImageThumbnailProps {
 }
 
 function ImageThumbnail({ assetId, order, isSelected, onChoose }: ImageThumbnailProps) {
+  const strings = useStrings();
   const asset = useAssetStore((state) => state.assets[assetId]);
   const removeAsset = useDesignStore((state) => state.removeAsset);
   if (!asset) {

@@ -26,17 +26,17 @@ describe("registries", () => {
   });
 
   it("offers the four planned bags and four materials", () => {
-    expect(bagRegistry.all.map((bag) => bag.name)).toEqual([
-      "丝带痛 S",
-      "丝带痛 L",
-      "大肠痛 S",
-      "大肠痛 L",
+    expect(bagRegistry.all.map((bag) => bag.id)).toEqual([
+      "ribbon-s",
+      "ribbon-l",
+      "large-window-s",
+      "large-window-l",
     ]);
-    expect(materialRegistry.all.map((material) => material.name)).toEqual([
-      "尼龙",
-      "皮面",
-      "缎面",
-      "透明PVC",
+    expect(materialRegistry.all.map((material) => material.id)).toEqual([
+      "nylon",
+      "leather",
+      "satin",
+      "clear-pvc",
     ]);
   });
 

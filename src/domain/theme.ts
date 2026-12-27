@@ -14,6 +14,5 @@ export interface ThemeColours {
 
 export interface Theme {
   id: string;
-  name: string;
   colours: ThemeColours;
 }

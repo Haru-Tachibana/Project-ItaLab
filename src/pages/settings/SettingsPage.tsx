@@ -6,13 +6,14 @@ import { ControlSection } from "@/components/common/ControlSection";
 import { PageHeading } from "@/components/common/PageHeading";
 import { StorageFailureNotice } from "@/components/project/StorageFailureNotice";
 import { SOURCE_CODE_URL } from "@/config/navigation";
-import { strings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { useLibraryStore } from "@/stores/libraryStore";
 import { useStorageStatus } from "@/stores/storageStatus";
 
 const BYTES_PER_MEGABYTE = 1024 * 1024;
 
 export function SettingsPage() {
+  const strings = useStrings();
   const { status, wasDeclined, refresh, requestPersistence } = useStorageStatus();
   return (
     <div className="max-w-2xl space-y-10">
@@ -66,6 +67,7 @@ export function SettingsPage() {
 }
 
 function RemoveEverything({ onRemoved }: { onRemoved: () => void }) {
+  const strings = useStrings();
   const [isAsking, setIsAsking] = useState(false);
   const [isDone, setIsDone] = useState(false);
   const { failure, removeEverything } = useLibraryStore();

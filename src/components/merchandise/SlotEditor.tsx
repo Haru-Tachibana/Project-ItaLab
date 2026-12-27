@@ -1,5 +1,4 @@
-import { merchandiseRegistry } from "@/config/merchandise";
-import { strings } from "@/i18n";
+import { nameFor, useStrings } from "@/i18n";
 import { useActiveSlot, type CurrentLayout } from "@/stores/currentLayout";
 import { useDesignStore } from "@/stores/designStore";
 import { useEditorStore } from "@/stores/editorStore";
@@ -8,6 +7,7 @@ import { IconButton } from "../common/IconButton";
 
 /** Steps through the slots and empties the current one. */
 export function SlotEditor({ layout }: { layout: CurrentLayout }) {
+  const strings = useStrings();
   const { slots, content } = layout;
   const slot = useActiveSlot(layout);
   const pickSlot = useEditorStore((state) => state.pickSlot);
@@ -29,7 +29,8 @@ export function SlotEditor({ layout }: { layout: CurrentLayout }) {
       <div className="mr-auto" aria-live="polite">
         <p className="tabular-nums">{strings.slot.position(index + 1, slots.length)}</p>
         <p className="mt-0.5 text-muted tabular-nums">
-          {merchandiseRegistry.get(slot.definitionId).name} {slot.widthMm} × {slot.heightMm} mm
+          {nameFor(strings.names.merchandise, slot.definitionId)} {slot.widthMm} × {slot.heightMm}{" "}
+          mm
         </p>
       </div>
       {content[slot.id] && (
