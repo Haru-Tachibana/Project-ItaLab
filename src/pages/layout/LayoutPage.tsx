@@ -14,7 +14,7 @@ export function LayoutPage() {
   const setLayoutMode = useDesignStore((state) => state.setLayoutMode);
   return (
     <div className="space-y-6">
-      <PageHeading title={strings.layout.title} intro={strings.layout.intro} />
+      <PageHeading title={strings.layout.title} />
       <div className="max-w-md">
         <ChoiceGroup
           legend={strings.layout.mode}

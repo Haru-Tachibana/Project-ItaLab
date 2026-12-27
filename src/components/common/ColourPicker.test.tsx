@@ -20,7 +20,7 @@ describe("ColourPicker", () => {
     await userEvent.clear(input);
     await userEvent.type(input, "pink");
     await userEvent.tab();
-    expect(screen.getByRole("alert")).toHaveTextContent("请输入 6 位色值");
+    expect(screen.getByRole("alert")).toHaveTextContent("色值要写满 6 位");
     expect(onChange).not.toHaveBeenCalled();
   });
 

@@ -66,6 +66,17 @@
 
 /* Pictures inside data URLs cannot read theme colours, so theirs are written out. */
 @layer components {
+  /* Takes up its room at once but stays invisible for a moment, so quick loading never flashes. */
+  .appears-late {
+    animation: appear 0.2s 0.2s backwards;
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
   /* A scalloped lace trim along the top of the page. */
   .lace {
     height: 16px;

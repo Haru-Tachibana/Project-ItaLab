@@ -50,6 +50,12 @@ export function ImageAssignment({ layout }: { layout: CurrentLayout }) {
     }
   };
 
+  // How to place pictures is of no interest before there are any.
+  if (designAssetIds.length === 0) {
+    return <ImageLibrary onChoose={choose} />;
+  }
+
+  const hint = strings.assignment.hints[assignmentMode];
   return (
     <div className="space-y-4">
       <ChoiceGroup
@@ -62,7 +68,7 @@ export function ImageAssignment({ layout }: { layout: CurrentLayout }) {
         value={assignmentMode}
         onChange={setAssignmentMode}
       />
-      <p className="text-sm text-muted">{strings.assignment.hints[assignmentMode]}</p>
+      {hint && <p className="text-sm text-muted">{hint}</p>}
       <ImageLibrary
         orderedAssetIds={assignmentMode === "mixed" ? chosenAssetIds : undefined}
         onChoose={choose}

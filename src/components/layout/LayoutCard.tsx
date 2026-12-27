@@ -17,13 +17,15 @@ interface LayoutCardProps {
 const NO_CONTENT = {};
 const NO_IMAGES = {};
 
-/** Lists each kind of merchandise in the layout with its physical size. */
+/** The size of the merchandise, with its kind only where the name of the layout leaves it open. */
 function describeItems({ slots }: LayoutSummary, strings: Strings): string {
   const definitionIds = [...new Set(slots.map((slot) => slot.definitionId))];
+  const isMixed = definitionIds.length > 1;
   return definitionIds
     .map((id) => {
       const { dimensions } = merchandiseRegistry.get(id);
-      return `${nameFor(strings.names.merchandise, id)} ${dimensions.widthMm}×${dimensions.heightMm}`;
+      const size = `${dimensions.widthMm}×${dimensions.heightMm} mm`;
+      return isMixed ? `${nameFor(strings.names.merchandise, id)} ${size}` : size;
     })
     .join(strings.layout.itemSeparator);
 }
@@ -45,9 +47,8 @@ export const LayoutCard = memo(function LayoutCard(props: LayoutCardProps) {
         </PanelStage>
       </span>
       <span className="mt-3">{layoutName(template, strings)}</span>
-      <span className="mt-0.5 text-sm text-muted">{describeItems(summary, strings)}</span>
       <span className="mt-0.5 text-sm text-muted">
-        {strings.layout.slotTotal(slots.length)}
+        {describeItems(summary, strings)} · {strings.layout.slotTotal(slots.length)}
         {summary.compatibility === "fits-with-overlap" && ` · ${strings.layout.overlap}`}
       </span>
     </button>

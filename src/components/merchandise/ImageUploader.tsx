@@ -1,6 +1,7 @@
 import { useStrings } from "@/i18n";
 import { MAXIMUM_IMAGE_MEGABYTES, SUPPORTED_IMAGE_TYPES } from "@/services/assets/pictureFile";
 import { useAssetStore } from "@/stores/assetStore";
+import { selectDesign, useDesignStore } from "@/stores/designStore";
 import { Icon } from "../common/Icon";
 
 /** A square that sits among the picture thumbnails and opens the file chooser. */
@@ -29,17 +30,20 @@ export function ImageUploadTile({ isSingle }: { isSingle: boolean }) {
   );
 }
 
-/** Says which files work, and explains any that could not be used. */
+/** Says which files work until the first one is in, and explains any that could not be used. */
 export function ImageUploadNotes({ isSingle = false }: { isSingle?: boolean }) {
   const strings = useStrings();
   const failures = useAssetStore((state) => state.failures);
+  const hasPictures = useDesignStore((state) => selectDesign(state).assetIds.length > 0);
   const missingCount = useAssetStore((state) => state.missingCount);
   return (
     <>
-      <p className="text-xs leading-relaxed text-muted">
-        {isSingle ? strings.images.dropOne : strings.images.dropSeveral}
-        {strings.images.formats(MAXIMUM_IMAGE_MEGABYTES)}
-      </p>
+      {!hasPictures && (
+        <p className="text-xs leading-relaxed text-muted">
+          {isSingle ? strings.images.dropOne : strings.images.dropSeveral}
+          {strings.images.formats(MAXIMUM_IMAGE_MEGABYTES)}
+        </p>
+      )}
       {missingCount > 0 && (
         <p role="alert" className="text-sm text-berry">
           {strings.saving.missingPictures(missingCount)}

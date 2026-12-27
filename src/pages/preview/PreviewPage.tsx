@@ -1,5 +1,3 @@
-import { Link } from "react-router";
-import { buttonStyles } from "@/components/common/buttonStyles";
 import { ControlSection } from "@/components/common/ControlSection";
 import { PageHeading } from "@/components/common/PageHeading";
 import { StepLinks } from "@/components/common/StepLinks";
@@ -10,7 +8,7 @@ import { BackdropChoice } from "@/components/export/BackdropChoice";
 import { CurrentLayoutContents } from "@/components/layout/CurrentLayoutContents";
 import { backdropRegistry, DEFAULT_BACKDROP_ID, TRANSPARENT_BACKDROP_ID } from "@/config/backdrops";
 import type { Backdrop } from "@/domain/backdrop";
-import { designName, useStrings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { BackdropRenderer } from "@/rendering/BackdropRenderer";
 import { DesignScene } from "@/rendering/DesignScene";
 import { selectDesign, useDesignStore } from "@/stores/designStore";
@@ -23,8 +21,7 @@ const HEART_TILE_PX = 64;
 
 export function PreviewPage() {
   const strings = useStrings();
-  const design = useDesignStore(selectDesign);
-  const name = designName(design, strings);
+  const name = useDesignStore((state) => selectDesign(state).name);
   const backdropId = useEditorStore((state) => state.backdropId);
   const pickBackdrop = useEditorStore((state) => state.pickBackdrop);
   const backdrop =
@@ -33,13 +30,10 @@ export function PreviewPage() {
 
   return (
     <WorkArea stage={<PreviewStage backdrop={backdrop} />}>
-      <PageHeading title={strings.preview.title} intro={name} />
+      <PageHeading title={strings.preview.title} intro={name || undefined} />
       <ControlSection title={strings.preview.backdrop}>
         <BackdropChoice backdrops={VISIBLE_BACKDROPS} value={backdrop.id} onChange={pickBackdrop} />
       </ControlSection>
-      <Link to="/design/editor" className={buttonStyles.secondary}>
-        {strings.preview.edit}
-      </Link>
       <StepLinks current="preview" />
     </WorkArea>
   );

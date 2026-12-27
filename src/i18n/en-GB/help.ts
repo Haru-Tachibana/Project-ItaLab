@@ -1,7 +1,6 @@
 import type { Strings } from "../types";
 
 export const helpText: Strings["help"] = {
-  intro: "Click a question to see the answer.",
   sections: [
     {
       title: "Getting started",
@@ -29,7 +28,7 @@ export const helpText: Strings["help"] = {
         {
           question: "Is the merch shown at its real size?",
           answer:
-            "Yes. The window and the merch are both measured in millimetres. Products vary slightly between makers, so do measure the real thing before you buy.",
+            "Yes. The window and the merch are both measured in millimetres. Products vary slightly between makers.",
         },
         {
           question: "Why do some bags say “approx.”?",
@@ -37,8 +36,7 @@ export const helpText: Strings["help"] = {
         },
         {
           question: "A layout says “edges overlap”. Will everything fit?",
-          answer:
-            "Yes. The pieces just cover each other’s edges a little, as in many real ita bags.",
+          answer: "Yes. The pieces just cover each other’s edges a little.",
         },
       ],
     },

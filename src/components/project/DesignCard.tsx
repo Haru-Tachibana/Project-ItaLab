@@ -14,17 +14,16 @@ export function DesignCard({ design }: { design: Design }) {
       <Link
         to={`/designs/${design.id}`}
         aria-label={strings.designs.details(name)}
-        className="block rounded-[2rem] transition-transform hover:-translate-y-1 hover:-rotate-1"
+        className="group block rounded-[2rem]"
       >
-        <div className="bag-backdrop stitched rounded-[2rem] p-5">
+        <div className="bag-backdrop stitched rounded-[2rem] p-5 transition-transform group-hover:-translate-y-1 group-hover:-rotate-1">
           <DesignThumbnail design={design} className="h-72" />
         </div>
+        <h2 className="mt-4 truncate text-xl">{name}</h2>
+        <p className="mt-0.5 mb-3 text-sm text-muted">
+          {nameFor(strings.names.bags, design.bagId)} · {formatDate(design.updatedAt, language.id)}
+        </p>
       </Link>
-      <h2 className="mt-4 truncate text-xl">{name}</h2>
-      <p className="mt-0.5 mb-3 text-sm text-muted">
-        {nameFor(strings.names.bags, design.bagId).name} ·{" "}
-        {formatDate(design.updatedAt, language.id)}
-      </p>
       <DesignActions design={design} />
     </article>
   );

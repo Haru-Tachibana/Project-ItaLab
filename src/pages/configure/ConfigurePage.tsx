@@ -19,7 +19,7 @@ export function ConfigurePage() {
       stage={
         <BagStage
           model={model}
-          label={`${strings.configure.preview}: ${nameFor(strings.names.bags, model.bag.id).name}`}
+          label={`${strings.configure.preview}: ${nameFor(strings.names.bags, model.bag.id)}`}
           className="h-[40dvh] lg:h-[calc(100dvh-8rem)]"
         >
           <HistoryButtons />
@@ -31,7 +31,7 @@ export function ConfigurePage() {
     >
       <PageHeading
         title={strings.configure.title}
-        intro={nameFor(strings.names.bags, model.bag.id).name}
+        intro={nameFor(strings.names.bags, model.bag.id)}
       />
       <AppearanceControls />
       <StepLinks current="configure" />

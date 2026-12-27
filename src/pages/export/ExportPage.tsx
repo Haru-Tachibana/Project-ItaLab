@@ -13,7 +13,7 @@ import { BackupNotice } from "@/components/project/BackupNotice";
 import { backdropRegistry, PLAIN_BACKDROP_ID } from "@/config/backdrops";
 import { PICTURE_FORMATS, type PictureFormat } from "@/config/pictureExport";
 import type { Backdrop } from "@/domain/backdrop";
-import { designName, useStrings } from "@/i18n";
+import { useStrings } from "@/i18n";
 import { pictureArea } from "@/rendering/pictureFrame";
 import { useAssetImages } from "@/stores/assetStore";
 import { useBackupStore } from "@/stores/backupStore";
@@ -24,7 +24,7 @@ import { useCurrentSceneModel } from "@/stores/sceneModel";
 
 export function ExportPage() {
   const strings = useStrings();
-  const name = designName(useDesignStore(selectDesign), strings);
+  const name = useDesignStore((state) => selectDesign(state).name);
   const pickedBackdropId = useEditorStore((state) => state.backdropId);
   const pickBackdrop = useEditorStore((state) => state.pickBackdrop);
   const [format, setFormat] = useState<PictureFormat>("png");
@@ -38,7 +38,7 @@ export function ExportPage() {
 
   return (
     <WorkArea stage={<PicturePreview backdrop={backdrop} />}>
-      <PageHeading title={strings.exporting.title} intro={name} />
+      <PageHeading title={strings.exporting.title} intro={name || undefined} />
       <ControlSection title={strings.preview.backdrop}>
         <BackdropChoice backdrops={backdrops} value={backdrop.id} onChange={pickBackdrop} />
       </ControlSection>
@@ -65,11 +65,15 @@ function PicturePreview({ backdrop }: { backdrop: Backdrop }) {
     <div
       role="img"
       aria-label={strings.exporting.preview}
-      className="flex h-[46dvh] justify-center lg:h-[calc(100dvh-8rem)]"
+      className="flex justify-center [--room:46dvh] lg:[--room:calc(100dvh-8rem)]"
     >
       <div
-        className="checkerboard relative h-full max-w-full overflow-hidden rounded-3xl ring-1 ring-line"
-        style={{ aspectRatio: `${widthMm} / ${heightMm}` }}
+        className="checkerboard relative overflow-hidden rounded-3xl ring-1 ring-line"
+        style={{
+          aspectRatio: `${widthMm} / ${heightMm}`,
+          // As large as the room above and the width of the page allow, always in the file's shape.
+          width: `min(100%, var(--room) * ${widthMm / heightMm})`,
+        }}
       >
         <div ref={containerRef} className="absolute inset-0">
           {size && (

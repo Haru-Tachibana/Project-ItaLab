@@ -1,11 +1,9 @@
 import { useState } from "react";
-import { Link } from "react-router";
 import { buttonStyles } from "@/components/common/buttonStyles";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { ControlSection } from "@/components/common/ControlSection";
 import { PageHeading } from "@/components/common/PageHeading";
 import { StorageFailureNotice } from "@/components/project/StorageFailureNotice";
-import { SOURCE_CODE_URL } from "@/config/navigation";
 import { useStrings } from "@/i18n";
 import { useLibraryStore } from "@/stores/libraryStore";
 import { useStorageStatus } from "@/stores/storageStatus";
@@ -14,53 +12,18 @@ const BYTES_PER_MEGABYTE = 1024 * 1024;
 
 export function SettingsPage() {
   const strings = useStrings();
-  const { status, wasDeclined, refresh, requestPersistence } = useStorageStatus();
+  const { refresh, ...storage } = useStorageStatus();
   return (
     <div className="max-w-2xl space-y-10">
-      <PageHeading title={strings.nav.settings} intro={strings.settings.intro} />
+      <PageHeading title={strings.nav.settings} />
       <ControlSection title={strings.settings.storageTitle}>
         <div className="space-y-3 leading-relaxed text-muted">
           <p>{strings.settings.storageBody}</p>
-          {status && status.usedBytes !== null && (
-            <p>{strings.settings.used((status.usedBytes / BYTES_PER_MEGABYTE).toFixed(1))}</p>
-          )}
-          <p role="status">
-            {status?.isPersistent && strings.settings.persistent}
-            {status && !status.isPersistent && wasDeclined && strings.settings.declined}
-            {status && !status.isPersistent && !wasDeclined && strings.settings.notPersistent}
-          </p>
-          {status && !status.isPersistent && (
-            <button
-              type="button"
-              className={`${buttonStyles.secondary} text-ink`}
-              onClick={() => void requestPersistence()}
-            >
-              {strings.settings.requestPersistence}
-            </button>
-          )}
+          <StorageStatus {...storage} />
         </div>
-      </ControlSection>
-      <ControlSection title={strings.settings.moveTitle}>
-        <p className="mb-3 leading-relaxed text-muted">{strings.settings.moveBody}</p>
-        <Link to="/designs" className={buttonStyles.secondary}>
-          {strings.settings.toDesigns}
-        </Link>
       </ControlSection>
       <ControlSection title={strings.settings.removeTitle}>
         <RemoveEverything onRemoved={() => void refresh()} />
-      </ControlSection>
-      <ControlSection title={strings.settings.aboutTitle}>
-        <p className="leading-relaxed text-muted">
-          {strings.settings.aboutBody}{" "}
-          <a
-            href={SOURCE_CODE_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="text-ink underline decoration-accent decoration-2 underline-offset-4"
-          >
-            {strings.settings.sourceCode}
-          </a>
-        </p>
       </ControlSection>
     </div>
   );
@@ -98,6 +61,34 @@ function RemoveEverything({ onRemoved }: { onRemoved: () => void }) {
           onClose={() => setIsAsking(false)}
           onConfirm={() => void remove()}
         />
+      )}
+    </div>
+  );
+}
+
+type StorageStatusProps = Omit<ReturnType<typeof useStorageStatus>, "refresh">;
+
+/** Takes up its room before the browser has answered, so that the button below stays in place. */
+function StorageStatus({ status, wasDeclined, requestPersistence }: StorageStatusProps) {
+  const labels = useStrings().settings;
+  const usedMegabytes = (status?.usedBytes ?? 0) / BYTES_PER_MEGABYTE;
+  const outlook = status?.isPersistent
+    ? labels.persistent
+    : wasDeclined
+      ? labels.declined
+      : labels.notPersistent;
+  return (
+    <div className={`space-y-3 ${status ? "" : "invisible"}`}>
+      {status?.usedBytes !== null && <p>{labels.used(usedMegabytes.toFixed(1))}</p>}
+      <p role="status">{outlook}</p>
+      {!status?.isPersistent && (
+        <button
+          type="button"
+          className={`${buttonStyles.secondary} text-ink`}
+          onClick={() => void requestPersistence()}
+        >
+          {labels.requestPersistence}
+        </button>
       )}
     </div>
   );

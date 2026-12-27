@@ -18,7 +18,7 @@ export function CataloguePage() {
 
   return (
     <div className="space-y-6">
-      <PageHeading title={strings.catalogue.title} intro={strings.catalogue.intro} />
+      <PageHeading title={strings.catalogue.title} />
       <ul className="grid gap-x-5 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
         {bagRegistry.all.map((bag) => (
           <li key={bag.id}>
@@ -30,7 +30,6 @@ export function CataloguePage() {
           </li>
         ))}
       </ul>
-      <p className="text-xs text-muted">{strings.catalogue.estimatedNote}</p>
     </div>
   );
 }

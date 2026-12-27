@@ -136,10 +136,9 @@ function CropWindow({ picture, shapesFor }: CropWindowProps) {
             type="button"
             className={buttonStyles.text}
             disabled={isBusy}
-            title={strings.crop.cancelHint}
             onClick={() => setCrop(startingCrop(shape))}
           >
-            {strings.crop.cancel}
+            {strings.crop.startOver}
           </button>
           <button
             type="button"

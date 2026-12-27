@@ -42,7 +42,6 @@ export function ArtworkControls({ layout }: { layout: CurrentLayout }) {
               value={artwork.fitMode}
               onChange={setArtworkFit}
             />
-            <p className="text-sm text-muted">{labels.fitHints[artwork.fitMode]}</p>
             <button
               type="button"
               className={buttonStyles.secondary}

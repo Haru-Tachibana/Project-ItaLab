@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router";
 import { buttonStyles } from "@/components/common/buttonStyles";
-import { LoadingMark } from "@/components/common/LoadingMark";
+import { DesignDetailsPlaceholder } from "@/components/project/DesignPlaceholders";
 import { PageHeading } from "@/components/common/PageHeading";
 import { WorkArea } from "@/components/common/WorkArea";
 import { BackupNotice } from "@/components/project/BackupNotice";
@@ -18,7 +18,7 @@ export function DesignDetailsPage() {
   const { id } = useParams();
   const { designs, failure } = useLibrary();
   if (designs === null) {
-    return <LoadingMark />;
+    return <DesignDetailsPlaceholder />;
   }
   const design = designs.find((candidate) => candidate.id === id);
   if (!design) {
@@ -72,7 +72,7 @@ function DesignFacts({ design }: { design: Design }) {
   const language = useLanguage();
   const { fields, pictureCount } = strings.designs;
   const facts = [
-    [fields.bag, nameFor(strings.names.bags, design.bagId).name],
+    [fields.bag, nameFor(strings.names.bags, design.bagId)],
     [fields.layout, describeLayout(design, strings)],
     [fields.pictures, pictureCount(design.assetIds.length)],
     [fields.created, formatDate(design.createdAt, language.id)],

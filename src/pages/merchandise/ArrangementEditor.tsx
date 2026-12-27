@@ -30,7 +30,7 @@ export function ArrangementEditor({ layout }: { layout: CurrentLayout }) {
         </CanvasToolbar>
       }
     >
-      <PageHeading title={strings.layout.modes.custom} intro={strings.arrangement.intro} />
+      <PageHeading title={strings.layout.modes.custom} />
       <ArrangementControls layout={layout} />
       <StepLinks current="merchandise" />
     </WorkArea>

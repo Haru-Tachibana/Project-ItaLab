@@ -30,10 +30,7 @@ export function PatternControls() {
   const setPatternTarget = useDesignStore((state) => state.setPatternTarget);
 
   return (
-    <ControlSection
-      title={strings.configure.pattern}
-      detail={pattern.type === "solid" ? undefined : strings.patternTypes[pattern.type]}
-    >
+    <ControlSection title={strings.configure.pattern}>
       <div className="space-y-5">
         <SwatchChoiceGroup
           legend={strings.configure.pattern}

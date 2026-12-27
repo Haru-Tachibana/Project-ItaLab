@@ -38,7 +38,7 @@ export function ArtworkEditor({ layout }: { layout: CurrentLayout }) {
         </CanvasToolbar>
       }
     >
-      <PageHeading title={strings.layout.modes["full-panel"]} intro={labels.intro} />
+      <PageHeading title={strings.layout.modes["full-panel"]} />
       <ArtworkControls layout={layout} />
       <StepLinks current="merchandise" />
     </WorkArea>

@@ -9,7 +9,7 @@ export function HelpPage() {
   const { help } = strings;
   return (
     <div className="max-w-2xl space-y-10">
-      <PageHeading title={strings.nav.help} intro={help.intro} />
+      <PageHeading title={strings.nav.help} />
       {help.sections.map((section) => (
         <ControlSection key={section.title} title={section.title}>
           <div className="divide-y divide-line">

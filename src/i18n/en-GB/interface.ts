@@ -46,14 +46,10 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
   footer: { copyright: "© 2026 Ruka", sourceCode: "View the source code on GitHub" },
   catalogue: {
     title: "Choose a bag",
-    intro: "The size decides how much merch will fit. You can swap bags at any time.",
     outerSize: "Bag",
     panelSize: "Window",
     usableSize: "Usable area",
-    estimatedNote:
-      "Bag sizes marked “approx.” are estimated from photos. Please check the real thing.",
     select: "Choose",
-    selected: "Selected",
   },
   configure: {
     title: "Style your bag",
@@ -83,7 +79,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
   patternTypes: { solid: "Plain", dots: "Polka dots", hearts: "Hearts" },
   designs: {
     untitled: "Untitled ita bag",
-    intro: "All the bags you have saved. Pick up where you left off whenever you like.",
     empty: "Nothing here yet. Go and make your first one!",
     emptyKaomoji: "(・ω・)ノ",
     startNew: "Start a new bag",
@@ -113,7 +108,6 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
   saving: {
     label: "Save status",
     states: {
-      unsaved: "Unsaved changes",
       saving: "Saving",
       savedDraft: "Draft saved",
       savedDesign: "Saved",
@@ -137,6 +131,8 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     nameTitle: "Give it a name",
     nameLabel: "Name",
     nameConfirm: "Save",
+    renameTitle: "Change the name",
+    renameConfirm: "Done",
     removeTitle: (name) => `Delete “${name}”?`,
     removeBody: "You will not be able to get it back.",
     removeConfirm: "Delete",
@@ -147,13 +143,8 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
   },
   layout: {
     title: "Choose a layout",
-    intro: "Switch between the three modes whenever you like. Each one keeps what you made.",
     mode: "Layout mode",
     modes: { predefined: "Ready-made", custom: "Freestyle", "full-panel": "Full picture" },
-    modeIntros: {
-      custom: "Pick your merch and drag each piece into place. You can turn and overlap them too.",
-      "full-panel": "Fill the whole window with one picture: a poster, an illustration or a photo.",
-    },
     category: "Type of merch",
     categories: {
       all: "All",
@@ -182,7 +173,7 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     itemSeparator: ", ",
     resultCount: (count) => counted(count, "layout", "layouts"),
     selected: (name) => `Selected: ${name}`,
-    noResults: "No layouts match these filters.",
+    noResults: "No layouts like that. Try other filters.",
     clearFilters: "Clear filters",
   },
   merchandise: {
@@ -194,27 +185,23 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     progress: (filled, total) => `${filled} of ${total} filled`,
   },
   arrangement: {
-    intro: "Add a piece of merch, then drag it wherever you like.",
     canvas: "Window. Drag merch to move it, or nudge it with the arrow keys",
     empty: "No merch yet",
     addTitle: "Add merch",
     add: (name) => `Add ${name}`,
     itemTitle: "Selected item",
     rotation: "Rotate",
-    rotationLimited:
-      "This one is rather big and will not fit at every angle. The slider stops where it still fits.",
+    rotationLimited: "Too big to fit at every angle.",
     switchOrientation: "Switch between portrait and landscape",
     toFront: "Bring to front",
     toBack: "Send to back",
     duplicate: "Add another",
     remove: "Remove this item",
-    copyLayoutHint: (name) =>
-      `You can also start from “${name}” and adjust it. The original layout stays as it is.`,
-    copyLayout: "Copy it here",
+    copyLayout: (name) => `Start from “${name}”`,
   },
   editor: {
     title: "Fine-tune",
-    intro: "Click any part of the bag to change it here.",
+    intro: "Click any part of the bag to change it.",
     canvas:
       "The whole bag. Click a part to edit it. Zoom with two fingers, or scroll while holding Ctrl or Command",
     focus: "Editing",
@@ -224,15 +211,12 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     zoomOut: "Zoom out",
     showPanel: "Window view",
     showBag: "Whole bag",
-    fixedPositions: (name) =>
-      `Positions in “${name}” are fixed. To drag things around, switch to Freestyle.`,
     changeLayout: "Change layout",
   },
   preview: {
     title: "Take a look",
     canvas: "Finished bag. Zoom with two fingers, or scroll while holding Ctrl or Command",
     backdrop: "Background",
-    edit: "Keep editing",
   },
   exporting: {
     title: "Take it with you",
@@ -253,12 +237,11 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
   },
   backup: {
     title: "Backup",
-    intro:
-      "Puts your design and its original pictures into one file. Open it from My designs on another computer or browser and carry on.",
+    intro: "Open it from My designs on another device and carry on.",
     save: "Save backup",
     open: "Open backup",
-    working: "Working",
-    saved: "Backup saved. Keep it somewhere you will find it again.",
+    working: "One moment",
+    saved: "Backup saved.",
     savedIncomplete: (count) =>
       `Backup saved, but ${counted(count, "picture was", "pictures were")} missing and could not be included.`,
     notSaved: "The backup was not saved. Please try again.",
@@ -273,17 +256,11 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     },
   },
   artwork: {
-    intro: "Choose one big picture to fill the whole window.",
     canvas: "Preview of the picture in the window",
     empty: "Upload a picture to see it here",
     remove: "Remove picture",
     fitTitle: "Fit",
     fitModes: { cover: "Fill", contain: "Show all", stretch: "Stretch" },
-    fitHints: {
-      cover: "Fills the window. Anything past the edges is trimmed.",
-      contain: "Shows the whole picture. The lining is visible around it.",
-      stretch: "Matches the window exactly, so the picture may look distorted.",
-    },
     recrop: "Adjust crop",
     panelShape: (widthMm, heightMm) => `Window ${widthMm}×${heightMm}`,
     wholePicture: "Original shape",
@@ -291,7 +268,7 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
   images: {
     title: "Pictures",
     upload: "Upload",
-    importing: "Working",
+    importing: "One moment",
     dropSeveral: "Choose several at once, or drag them in.",
     dropOne: "You can also drag a picture in.",
     formats: (megabytes) => `JPG, PNG or WebP, up to ${megabytes} MB each.`,
@@ -299,7 +276,7 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     remove: (fileName) => `Remove ${fileName} from this design`,
     removeShort: "Remove picture",
     failures: {
-      "unsupported-type": "This type of file is not supported. Please use JPG, PNG or WebP.",
+      "unsupported-type": "This type of file does not work here. Try a JPG, PNG or WebP.",
       "too-large": "This file is too big. Please make it smaller and try again.",
       "cannot-decode": "This picture could not be opened. The file may be damaged.",
       "cannot-store": "This picture could not be saved. Free up some space and try again.",
@@ -309,9 +286,9 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     legend: "How to place pictures",
     modes: { individual: "One by one", repeat: "All the same", mixed: "Take turns" },
     hints: {
-      individual: "Click a position in the window, then click a picture to put it there.",
-      repeat: "Click a picture to use it in every position.",
-      mixed: "Click a few pictures in order, then “Fill every position” to repeat them in turn.",
+      individual: "Click a position, then a picture.",
+      repeat: null,
+      mixed: "Click a few pictures in order, then “Fill every position”.",
     },
     fill: "Fill every position",
   },
@@ -331,45 +308,34 @@ export const interfaceText: Omit<Strings, "help" | "names"> = {
     zoom: "Zoom",
     rotation: "Rotate",
     quarterTurn: "Turn 90°",
-    cancel: "Cancel",
-    cancelHint: "Go back to the picture before cropping",
+    startOver: "Start over",
     confirm: "Done",
     saving: "Saving",
     skip: "Do not add this picture",
     keep: "Keep the previous crop",
   },
   library: {
-    intro: "Everything is drawn to the same scale, so you can compare sizes at a glance.",
     bag: "Fits in",
     count: (count) => `Up to ${count} in a neat grid`,
     tooLarge: "Does not fit",
   },
   settings: {
-    intro: "Look after everything stored in this browser.",
-    storageTitle: "Where things are kept",
+    storageTitle: "Where your designs live",
     storageBody:
-      "Your designs and pictures stay in this browser. They are never uploaded and do not sync to other devices. Clearing your browser data deletes them too.",
+      "Your designs and pictures stay in this browser. Clearing your browser data deletes them too.",
     used: (megabytes) => `Using about ${megabytes} MB at the moment.`,
     persistent: "Your browser has agreed not to clear them when space runs low.",
     notPersistent: "Your browser may clear them when space runs low.",
     declined: "Your browser said no this time. Keep a backup of any design you care about.",
     requestPersistence: "Ask the browser to keep them",
-    moveTitle: "Backups and moving",
-    moveBody:
-      "Every design can be saved as a backup file and opened on another computer or browser.",
-    toDesigns: "Go to my designs",
     removeTitle: "Delete everything",
-    removeBody:
-      "Deletes every design, draft and picture in this browser. Handy before you leave a shared computer.",
+    removeBody: "Deletes every design, draft and picture in this browser.",
     remove: "Delete all data",
     removed: "Everything has been deleted.",
     confirmTitle: "Really delete everything?",
     confirmBody:
       "All designs, drafts and pictures will be gone for good. Save a backup of anything you want to keep.",
     confirm: "Delete everything",
-    aboutTitle: "About Italab",
-    aboutBody: "Free and open source.",
-    sourceCode: "View the source code on GitHub",
   },
   notFound: {
     title: "Page not found",

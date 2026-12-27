@@ -1,5 +1,4 @@
 export const helpText = {
-  intro: "点开问题看答案。",
   sections: [
     {
       title: "开始做包",
@@ -25,7 +24,7 @@ export const helpText = {
       items: [
         {
           question: "周边是真实大小吗？",
-          answer: "是的，痛层和周边都按毫米计算。不同厂家的成品会差一点，买之前最好再量一下实物。",
+          answer: "是的，痛层和周边都按毫米计算。不同厂家的成品会差一点。",
         },
         {
           question: "为什么有的包身尺寸写着“约”？",
@@ -33,7 +32,7 @@ export const helpText = {
         },
         {
           question: "布局写着“边缘会重叠”，是放不下吗？",
-          answer: "放得下，只是周边之间会互相压住一点边。很多人扎包时也会这样摆。",
+          answer: "放得下，只是周边之间会互相压住一点边。",
         },
       ],
     },
